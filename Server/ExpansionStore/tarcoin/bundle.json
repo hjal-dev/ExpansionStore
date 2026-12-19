@@ -1,0 +1,8 @@
+{
+  "key": "assets/content/items/barter/item_barter_valuable_tarcoin/item_barter_valuable_tarcoin.bundle",
+  "dependencyKeys": [
+    "assets/commonassets/physics/physicsmaterials.bundle",
+    "shaders",
+    "cubemaps"
+  ]
+}

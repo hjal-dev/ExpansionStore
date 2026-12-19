@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <ApiRepo Condition="'$(ApiRepo)' == ''">$(MSBuildThisFileDirectory)..\ExpansionStore-API</ApiRepo>
+  </PropertyGroup>
+</Project>

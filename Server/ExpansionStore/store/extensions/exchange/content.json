@@ -1,0 +1,36 @@
+﻿{
+    "menu":  [
+                 {
+                     "id":  "69eb05b43f086a06ca43316e",
+                     "pageId":  "f0493271823855c728075b5a",
+                     "parentId":  null,
+                     "nameKey":  "menu.69eb05b43f086a06ca43316e.name",
+                     "order":  11,
+                     "iconUrl":  "/files/shop/6a26d1ea630272895b04ff2b.png",
+                     "selectedIconUrl":  "/files/shop/6a392b2fcf378c8e4c049d92.png",
+                     "soundTheme":  "CurrencySound",
+                     "labels":  [
+                                    "expansionstore:exchange"
+                                ]
+                 }
+             ],
+    "pages":  [
+                  {
+                      "id":  "f0493271823855c728075b5a",
+                      "blocks":  [
+
+                                 ]
+                  }
+              ],
+    "offers":  [
+
+               ],
+    "prices":  [
+
+               ],
+    "locale":  {
+                   "en":  {
+                              "menu.69eb05b43f086a06ca43316e.name":  "Exchange"
+                          }
+               }
+}

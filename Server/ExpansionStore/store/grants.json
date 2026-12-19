@@ -1,0 +1,4186 @@
+{
+  "version": 1,
+  "offers": {
+    "69c2537379cbeea931debce5": {
+      "name": "USEC Fahrenheit Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "697a1c654fd85417be07c5a8",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c2537379cbeea931debce5"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c253c38e385e82a3a48be0": {
+      "name": "USEC Gold Squadron Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6943e6f371a234d6c00d598a",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c253c38e385e82a3a48be0"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c2541ac4a68806b8e4bf28": {
+      "name": "USEC Winter Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675fd71c1c153e52f1050fd6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c2541ac4a68806b8e4bf28"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c2543d6a781e156fe07ef2": {
+      "name": "USEC Day Off Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "685d09b4029bc4c1190e819d",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c2543d6a781e156fe07ef2"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c2545afb4c3b7b35c2da74": {
+      "name": "USEC Day Off Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "685d092aed4e253164064e05",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c2545afb4c3b7b35c2da74"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c2548bd7a14394405fd605": {
+      "name": "USEC Woodland Infiltrator Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5d1f648a86f7744bcd135841",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c2548bd7a14394405fd605"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c25544086a1b958b5794ed": {
+      "name": "USEC Deep Recon",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5e9dccd686f774343b592592",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c25544086a1b958b5794ed"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c255762549e4e06efd1e94": {
+      "name": "USEC Urban Responder Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5f5f471bdf4f3100376a815e",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c255762549e4e06efd1e94"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c2624d3d11477454c55ede": {
+      "name": "USEC АС Ranger Green Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043a8dc8949a435906e42c",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c2624d3d11477454c55ede"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4024b765974c0ea0a5085": {
+      "name": "USEC BOSS Delta МС Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043a697502eca33a08cace",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4024b765974c0ea0a5085"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4027c16fc6949595b2582": {
+      "name": "USEC Defender WG Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043ab1c8949a435906e42e",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4027c16fc6949595b2582"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c402aabcc860aff10a802e": {
+      "name": "USEC Deadly Frog Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675070a550f7ea9dc604afc7",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c402aabcc860aff10a802e"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c402c83d00743f04e77cc5": {
+      "name": "USEC Special Ops Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675698eafb0f45813a055a36",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c402c83d00743f04e77cc5"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c402dd09abf430375bb78b": {
+      "name": "USEC Special Ops Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6756997970afee6336051976",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c402dd09abf430375bb78b"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c403a8ac98f91bd502a884": {
+      "name": "BEAR Arktika Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "697a1c34cd967770800e8029",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c403a8ac98f91bd502a884"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c403d5f86185a8c589ccb6": {
+      "name": "BEAR Senezh Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6945419bbea259180a06f6b2",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c403d5f86185a8c589ccb6"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c404016f75657a8bc0bf83": {
+      "name": "BEAR Winter Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "67599889a378f89a3e089b5a",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c404016f75657a8bc0bf83"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c40412689297cb084d457d": {
+      "name": "BEAR Vacation Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "685d097e97aa09c6b60df9f5",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c40412689297cb084d457d"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4042ca63a611ba16cf4fb": {
+      "name": "BEAR Vacation Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "685d0967cb2cba9e8f02e7b3",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4042ca63a611ba16cf4fb"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4051e2b4f6bb24a1b3b6b": {
+      "name": "BEAR Old School Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5df8e72186f7741263108806",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4051e2b4f6bb24a1b3b6b"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4054f9fa30a824bc5e993": {
+      "name": "BEAR Zaslon Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5e9dcc8a86f77434375990e2",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4054f9fa30a824bc5e993"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4058c4893c6d48fb4a09c": {
+      "name": "BEAR G99 Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5f5f46fa5021ce62144be7bd",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4058c4893c6d48fb4a09c"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c405bd081e28a87ea91658": {
+      "name": "BEAR Reitar",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043e047502eca33a08cad6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c405bd081e28a87ea91658"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c405eb1a8b338cbcbef5b1": {
+      "name": "BEAR URON Coyote",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043e1dc8949a435906e438",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c405eb1a8b338cbcbef5b1"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c406155b82612e0c619413": {
+      "name": "BEAR Nord Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "67506fe494cadd62770abbe6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c406155b82612e0c619413"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4063fa6c1b52abc5d5e5c": {
+      "name": "BEAR Instructor Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675697337a69ab97c30a09f8",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4063fa6c1b52abc5d5e5c"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c406ef12580b42af81a7ca": {
+      "name": "USEC Day Off",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "685d09b4029bc4c1190e819d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d092aed4e253164064e05",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c406ef12580b42af81a7ca",
+        "69c2543d6a781e156fe07ef2",
+        "69c2545afb4c3b7b35c2da74"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "6a1dcf9d8054ba2c8b642262": {
+      "name": "USEC Summer Outfit Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5e9dcb9c86f7743e20652f25",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f471bdf4f3100376a815e",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675698eafb0f45813a055a36",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6756997970afee6336051976",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f6ac4bc6e0cb9075b7d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f53c4bc6e0cb9075b79",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d09b4029bc4c1190e819d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d092aed4e253164064e05",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dcf9d8054ba2c8b642262",
+        "69c4078bdf5403103afa9b63",
+        "69c2555cc2a0bbc57a69c14f",
+        "69c255762549e4e06efd1e94",
+        "69c408558cdcc9eb7970346d",
+        "69c402c83d00743f04e77cc5",
+        "69c402dd09abf430375bb78b",
+        "6a1d78d60c5d61844becb67b",
+        "6a1c5de948e6fcf3cf11898e",
+        "6a1c8768eb10ae958e056f50",
+        "69c406ef12580b42af81a7ca",
+        "69c2543d6a781e156fe07ef2",
+        "69c2545afb4c3b7b35c2da74"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dd1b2e7706dcc5eb72546": {
+      "name": "USEC Rapid Response Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "685d09b4029bc4c1190e819d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f6ac4bc6e0cb9075b7d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcb9c86f7743e20652f25",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6750713a65b30e16220465d6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675698eafb0f45813a055a36",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd1b2e7706dcc5eb72546",
+        "69c2543d6a781e156fe07ef2",
+        "6a1c5de948e6fcf3cf11898e",
+        "69c2555cc2a0bbc57a69c14f",
+        "69c402930cb21eae19bf5197",
+        "69c402c83d00743f04e77cc5"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c4078bdf5403103afa9b63": {
+      "name": "USEC Urban Responder",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5e9dcb9c86f7743e20652f25",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f471bdf4f3100376a815e",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4078bdf5403103afa9b63",
+        "69c2555cc2a0bbc57a69c14f",
+        "69c255762549e4e06efd1e94"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c407db174260ec96f8b75b": {
+      "name": "USEC Vanguard",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043a697502eca33a08cace",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043ab1c8949a435906e42e",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c407db174260ec96f8b75b",
+        "69c4024b765974c0ea0a5085",
+        "69c4027c16fc6949595b2582"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "6a1dd0821a91858b80af3c5d": {
+      "name": "USEC Military Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5f5f46086760b4138443b358",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a697502eca33a08cace",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f623386f7744bcd135833",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7cd445f58c90fa099ab2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a3910bcdf80ff0e9f7c",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd0821a91858b80af3c5d",
+        "69c255276b5dc10551b6d21c",
+        "69c4024b765974c0ea0a5085",
+        "69c25470842fea1304b717c5",
+        "6a1c5ef7371517e067ca1913",
+        "69c25876ceaae71964b3b3f7"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c408558cdcc9eb7970346d": {
+      "name": "USEC Special Ops",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675698eafb0f45813a055a36",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6756997970afee6336051976",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c408558cdcc9eb7970346d",
+        "69c402c83d00743f04e77cc5",
+        "69c402dd09abf430375bb78b"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "6a1dd2a1d79eea3afac2ee05": {
+      "name": "USEC Camouflage Lowers Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69ef7c77fd73ad53ac0ac5e5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f648a86f7744bcd135841",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd71c1c153e52f1050fd6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6756997970afee6336051976",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6943e6f371a234d6c00d598a",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd2a1d79eea3afac2ee05",
+        "6a1c881d181291080a9ee938",
+        "69c2548bd7a14394405fd605",
+        "69c2541ac4a68806b8e4bf28",
+        "69c402dd09abf430375bb78b",
+        "69c253c38e385e82a3a48be0"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c4091fe120a4299299e904": {
+      "name": "BEAR Vacation",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "685d097e97aa09c6b60df9f5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d0967cb2cba9e8f02e7b3",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4091fe120a4299299e904",
+        "69c40412689297cb084d457d",
+        "69c4042ca63a611ba16cf4fb"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "6a1dd02efa41230fc44b4efa": {
+      "name": "BEAR Summer Outfit Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69a95ff6c4bc6e0cb9075b60",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95fcdc4bc6e0cb9075b5b",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d097e97aa09c6b60df9f5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d0967cb2cba9e8f02e7b3",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675696bb7a69ab97c30a09f6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675697337a69ab97c30a09f8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f45df0bc58666c37e7832",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f46fa5021ce62144be7bd",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd02efa41230fc44b4efa",
+        "6a1d85d5e836ffce72e11044",
+        "6a1c7347301f2a3d681f074a",
+        "6a1c980b5aa46dce19935303",
+        "69c4091fe120a4299299e904",
+        "69c40412689297cb084d457d",
+        "69c4042ca63a611ba16cf4fb",
+        "69c40ab1e01e7e3dcd59d12f",
+        "69c4062bc34405c4ec3b3e4d",
+        "69c4063fa6c1b52abc5d5e5c",
+        "69c409f6498d5949208ef4ad",
+        "69c40569b11c5c228397795a",
+        "69c4058c4893c6d48fb4a09c"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dd222cca8f7143c9d96ca": {
+      "name": "BEAR Rapid Response Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "685d097e97aa09c6b60df9f5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95ff6c4bc6e0cb9075b60",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506a0bf31909748c0dcdb6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e4bb08f86f774069619fbbc",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675696bb7a69ab97c30a09f6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd222cca8f7143c9d96ca",
+        "69c40412689297cb084d457d",
+        "6a1c7347301f2a3d681f074a",
+        "69c405ffa68cd9010a9c39ec",
+        "69c4044c4f8f26d286d6a507",
+        "69c4062bc34405c4ec3b3e4d"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c50372e275437e6a8f4c26": {
+      "name": "PvE Upgrade",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c50372e275437e6a8f4c26"
+      ],
+      "problem": "SPT is already PvE",
+      "notes": [
+        "SPT is already PvE"
+      ]
+    },
+    "69c504e2f785a1a63dd307ee": {
+      "name": "Stash Expansion x4",
+      "kind": "single",
+      "countable": true,
+      "customizations": [],
+      "stashRows": 4,
+      "coveredOffers": [
+        "69c504e2f785a1a63dd307ee"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c511e281e467e8b07f2d4a": {
+      "name": "Stash Bundle 20/80",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 20,
+      "coveredOffers": [
+        "69c511e281e467e8b07f2d4a",
+        "69c504e2f785a1a63dd307ee"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c5121e0709f5c2b37f6a65": {
+      "name": "Stash Bundle 40/80",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 40,
+      "coveredOffers": [
+        "69c5121e0709f5c2b37f6a65",
+        "69c504e2f785a1a63dd307ee"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c512738bd3e988e7ee0089": {
+      "name": "Stash Bundle 60/80",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 60,
+      "coveredOffers": [
+        "69c512738bd3e988e7ee0089",
+        "69c504e2f785a1a63dd307ee"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69cbc91abcf236639dcefa5e": {
+      "name": "500 TarCoins",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69cbc91abcf236639dcefa5e"
+      ],
+      "problem": "TarCoin packs are sold for real money",
+      "notes": []
+    },
+    "69cbd3f0b6f0bc9c4f983571": {
+      "name": "1 100 TarCoins",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69cbd3f0b6f0bc9c4f983571"
+      ],
+      "problem": "TarCoin packs are sold for real money",
+      "notes": []
+    },
+    "69cbd41304b379f8a5625fe1": {
+      "name": "2 300 TarCoins",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69cbd41304b379f8a5625fe1"
+      ],
+      "problem": "TarCoin packs are sold for real money",
+      "notes": []
+    },
+    "69cbd439056c7524c6bbc1ce": {
+      "name": "6 000 TarCoins",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69cbd439056c7524c6bbc1ce"
+      ],
+      "problem": "TarCoin packs are sold for real money",
+      "notes": []
+    },
+    "69cbd48124bbf4ebc72698ab": {
+      "name": "12 500 TarCoins",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69cbd48124bbf4ebc72698ab"
+      ],
+      "problem": "TarCoin packs are sold for real money",
+      "notes": []
+    },
+    "69cbd4a684269806bde55f43": {
+      "name": "20 250 TarCoins",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69cbd4a684269806bde55f43"
+      ],
+      "problem": "TarCoin packs are sold for real money",
+      "notes": []
+    },
+    "6a1c5de948e6fcf3cf11898e": {
+      "name": "USEC ScavTac Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69a96f6ac4bc6e0cb9075b7d",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1c5de948e6fcf3cf11898e"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1c7347301f2a3d681f074a": {
+      "name": "BEAR Three Stripes Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69a95ff6c4bc6e0cb9075b60",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1c7347301f2a3d681f074a"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1c8768eb10ae958e056f50": {
+      "name": "USEC ScavTac Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69a96f53c4bc6e0cb9075b79",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1c8768eb10ae958e056f50"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1c881d181291080a9ee938": {
+      "name": "USEC Gen 4 Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69ef7c77fd73ad53ac0ac5e5",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1c881d181291080a9ee938"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1c980b5aa46dce19935303": {
+      "name": "BEAR Three Stripes Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69a95fcdc4bc6e0cb9075b5b",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1c980b5aa46dce19935303"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1c98c8d071efd187acbe8e": {
+      "name": "BEAR Slavianka Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69ef7c9845f58c90fa099aac",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1c98c8d071efd187acbe8e"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1d78d60c5d61844becb67b": {
+      "name": "USEC ScavTac",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69a96f6ac4bc6e0cb9075b7d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f53c4bc6e0cb9075b79",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1d78d60c5d61844becb67b",
+        "6a1c5de948e6fcf3cf11898e",
+        "6a1c8768eb10ae958e056f50"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1d85d5e836ffce72e11044": {
+      "name": "BEAR Three Stripes",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69a95ff6c4bc6e0cb9075b60",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95fcdc4bc6e0cb9075b5b",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1d85d5e836ffce72e11044",
+        "6a1c7347301f2a3d681f074a",
+        "6a1c980b5aa46dce19935303"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dc240ba88cb8e60097acc": {
+      "name": "USEC Veteran Apparel Pack",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6943e6c4f5320785380eb0ec",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6943e6f371a234d6c00d598a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1bed4fd85417be07c5a6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c654fd85417be07c5a8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd6dc7a57e0b2a00e340a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd71c1c153e52f1050fd6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d09b4029bc4c1190e819d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d092aed4e253164064e05",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f623386f7744bcd135833",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f648a86f7744bcd135841",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f46086760b4138443b358",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dccd686f774343b592592",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcb9c86f7743e20652f25",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f471bdf4f3100376a815e",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a3910bcdf80ff0e9f7c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a8dc8949a435906e42c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a697502eca33a08cace",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043ab1c8949a435906e42e",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6750713a65b30e16220465d6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675070a550f7ea9dc604afc7",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675698eafb0f45813a055a36",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6756997970afee6336051976",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f6ac4bc6e0cb9075b7d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f53c4bc6e0cb9075b79",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7cd445f58c90fa099ab2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c77fd73ad53ac0ac5e5",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dc240ba88cb8e60097acc",
+        "69bc0c0e4f6c02392fbb086c",
+        "69c253a47dd2cbbc59470adc",
+        "69c253c38e385e82a3a48be0",
+        "69bc0ea185fdc0bce2460424",
+        "69c253161f04d10cf34403f0",
+        "69c2537379cbeea931debce5",
+        "69c4067eef1e04155694d061",
+        "69c253f7612208202bf08301",
+        "69c2541ac4a68806b8e4bf28",
+        "69c406ef12580b42af81a7ca",
+        "69c2543d6a781e156fe07ef2",
+        "69c2545afb4c3b7b35c2da74",
+        "69c4071ac2fcf394f98af341",
+        "69c25470842fea1304b717c5",
+        "69c2548bd7a14394405fd605",
+        "69c407475a2023468598fb9e",
+        "69c255276b5dc10551b6d21c",
+        "69c25544086a1b958b5794ed",
+        "69c4078bdf5403103afa9b63",
+        "69c2555cc2a0bbc57a69c14f",
+        "69c255762549e4e06efd1e94",
+        "69c407b7f280981081fd709a",
+        "69c25876ceaae71964b3b3f7",
+        "69c2624d3d11477454c55ede",
+        "69c407db174260ec96f8b75b",
+        "69c4024b765974c0ea0a5085",
+        "69c4027c16fc6949595b2582",
+        "69c4081c734770f04793157a",
+        "69c402930cb21eae19bf5197",
+        "69c402aabcc860aff10a802e",
+        "69c408558cdcc9eb7970346d",
+        "69c402c83d00743f04e77cc5",
+        "69c402dd09abf430375bb78b",
+        "6a1d78d60c5d61844becb67b",
+        "6a1c5de948e6fcf3cf11898e",
+        "6a1c8768eb10ae958e056f50",
+        "6a1d79d7cbb0ac72696734de",
+        "6a1c5ef7371517e067ca1913",
+        "6a1c881d181291080a9ee938"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dcc50dd87dd9c9ce36b54": {
+      "name": "BEAR Veteran Apparel Pack",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "697a1c1fd753995683085542",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c34cd967770800e8029",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945416cd456b032ae071604",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945419bbea259180a06f6b2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675998aba378f89a3e089b5c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67599889a378f89a3e089b5a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d097e97aa09c6b60df9f5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d0967cb2cba9e8f02e7b3",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e4bb08f86f774069619fbbc",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e72186f7741263108806",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e5c886f7744a122d6834",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcc8a86f77434375990e2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f45df0bc58666c37e7832",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f46fa5021ce62144be7bd",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043da77502eca33a08cad4",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e047502eca33a08cad6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043dc4c8949a435906e436",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e1dc8949a435906e438",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506a0bf31909748c0dcdb6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506fe494cadd62770abbe6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675696bb7a69ab97c30a09f6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675697337a69ab97c30a09f8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95ff6c4bc6e0cb9075b60",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95fcdc4bc6e0cb9075b5b",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7caf99eabc008b09980f",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c9845f58c90fa099aac",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dcc50dd87dd9c9ce36b54",
+        "69c4089cabc9c53a11275bae",
+        "69c4038e9e2eb2192b04c44d",
+        "69c403a8ac98f91bd502a884",
+        "69c408cae82732cc774e8e71",
+        "69c403bfafffdac73300cb7c",
+        "69c403d5f86185a8c589ccb6",
+        "69c408f5a000cccf427010e7",
+        "69c403e8410af9c067a9e887",
+        "69c404016f75657a8bc0bf83",
+        "69c4091fe120a4299299e904",
+        "69c40412689297cb084d457d",
+        "69c4042ca63a611ba16cf4fb",
+        "69c409719850154353f50f7c",
+        "69c4044c4f8f26d286d6a507",
+        "69c4051e2b4f6bb24a1b3b6b",
+        "69c409bf097ed54fb6bc0a33",
+        "69c4053832fe5cd8cac32d9f",
+        "69c4054f9fa30a824bc5e993",
+        "69c409f6498d5949208ef4ad",
+        "69c40569b11c5c228397795a",
+        "69c4058c4893c6d48fb4a09c",
+        "69c40a279000843bd02b4168",
+        "69c405a694d65b24a7a3c5c9",
+        "69c405bd081e28a87ea91658",
+        "69c40a5891db1ce9aa53a40e",
+        "69c405d1cfe145639b161021",
+        "69c405eb1a8b338cbcbef5b1",
+        "69c40a8a4b9521a3263414b7",
+        "69c405ffa68cd9010a9c39ec",
+        "69c406155b82612e0c619413",
+        "69c40ab1e01e7e3dcd59d12f",
+        "69c4062bc34405c4ec3b3e4d",
+        "69c4063fa6c1b52abc5d5e5c",
+        "6a1d85d5e836ffce72e11044",
+        "6a1c7347301f2a3d681f074a",
+        "6a1c980b5aa46dce19935303",
+        "6a1d8783917b3e617ce0b0ea",
+        "6a1c73efb7abe78d57d8d30b",
+        "6a1c98c8d071efd187acbe8e"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dcce9e38e8a06bec54415": {
+      "name": "PMC Veteran Apparel Pack",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6943e6c4f5320785380eb0ec",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6943e6f371a234d6c00d598a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1bed4fd85417be07c5a6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c654fd85417be07c5a8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd6dc7a57e0b2a00e340a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd71c1c153e52f1050fd6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d09b4029bc4c1190e819d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d092aed4e253164064e05",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f623386f7744bcd135833",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f648a86f7744bcd135841",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f46086760b4138443b358",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dccd686f774343b592592",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcb9c86f7743e20652f25",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f471bdf4f3100376a815e",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a3910bcdf80ff0e9f7c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a8dc8949a435906e42c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a697502eca33a08cace",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043ab1c8949a435906e42e",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6750713a65b30e16220465d6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675070a550f7ea9dc604afc7",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675698eafb0f45813a055a36",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6756997970afee6336051976",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f6ac4bc6e0cb9075b7d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f53c4bc6e0cb9075b79",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7cd445f58c90fa099ab2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c77fd73ad53ac0ac5e5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c1fd753995683085542",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c34cd967770800e8029",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945416cd456b032ae071604",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945419bbea259180a06f6b2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675998aba378f89a3e089b5c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67599889a378f89a3e089b5a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d097e97aa09c6b60df9f5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d0967cb2cba9e8f02e7b3",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e4bb08f86f774069619fbbc",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e72186f7741263108806",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e5c886f7744a122d6834",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcc8a86f77434375990e2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f45df0bc58666c37e7832",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f46fa5021ce62144be7bd",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043da77502eca33a08cad4",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e047502eca33a08cad6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043dc4c8949a435906e436",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e1dc8949a435906e438",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506a0bf31909748c0dcdb6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506fe494cadd62770abbe6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675696bb7a69ab97c30a09f6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675697337a69ab97c30a09f8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95ff6c4bc6e0cb9075b60",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95fcdc4bc6e0cb9075b5b",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7caf99eabc008b09980f",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c9845f58c90fa099aac",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dcce9e38e8a06bec54415",
+        "69bc0c0e4f6c02392fbb086c",
+        "69c253a47dd2cbbc59470adc",
+        "69c253c38e385e82a3a48be0",
+        "69bc0ea185fdc0bce2460424",
+        "69c253161f04d10cf34403f0",
+        "69c2537379cbeea931debce5",
+        "69c4067eef1e04155694d061",
+        "69c253f7612208202bf08301",
+        "69c2541ac4a68806b8e4bf28",
+        "69c406ef12580b42af81a7ca",
+        "69c2543d6a781e156fe07ef2",
+        "69c2545afb4c3b7b35c2da74",
+        "69c4071ac2fcf394f98af341",
+        "69c25470842fea1304b717c5",
+        "69c2548bd7a14394405fd605",
+        "69c407475a2023468598fb9e",
+        "69c255276b5dc10551b6d21c",
+        "69c25544086a1b958b5794ed",
+        "69c4078bdf5403103afa9b63",
+        "69c2555cc2a0bbc57a69c14f",
+        "69c255762549e4e06efd1e94",
+        "69c407b7f280981081fd709a",
+        "69c25876ceaae71964b3b3f7",
+        "69c2624d3d11477454c55ede",
+        "69c407db174260ec96f8b75b",
+        "69c4024b765974c0ea0a5085",
+        "69c4027c16fc6949595b2582",
+        "69c4081c734770f04793157a",
+        "69c402930cb21eae19bf5197",
+        "69c402aabcc860aff10a802e",
+        "69c408558cdcc9eb7970346d",
+        "69c402c83d00743f04e77cc5",
+        "69c402dd09abf430375bb78b",
+        "6a1d78d60c5d61844becb67b",
+        "6a1c5de948e6fcf3cf11898e",
+        "6a1c8768eb10ae958e056f50",
+        "6a1d79d7cbb0ac72696734de",
+        "6a1c5ef7371517e067ca1913",
+        "6a1c881d181291080a9ee938",
+        "69c4089cabc9c53a11275bae",
+        "69c4038e9e2eb2192b04c44d",
+        "69c403a8ac98f91bd502a884",
+        "69c408cae82732cc774e8e71",
+        "69c403bfafffdac73300cb7c",
+        "69c403d5f86185a8c589ccb6",
+        "69c408f5a000cccf427010e7",
+        "69c403e8410af9c067a9e887",
+        "69c404016f75657a8bc0bf83",
+        "69c4091fe120a4299299e904",
+        "69c40412689297cb084d457d",
+        "69c4042ca63a611ba16cf4fb",
+        "69c409719850154353f50f7c",
+        "69c4044c4f8f26d286d6a507",
+        "69c4051e2b4f6bb24a1b3b6b",
+        "69c409bf097ed54fb6bc0a33",
+        "69c4053832fe5cd8cac32d9f",
+        "69c4054f9fa30a824bc5e993",
+        "69c409f6498d5949208ef4ad",
+        "69c40569b11c5c228397795a",
+        "69c4058c4893c6d48fb4a09c",
+        "69c40a279000843bd02b4168",
+        "69c405a694d65b24a7a3c5c9",
+        "69c405bd081e28a87ea91658",
+        "69c40a5891db1ce9aa53a40e",
+        "69c405d1cfe145639b161021",
+        "69c405eb1a8b338cbcbef5b1",
+        "69c40a8a4b9521a3263414b7",
+        "69c405ffa68cd9010a9c39ec",
+        "69c406155b82612e0c619413",
+        "69c40ab1e01e7e3dcd59d12f",
+        "69c4062bc34405c4ec3b3e4d",
+        "69c4063fa6c1b52abc5d5e5c",
+        "6a1d85d5e836ffce72e11044",
+        "6a1c7347301f2a3d681f074a",
+        "6a1c980b5aa46dce19935303",
+        "6a1d8783917b3e617ce0b0ea",
+        "6a1c73efb7abe78d57d8d30b",
+        "6a1c98c8d071efd187acbe8e"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dceb29cc7e8799658c88a": {
+      "name": "USEC Winter Outfit Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6943e6c4f5320785380eb0ec",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6943e6f371a234d6c00d598a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1bed4fd85417be07c5a6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c654fd85417be07c5a8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd6dc7a57e0b2a00e340a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd71c1c153e52f1050fd6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dceb29cc7e8799658c88a",
+        "69bc0c0e4f6c02392fbb086c",
+        "69c253a47dd2cbbc59470adc",
+        "69c253c38e385e82a3a48be0",
+        "69bc0ea185fdc0bce2460424",
+        "69c253161f04d10cf34403f0",
+        "69c2537379cbeea931debce5",
+        "69c4067eef1e04155694d061",
+        "69c253f7612208202bf08301",
+        "69c2541ac4a68806b8e4bf28"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dcf4c9948482439ee7261": {
+      "name": "BEAR Winter Outfit Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "697a1c1fd753995683085542",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c34cd967770800e8029",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945416cd456b032ae071604",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945419bbea259180a06f6b2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675998aba378f89a3e089b5c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67599889a378f89a3e089b5a",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dcf4c9948482439ee7261",
+        "69c4089cabc9c53a11275bae",
+        "69c4038e9e2eb2192b04c44d",
+        "69c403a8ac98f91bd502a884",
+        "69c408cae82732cc774e8e71",
+        "69c403bfafffdac73300cb7c",
+        "69c403d5f86185a8c589ccb6",
+        "69c408f5a000cccf427010e7",
+        "69c403e8410af9c067a9e887",
+        "69c404016f75657a8bc0bf83"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dd14ae5ee456f39a8ba54": {
+      "name": "BEAR Military Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043dc4c8949a435906e436",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f45df0bc58666c37e7832",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043da77502eca33a08cad4",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7caf99eabc008b09980f",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e5c886f7744a122d6834",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd14ae5ee456f39a8ba54",
+        "69c405d1cfe145639b161021",
+        "69c40569b11c5c228397795a",
+        "69c405a694d65b24a7a3c5c9",
+        "6a1c73efb7abe78d57d8d30b",
+        "69c4053832fe5cd8cac32d9f"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dd336bc8f1d72ef8b75ff": {
+      "name": "BEAR Camouflage Lowers Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043e047502eca33a08cad6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c34cd967770800e8029",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945419bbea259180a06f6b2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675697337a69ab97c30a09f8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e72186f7741263108806",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd336bc8f1d72ef8b75ff",
+        "69c405bd081e28a87ea91658",
+        "69c403a8ac98f91bd502a884",
+        "69c403d5f86185a8c589ccb6",
+        "69c4063fa6c1b52abc5d5e5c",
+        "69c4051e2b4f6bb24a1b3b6b"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1dd38ee276748f37a63c0e": {
+      "name": "USEC Universal Lowers Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5d1f648a86f7744bcd135841",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675070a550f7ea9dc604afc7",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a8dc8949a435906e42c",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd38ee276748f37a63c0e",
+        "69c2548bd7a14394405fd605",
+        "69c402aabcc860aff10a802e",
+        "69c2624d3d11477454c55ede"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "6a1dd6485c64a0544ef2eaf7": {
+      "name": "BEAR Universal Lowers Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043e047502eca33a08cad6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e1dc8949a435906e438",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcc8a86f77434375990e2",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dd6485c64a0544ef2eaf7",
+        "69c405bd081e28a87ea91658",
+        "69c405eb1a8b338cbcbef5b1",
+        "69c4054f9fa30a824bc5e993"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "6a1dda2a1a6461e34eb32dcf": {
+      "name": "Executive PMC Pack",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "690d4eef8cef6e31cb0d7b88",
+          "type": "voice",
+          "from": "offer items"
+        },
+        {
+          "id": "690d4eda458927196f0775f8",
+          "type": "voice",
+          "from": "offer items"
+        },
+        {
+          "id": "6943e6c4f5320785380eb0ec",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6943e6f371a234d6c00d598a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1bed4fd85417be07c5a6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c654fd85417be07c5a8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd6dc7a57e0b2a00e340a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd71c1c153e52f1050fd6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d09b4029bc4c1190e819d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d092aed4e253164064e05",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f623386f7744bcd135833",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f648a86f7744bcd135841",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f46086760b4138443b358",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dccd686f774343b592592",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcb9c86f7743e20652f25",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f471bdf4f3100376a815e",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a3910bcdf80ff0e9f7c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a8dc8949a435906e42c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a697502eca33a08cace",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043ab1c8949a435906e42e",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6750713a65b30e16220465d6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675070a550f7ea9dc604afc7",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675698eafb0f45813a055a36",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6756997970afee6336051976",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f6ac4bc6e0cb9075b7d",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a96f53c4bc6e0cb9075b79",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7cd445f58c90fa099ab2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c77fd73ad53ac0ac5e5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c1fd753995683085542",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c34cd967770800e8029",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945416cd456b032ae071604",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945419bbea259180a06f6b2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675998aba378f89a3e089b5c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67599889a378f89a3e089b5a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d097e97aa09c6b60df9f5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "685d0967cb2cba9e8f02e7b3",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e4bb08f86f774069619fbbc",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e72186f7741263108806",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e5c886f7744a122d6834",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcc8a86f77434375990e2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f45df0bc58666c37e7832",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f46fa5021ce62144be7bd",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043da77502eca33a08cad4",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e047502eca33a08cad6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043dc4c8949a435906e436",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e1dc8949a435906e438",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506a0bf31909748c0dcdb6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506fe494cadd62770abbe6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675696bb7a69ab97c30a09f6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675697337a69ab97c30a09f8",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95ff6c4bc6e0cb9075b60",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69a95fcdc4bc6e0cb9075b5b",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7caf99eabc008b09980f",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c9845f58c90fa099aac",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1dda2a1a6461e34eb32dcf",
+        "69c50372e275437e6a8f4c26",
+        "6a4b72f9d3daa2e5f2032bfa",
+        "69c504f834ecb5f259c8fce3",
+        "6a4b7859733fdbb334057d5a",
+        "69bc0c0e4f6c02392fbb086c",
+        "69c253a47dd2cbbc59470adc",
+        "69c253c38e385e82a3a48be0",
+        "69bc0ea185fdc0bce2460424",
+        "69c253161f04d10cf34403f0",
+        "69c2537379cbeea931debce5",
+        "69c4067eef1e04155694d061",
+        "69c253f7612208202bf08301",
+        "69c2541ac4a68806b8e4bf28",
+        "69c406ef12580b42af81a7ca",
+        "69c2543d6a781e156fe07ef2",
+        "69c2545afb4c3b7b35c2da74",
+        "69c4071ac2fcf394f98af341",
+        "69c25470842fea1304b717c5",
+        "69c2548bd7a14394405fd605",
+        "69c407475a2023468598fb9e",
+        "69c255276b5dc10551b6d21c",
+        "69c25544086a1b958b5794ed",
+        "69c4078bdf5403103afa9b63",
+        "69c2555cc2a0bbc57a69c14f",
+        "69c255762549e4e06efd1e94",
+        "69c407b7f280981081fd709a",
+        "69c25876ceaae71964b3b3f7",
+        "69c2624d3d11477454c55ede",
+        "69c407db174260ec96f8b75b",
+        "69c4024b765974c0ea0a5085",
+        "69c4027c16fc6949595b2582",
+        "69c4081c734770f04793157a",
+        "69c402930cb21eae19bf5197",
+        "69c402aabcc860aff10a802e",
+        "69c408558cdcc9eb7970346d",
+        "69c402c83d00743f04e77cc5",
+        "69c402dd09abf430375bb78b",
+        "6a1d78d60c5d61844becb67b",
+        "6a1c5de948e6fcf3cf11898e",
+        "6a1c8768eb10ae958e056f50",
+        "6a1d79d7cbb0ac72696734de",
+        "6a1c5ef7371517e067ca1913",
+        "6a1c881d181291080a9ee938",
+        "69c4089cabc9c53a11275bae",
+        "69c4038e9e2eb2192b04c44d",
+        "69c403a8ac98f91bd502a884",
+        "69c408cae82732cc774e8e71",
+        "69c403bfafffdac73300cb7c",
+        "69c403d5f86185a8c589ccb6",
+        "69c408f5a000cccf427010e7",
+        "69c403e8410af9c067a9e887",
+        "69c404016f75657a8bc0bf83",
+        "69c4091fe120a4299299e904",
+        "69c40412689297cb084d457d",
+        "69c4042ca63a611ba16cf4fb",
+        "69c409719850154353f50f7c",
+        "69c4044c4f8f26d286d6a507",
+        "69c4051e2b4f6bb24a1b3b6b",
+        "69c409bf097ed54fb6bc0a33",
+        "69c4053832fe5cd8cac32d9f",
+        "69c4054f9fa30a824bc5e993",
+        "69c409f6498d5949208ef4ad",
+        "69c40569b11c5c228397795a",
+        "69c4058c4893c6d48fb4a09c",
+        "69c40a279000843bd02b4168",
+        "69c405a694d65b24a7a3c5c9",
+        "69c405bd081e28a87ea91658",
+        "69c40a5891db1ce9aa53a40e",
+        "69c405d1cfe145639b161021",
+        "69c405eb1a8b338cbcbef5b1",
+        "69c40a8a4b9521a3263414b7",
+        "69c405ffa68cd9010a9c39ec",
+        "69c406155b82612e0c619413",
+        "69c40ab1e01e7e3dcd59d12f",
+        "69c4062bc34405c4ec3b3e4d",
+        "69c4063fa6c1b52abc5d5e5c",
+        "6a1d85d5e836ffce72e11044",
+        "6a1c7347301f2a3d681f074a",
+        "6a1c980b5aa46dce19935303",
+        "6a1d8783917b3e617ce0b0ea",
+        "6a1c73efb7abe78d57d8d30b",
+        "6a1c98c8d071efd187acbe8e"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": [
+        "SPT is already PvE"
+      ]
+    },
+    "6a26eb537c34573f6c2dd27f": {
+      "name": "2 000 TarCoins",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a26eb537c34573f6c2dd27f"
+      ],
+      "problem": "TarCoin packs are sold for real money",
+      "notes": []
+    },
+    "6a2a879b62d8a4e121a50a86": {
+      "name": "Stash Bundle 80/80",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 80,
+      "coveredOffers": [
+        "6a2a879b62d8a4e121a50a86",
+        "69c504e2f785a1a63dd307ee"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "6a3e7b40cddf5ba6232f490d": {
+      "name": "The Unheard Edition Upgrade",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a3e7b40cddf5ba6232f490d"
+      ],
+      "problem": "The store can't change your game edition",
+      "notes": []
+    },
+    "6a46981da1132c0a632db21c": {
+      "name": "Stash Expansion x2",
+      "kind": "single",
+      "countable": true,
+      "customizations": [],
+      "stashRows": 2,
+      "coveredOffers": [
+        "6a46981da1132c0a632db21c"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "6a4b72f9d3daa2e5f2032bfa": {
+      "name": "PMC Voice Pack \"Nikita\"",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "690d4eef8cef6e31cb0d7b88",
+          "type": "voice",
+          "from": "offer items"
+        },
+        {
+          "id": "690d4eda458927196f0775f8",
+          "type": "voice",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a4b72f9d3daa2e5f2032bfa",
+        "69c504f834ecb5f259c8fce3",
+        "6a4b7859733fdbb334057d5a"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a58a1a4e499e46c0ea3f150": {
+      "name": "Classified Documents x20",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a58a1a4e499e46c0ea3f150"
+      ],
+      "problem": "There is no battle pass in SPT 4.1",
+      "notes": []
+    },
+    "6a58a242d3b182f1d025ab0c": {
+      "name": "Classified Documents x40",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a58a242d3b182f1d025ab0c"
+      ],
+      "problem": "There is no battle pass in SPT 4.1",
+      "notes": []
+    },
+    "6a58a2d0429519fc74675ae4": {
+      "name": "Classified Documents x75",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a58a2d0429519fc74675ae4"
+      ],
+      "problem": "There is no battle pass in SPT 4.1",
+      "notes": []
+    },
+    "6a58a327e02e6e9eb0767df7": {
+      "name": "Classified Documents x250",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a58a327e02e6e9eb0767df7"
+      ],
+      "problem": "There is no battle pass in SPT 4.1",
+      "notes": []
+    },
+    "6a58a3615ab69ce9535dd036": {
+      "name": "Classified Documents x500",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a58a3615ab69ce9535dd036"
+      ],
+      "problem": "There is no battle pass in SPT 4.1",
+      "notes": []
+    },
+    "6a6342cb0c9b1cb867f470ac": {
+      "name": "USEC Corsair Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "692eb29640d144d02606c301",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a6342cb0c9b1cb867f470ac"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a6343dc50aeb5ede6659f37": {
+      "name": "BEAR Watch Lower",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "692ea5d840d144d02606c2fd",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a6343dc50aeb5ede6659f37"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a63456333e78899494ac198": {
+      "name": "USEC Corsair",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "692eb267311ead1025025618",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "692eb29640d144d02606c301",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a63456333e78899494ac198",
+        "6a63406253099ed87f52dd89",
+        "6a6342cb0c9b1cb867f470ac"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a6346b2964f57808d4971fc": {
+      "name": "BEAR Watch",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "692ea575e6b51e2e680c14e5",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "692ea5d840d144d02606c2fd",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a6346b2964f57808d4971fc",
+        "6a633b6e135223d747796ad9",
+        "6a6343dc50aeb5ede6659f37"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69bc0c0e4f6c02392fbb086c": {
+      "name": "USEC Gold Squadron",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6943e6c4f5320785380eb0ec",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6943e6f371a234d6c00d598a",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69bc0c0e4f6c02392fbb086c",
+        "69c253a47dd2cbbc59470adc",
+        "69c253c38e385e82a3a48be0"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69bc0ea185fdc0bce2460424": {
+      "name": "USEC Fahrenheit",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "697a1bed4fd85417be07c5a6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c654fd85417be07c5a8",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69bc0ea185fdc0bce2460424",
+        "69c253161f04d10cf34403f0",
+        "69c2537379cbeea931debce5"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c253161f04d10cf34403f0": {
+      "name": "USEC Fahrenheit Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "697a1bed4fd85417be07c5a6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c253161f04d10cf34403f0"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c253a47dd2cbbc59470adc": {
+      "name": "USEC Gold Squadron Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6943e6c4f5320785380eb0ec",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c253a47dd2cbbc59470adc"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c253f7612208202bf08301": {
+      "name": "USEC Winter Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675fd6dc7a57e0b2a00e340a",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c253f7612208202bf08301"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c25470842fea1304b717c5": {
+      "name": "USEC Woodland Infiltrator Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5d1f623386f7744bcd135833",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c25470842fea1304b717c5"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c255276b5dc10551b6d21c": {
+      "name": "USEC Night Patrol Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5f5f46086760b4138443b358",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c255276b5dc10551b6d21c"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c2555cc2a0bbc57a69c14f": {
+      "name": "USEC Urban Responder Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5e9dcb9c86f7743e20652f25",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c2555cc2a0bbc57a69c14f"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c25876ceaae71964b3b3f7": {
+      "name": "USEC AC Ranger Green Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043a3910bcdf80ff0e9f7c",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c25876ceaae71964b3b3f7"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c402930cb21eae19bf5197": {
+      "name": "USEC Deadly Frog Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6750713a65b30e16220465d6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c402930cb21eae19bf5197"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4038e9e2eb2192b04c44d": {
+      "name": "BEAR Arktika Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "697a1c1fd753995683085542",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4038e9e2eb2192b04c44d"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c403bfafffdac73300cb7c": {
+      "name": "BEAR Senezh Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6945416cd456b032ae071604",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c403bfafffdac73300cb7c"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c403e8410af9c067a9e887": {
+      "name": "BEAR Winter Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675998aba378f89a3e089b5c",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c403e8410af9c067a9e887"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4044c4f8f26d286d6a507": {
+      "name": "BEAR Telnik Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5e4bb08f86f774069619fbbc",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4044c4f8f26d286d6a507"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4053832fe5cd8cac32d9f": {
+      "name": "BEAR Zaslon Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5df8e5c886f7744a122d6834",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4053832fe5cd8cac32d9f"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c40569b11c5c228397795a": {
+      "name": "BEAR G99 Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5f5f45df0bc58666c37e7832",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c40569b11c5c228397795a"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c405a694d65b24a7a3c5c9": {
+      "name": "BEAR Classic Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043da77502eca33a08cad4",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c405a694d65b24a7a3c5c9"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c405d1cfe145639b161021": {
+      "name": "BEAR OPS MGS Black",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043dc4c8949a435906e436",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c405d1cfe145639b161021"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c405ffa68cd9010a9c39ec": {
+      "name": "BEAR Nord Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "67506a0bf31909748c0dcdb6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c405ffa68cd9010a9c39ec"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4062bc34405c4ec3b3e4d": {
+      "name": "BEAR Instructor Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675696bb7a69ab97c30a09f6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4062bc34405c4ec3b3e4d"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4067eef1e04155694d061": {
+      "name": "USEC Scadi",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675fd6dc7a57e0b2a00e340a",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675fd71c1c153e52f1050fd6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4067eef1e04155694d061",
+        "69c253f7612208202bf08301",
+        "69c2541ac4a68806b8e4bf28"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4071ac2fcf394f98af341": {
+      "name": "USEC Woodland Infiltrator",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5d1f623386f7744bcd135833",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5d1f648a86f7744bcd135841",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4071ac2fcf394f98af341",
+        "69c25470842fea1304b717c5",
+        "69c2548bd7a14394405fd605"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c407475a2023468598fb9e": {
+      "name": "USEC Night Patrol",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5f5f46086760b4138443b358",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dccd686f774343b592592",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c407475a2023468598fb9e",
+        "69c255276b5dc10551b6d21c",
+        "69c25544086a1b958b5794ed"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c407b7f280981081fd709a": {
+      "name": "USEC AC Ranger Green",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043a3910bcdf80ff0e9f7c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a8dc8949a435906e42c",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c407b7f280981081fd709a",
+        "69c25876ceaae71964b3b3f7",
+        "69c2624d3d11477454c55ede"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4081c734770f04793157a": {
+      "name": "USEC Deadly Frog",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6750713a65b30e16220465d6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675070a550f7ea9dc604afc7",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4081c734770f04793157a",
+        "69c402930cb21eae19bf5197",
+        "69c402aabcc860aff10a802e"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c4089cabc9c53a11275bae": {
+      "name": "BEAR Arktika",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "697a1c1fd753995683085542",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "697a1c34cd967770800e8029",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c4089cabc9c53a11275bae",
+        "69c4038e9e2eb2192b04c44d",
+        "69c403a8ac98f91bd502a884"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c408cae82732cc774e8e71": {
+      "name": "BEAR Senezh",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6945416cd456b032ae071604",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "6945419bbea259180a06f6b2",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c408cae82732cc774e8e71",
+        "69c403bfafffdac73300cb7c",
+        "69c403d5f86185a8c589ccb6"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "69c408f5a000cccf427010e7": {
+      "name": "BEAR Morozko",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675998aba378f89a3e089b5c",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67599889a378f89a3e089b5a",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c408f5a000cccf427010e7",
+        "69c403e8410af9c067a9e887",
+        "69c404016f75657a8bc0bf83"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c409719850154353f50f7c": {
+      "name": "BEAR Old School",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5e4bb08f86f774069619fbbc",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5df8e72186f7741263108806",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c409719850154353f50f7c",
+        "69c4044c4f8f26d286d6a507",
+        "69c4051e2b4f6bb24a1b3b6b"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c409bf097ed54fb6bc0a33": {
+      "name": "BEAR Zaslon",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5df8e5c886f7744a122d6834",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5e9dcc8a86f77434375990e2",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c409bf097ed54fb6bc0a33",
+        "69c4053832fe5cd8cac32d9f",
+        "69c4054f9fa30a824bc5e993"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c409f6498d5949208ef4ad": {
+      "name": "BEAR G99",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5f5f45df0bc58666c37e7832",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "5f5f46fa5021ce62144be7bd",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c409f6498d5949208ef4ad",
+        "69c40569b11c5c228397795a",
+        "69c4058c4893c6d48fb4a09c"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c40a279000843bd02b4168": {
+      "name": "BEAR Classic",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043da77502eca33a08cad4",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e047502eca33a08cad6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c40a279000843bd02b4168",
+        "69c405a694d65b24a7a3c5c9",
+        "69c405bd081e28a87ea91658"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c40a5891db1ce9aa53a40e": {
+      "name": "BEAR Cyclone",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "66043dc4c8949a435906e436",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e1dc8949a435906e438",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c40a5891db1ce9aa53a40e",
+        "69c405d1cfe145639b161021",
+        "69c405eb1a8b338cbcbef5b1"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c40a8a4b9521a3263414b7": {
+      "name": "BEAR Nord",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "67506a0bf31909748c0dcdb6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506fe494cadd62770abbe6",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c40a8a4b9521a3263414b7",
+        "69c405ffa68cd9010a9c39ec",
+        "69c406155b82612e0c619413"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c40ab1e01e7e3dcd59d12f": {
+      "name": "BEAR Instructor",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "675696bb7a69ab97c30a09f6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675697337a69ab97c30a09f8",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c40ab1e01e7e3dcd59d12f",
+        "69c4062bc34405c4ec3b3e4d",
+        "69c4063fa6c1b52abc5d5e5c"
+      ],
+      "problem": null,
+      "notes": []
+    },
+    "69c504f834ecb5f259c8fce3": {
+      "name": "PMC Voice Pack \"Nikita\" BEAR",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "690d4eef8cef6e31cb0d7b88",
+          "type": "voice",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "69c504f834ecb5f259c8fce3"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1c5ef7371517e067ca1913": {
+      "name": "USEC Gen 4 Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69ef7cd445f58c90fa099ab2",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1c5ef7371517e067ca1913"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1c73efb7abe78d57d8d30b": {
+      "name": "BEAR Slavianka Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69ef7caf99eabc008b09980f",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1c73efb7abe78d57d8d30b"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1d79d7cbb0ac72696734de": {
+      "name": "USEC Gen 4",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69ef7cd445f58c90fa099ab2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c77fd73ad53ac0ac5e5",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1d79d7cbb0ac72696734de",
+        "6a1c5ef7371517e067ca1913",
+        "6a1c881d181291080a9ee938"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a1d8783917b3e617ce0b0ea": {
+      "name": "BEAR Slavianka",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "69ef7caf99eabc008b09980f",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c9845f58c90fa099aac",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a1d8783917b3e617ce0b0ea",
+        "6a1c73efb7abe78d57d8d30b",
+        "6a1c98c8d071efd187acbe8e"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a4b7859733fdbb334057d5a": {
+      "name": "PMC Voice Pack \"Nikita\" USEC",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "690d4eda458927196f0775f8",
+          "type": "voice",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a4b7859733fdbb334057d5a"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a633b6e135223d747796ad9": {
+      "name": "BEAR Watch Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "692ea575e6b51e2e680c14e5",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a633b6e135223d747796ad9"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a63406253099ed87f52dd89": {
+      "name": "USEC Corsair Upper",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "692eb267311ead1025025618",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a63406253099ed87f52dd89"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a831e000a66a685a19ace26": {
+      "name": "",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6a86df2254304bc4eb06c37a",
+          "type": "floor",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a831e000a66a685a19ace26"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a831ed7d79cf92819f74c87": {
+      "name": "",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6a86df54697fb20fa70d37bd",
+          "type": "wall",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a831ed7d79cf92819f74c87"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a831f1cd966101253d2d45f": {
+      "name": "",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6a86de41697fb20fa70d37b8",
+          "type": "ceiling",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a831f1cd966101253d2d45f"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6a96bfbd206a3a67556896fe": {
+      "name": "Hideout Style: \"Rave\"",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6a86df2254304bc4eb06c37a",
+          "type": "floor",
+          "from": "offer items"
+        },
+        {
+          "id": "6a86df54697fb20fa70d37bd",
+          "type": "wall",
+          "from": "offer items"
+        },
+        {
+          "id": "6a86de41697fb20fa70d37b8",
+          "type": "ceiling",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6a96bfbd206a3a67556896fe",
+        "6a831e000a66a685a19ace26",
+        "6a831ed7d79cf92819f74c87",
+        "6a831f1cd966101253d2d45f"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6abe5a23e16b19a11d6865d4": {
+      "name": "USEC Voice Pack \"Tony\"",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6a1d7767b27e39cbd4054a37",
+          "type": "voice",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6abe5a23e16b19a11d6865d4"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6abe5f0a431a09e79b1a0c11": {
+      "name": "BEAR Voice Pack \"Den\"",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6abc1725b750ab704b028037",
+          "type": "voice",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6abe5f0a431a09e79b1a0c11"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6aba35c1d683d3d6cac7ba93": {
+      "name": "5 000 000 RUB",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6aba35c1d683d3d6cac7ba93"
+      ],
+      "problem": "4.1 can't deliver GAME_REWARD",
+      "notes": []
+    },
+    "6aba620b4adb11a2d146b589": {
+      "name": "10 000 000 RUB",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6aba620b4adb11a2d146b589"
+      ],
+      "problem": "4.1 can't deliver GAME_REWARD",
+      "notes": []
+    },
+    "6aba62d265ef794de733f1ad": {
+      "name": "25 000 000 RUB",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6aba62d265ef794de733f1ad"
+      ],
+      "problem": "4.1 can't deliver GAME_REWARD",
+      "notes": []
+    },
+    "6aba637a78fdfa8b1bcb1e65": {
+      "name": "50 000 000 RUB",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6aba637a78fdfa8b1bcb1e65"
+      ],
+      "problem": "4.1 can't deliver GAME_REWARD",
+      "notes": []
+    },
+    "6aba64032f5913a4b6345841": {
+      "name": "100 000 000 RUB",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6aba64032f5913a4b6345841"
+      ],
+      "problem": "4.1 can't deliver GAME_REWARD",
+      "notes": []
+    },
+    "6aba66869b516ba00b859031": {
+      "name": "250 000 000 RUB",
+      "kind": "single",
+      "countable": false,
+      "customizations": [],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6aba66869b516ba00b859031"
+      ],
+      "problem": "4.1 can't deliver GAME_REWARD",
+      "notes": []
+    },
+    "6ae04e4546b8330b2a847f0f": {
+      "name": "",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6acf39694a8e45c81506a6e9",
+          "type": "floor",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae04e4546b8330b2a847f0f"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae04f3afa3c20d637028716": {
+      "name": "",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6acf394bd5e58156f10a8f6a",
+          "type": "ceiling",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae04f3afa3c20d637028716"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae04f85926ba051c73f0f77": {
+      "name": "",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6acf399973cbffda7101405b",
+          "type": "wall",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae04f85926ba051c73f0f77"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae04fcdc7ece3cba3004b54": {
+      "name": "Hideout Style: \"Your Own Celestial Empire\"",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6acf39694a8e45c81506a6e9",
+          "type": "floor",
+          "from": "offer items"
+        },
+        {
+          "id": "6acf394bd5e58156f10a8f6a",
+          "type": "ceiling",
+          "from": "offer items"
+        },
+        {
+          "id": "6acf399973cbffda7101405b",
+          "type": "wall",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae04fcdc7ece3cba3004b54",
+        "6ae04e4546b8330b2a847f0f",
+        "6ae04f3afa3c20d637028716",
+        "6ae04f85926ba051c73f0f77"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae056ae9aa93f849164eaa9": {
+      "name": "",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6acf3564544ea940ab09344e",
+          "type": "floor",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae056ae9aa93f849164eaa9"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae0571bee063c64b202d1f5": {
+      "name": "",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6acf353f544ea940ab09344b",
+          "type": "ceiling",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae0571bee063c64b202d1f5"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae05779b2d81aab591515e4": {
+      "name": "",
+      "kind": "single",
+      "countable": true,
+      "customizations": [
+        {
+          "id": "6acf358d343a6539f304b8fc",
+          "type": "wall",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae05779b2d81aab591515e4"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae057c060db0a509b7d8f59": {
+      "name": "Hideout Style: \"Once Upon a Time in Tarkov\"",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6acf3564544ea940ab09344e",
+          "type": "floor",
+          "from": "offer items"
+        },
+        {
+          "id": "6acf353f544ea940ab09344b",
+          "type": "ceiling",
+          "from": "offer items"
+        },
+        {
+          "id": "6acf358d343a6539f304b8fc",
+          "type": "wall",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae057c060db0a509b7d8f59",
+        "6ae056ae9aa93f849164eaa9",
+        "6ae0571bee063c64b202d1f5",
+        "6ae05779b2d81aab591515e4"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae07db7d4fbff8476ec54e3": {
+      "name": "USEC Autumn Gear Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "6750713a65b30e16220465d6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "675070a550f7ea9dc604afc7",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043a697502eca33a08cace",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043ab1c8949a435906e42e",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7cd445f58c90fa099ab2",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c77fd73ad53ac0ac5e5",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae07db7d4fbff8476ec54e3",
+        "69c4081c734770f04793157a",
+        "69c402930cb21eae19bf5197",
+        "69c402aabcc860aff10a802e",
+        "69c407db174260ec96f8b75b",
+        "69c4024b765974c0ea0a5085",
+        "69c4027c16fc6949595b2582",
+        "6a1d79d7cbb0ac72696734de",
+        "6a1c5ef7371517e067ca1913",
+        "6a1c881d181291080a9ee938"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    },
+    "6ae084065aa61a5c40884eb9": {
+      "name": "BEAR Autumn Gear Bundle",
+      "kind": "single",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "67506a0bf31909748c0dcdb6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "67506fe494cadd62770abbe6",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043dc4c8949a435906e436",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "66043e1dc8949a435906e438",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7caf99eabc008b09980f",
+          "type": "suite",
+          "from": "offer items"
+        },
+        {
+          "id": "69ef7c9845f58c90fa099aac",
+          "type": "suite",
+          "from": "offer items"
+        }
+      ],
+      "stashRows": 0,
+      "coveredOffers": [
+        "6ae084065aa61a5c40884eb9",
+        "69c40a8a4b9521a3263414b7",
+        "69c405ffa68cd9010a9c39ec",
+        "69c406155b82612e0c619413",
+        "69c40a5891db1ce9aa53a40e",
+        "69c405d1cfe145639b161021",
+        "69c405eb1a8b338cbcbef5b1",
+        "6a1d8783917b3e617ce0b0ea",
+        "6a1c73efb7abe78d57d8d30b",
+        "6a1c98c8d071efd187acbe8e"
+      ],
+      "problem": null,
+      "requiresMod": "WTT-ContentBackport",
+      "notes": []
+    }
+  }
+}

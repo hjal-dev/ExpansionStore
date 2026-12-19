@@ -1,0 +1,14 @@
+Backups/
+References/
+Release/
+ThirdPartySrc/
+Client/ThirdParty/
+**/bin/
+**/obj/
+*.csproj
+*.xaml
+*.xml
+*.props
+*.targets
+*.config
+*.slnx

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>ExpansionStore.Browser</AssemblyName>
+    <RootNamespace>ExpansionStore.Store</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DuckiumRepo Condition="'$(DuckiumRepo)' == ''">..\..\..\Duckium</DuckiumRepo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExpansionStore\ExpansionStore.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <Reference Include="Duckium.Unity"><HintPath>$(DuckiumRepo)\Unity\bin\$(Configuration)\Duckium.Unity.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>..\..\References\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>..\..\References\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Comfort"><HintPath>..\..\References\Comfort.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="spt-common"><HintPath>..\..\References\spt-common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>..\..\References\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>..\..\References\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>..\..\References\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>..\..\References\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>..\..\References\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>..\..\References\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>..\..\References\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.VideoModule"><HintPath>..\..\References\UnityEngine.VideoModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

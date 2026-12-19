@@ -1,0 +1,8 @@
+{
+  "stashRowsCap": 80,
+  "debugGrantEnabled": false,
+  "loadExampleExtension": false,
+  "writeApiSnapshot": true,
+  "exchangeLimitTarCoins": 1000,
+  "exchangeWindowHours": 12
+}

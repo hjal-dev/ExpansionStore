@@ -1,0 +1,269 @@
+﻿{
+    "version":  1,
+    "offers":  {
+                   "46bac80166c5054f01d6f652":  {
+                                                    "name":  "ARENABATTLE",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "ARENABATTLE"
+                                                },
+                   "10ddf2a032747a3386105d5a":  {
+                                                    "name":  "BITCOIN",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "BITCOIN"
+                                                },
+                   "1f2d125c9d08b88843e5ebec":  {
+                                                    "name":  "BSGBIRTHDAY2023",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "BSGBIRTHDAY2023"
+                                                },
+                   "19ee274031b467b278a4cc8c":  {
+                                                    "name":  "Christmas2022",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "Christmas2022"
+                                                },
+                   "6e37496f372a010774b37885":  {
+                                                    "name":  "CUPSERIES",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "CUPSERIES"
+                                                },
+                   "61c8400073063fe9ee3c1569":  {
+                                                    "name":  "DISCORD",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "DISCORD"
+                                                },
+                   "d8e18d5e9065f05747dcd9e3":  {
+                                                    "name":  "ETSREWARD",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "ETSREWARD"
+                                                },
+                   "e71320e0ab3c93a564484c37":  {
+                                                    "name":  "GROUNDZERO2",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "GROUNDZERO2"
+                                                },
+                   "c6cfa2dd7838d8cc81b2ca4e":  {
+                                                    "name":  "KILLA",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "KILLA"
+                                                },
+                   "254b828b8252726b4cebea42":  {
+                                                    "name":  "KONTOROVICH",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "KONTOROVICH"
+                                                },
+                   "95f280ab06f32782a9dbffc8":  {
+                                                    "name":  "LUNARNEWYEAR2024",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "LUNARNEWYEAR2024"
+                                                },
+                   "ea052d0f652697540d9e6931":  {
+                                                    "name":  "NewYear2021",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "NewYear2021"
+                                                },
+                   "469f9d8d0fb420c342e13eb1":  {
+                                                    "name":  "NewYear2023",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "NewYear2023"
+                                                },
+                   "90b236986b9a18edb3fc5be7":  {
+                                                    "name":  "NewYear2024",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "NewYear2024"
+                                                },
+                   "50b33c5f0321d24745ab5105":  {
+                                                    "name":  "NOESCAPE",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "NOESCAPE"
+                                                },
+                   "7dd5a4b7cb23ffada5197ae2":  {
+                                                    "name":  "OBDOLBOS",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "OBDOLBOS"
+                                                },
+                   "f4bf4e7ade096d8080327da8":  {
+                                                    "name":  "ROADMAP",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "ROADMAP"
+                                                },
+                   "e41fa9ba100a2f5a422af0f2":  {
+                                                    "name":  "THICC",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "THICC"
+                                                },
+                   "cc4828ca7b855860d8106201":  {
+                                                    "name":  "TOKTOK1M",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "TOKTOK1M"
+                                                },
+                   "8d8fb5ce3ce463dfbf5a26e5":  {
+                                                    "name":  "TWITCHNEWYEARS2023",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "TWITCHNEWYEARS2023"
+                                                },
+                   "5b4a3226917b90be6ac415c4":  {
+                                                    "name":  "1CLICKDRESSUP",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "1CLICKDRESSUP"
+                                                },
+                   "1d135869f4df5b86fc73b9c5":  {
+                                                    "name":  "500CIGARETTES",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "500CIGARETTES"
+                                                },
+                   "a5f3566050304b619832796b":  {
+                                                    "name":  "ARMORPLATES",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "ARMORPLATES"
+                                                },
+                   "7794041b2301fffe4b380caa":  {
+                                                    "name":  "BARMALEY",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "BARMALEY"
+                                                },
+                   "4482e8646b99f642ed269263":  {
+                                                    "name":  "CHOMP",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "CHOMP"
+                                                },
+                   "c51d9243b5bc85360b97403c":  {
+                                                    "name":  "CWX",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "CWX"
+                                                },
+                   "d0a6719ba16476bc7386578c":  {
+                                                    "name":  "GROUNDZERO",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "GROUNDZERO"
+                                                },
+                   "80105c7bd6ad80fad6f812a3":  {
+                                                    "name":  "HESOYAM",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "HESOYAM"
+                                                },
+                   "30ccb9f97ab637d4258dc4fb":  {
+                                                    "name":  "HIDEOUTCAT",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "HIDEOUTCAT"
+                                                },
+                   "6f95d636171cf540098a04d2":  {
+                                                    "name":  "IAMMIGHTY",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "IAMMIGHTY"
+                                                },
+                   "1f701c1b716ed25114b16dc1":  {
+                                                    "name":  "IL2CPP",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "IL2CPP"
+                                                },
+                   "e027c08de317541ad7e961ff":  {
+                                                    "name":  "LEFTHANDHEADEYES",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "LEFTHANDHEADEYES"
+                                                },
+                   "5248ffc2f5d22314a0202d84":  {
+                                                    "name":  "NIGHTWING",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "NIGHTWING"
+                                                },
+                   "a790a448b7f8ac2ab103c5ed":  {
+                                                    "name":  "PINEWOOD",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "PINEWOOD"
+                                                },
+                   "80abfae7eb3e7857f0cdf6b0":  {
+                                                    "name":  "RELEASEISCOMING",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "RELEASEISCOMING"
+                                                },
+                   "29877650dcbf644b7bb118eb":  {
+                                                    "name":  "RICHANDEXPENSIVE",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "RICHANDEXPENSIVE"
+                                                },
+                   "b9d5858d2704ec118f092d3e":  {
+                                                    "name":  "S00NS00N",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "S00NS00N"
+                                                },
+                   "39b41a40f5b06b26fff54a58":  {
+                                                    "name":  "SPLASH",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "SPLASH"
+                                                },
+                   "01d3fac5c2bdd0c827a1297b":  {
+                                                    "name":  "STREAMERLOOT",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "STREAMERLOOT"
+                                                },
+                   "ec63914c0e617aa9c4941b7e":  {
+                                                    "name":  "TERKOIZ",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "TERKOIZ"
+                                                },
+                   "e13215f09ff2956f15dac013":  {
+                                                    "name":  "TRAMBON",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "TRAMBON"
+                                                },
+                   "175771dc65c614d97d594378":  {
+                                                    "name":  "UNHEARD",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "UNHEARD"
+                                                },
+                   "2116b1a3616334771bb36d7c":  {
+                                                    "name":  "VALENS",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "VALENS"
+                                                },
+                   "71c0a261390a9c9a11ffe53d":  {
+                                                    "name":  "WAFFLE",
+                                                    "kind":  "giftPack",
+                                                    "countable":  false,
+                                                    "gift":  "WAFFLE"
+                                                }
+               }
+}

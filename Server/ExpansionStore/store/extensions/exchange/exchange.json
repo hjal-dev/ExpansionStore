@@ -1,0 +1,36 @@
+﻿{
+    "currencies":  [
+                       {
+                           "tpl":  "5449016a4bdc2d6f028b456f",
+                           "name":  "Roubles",
+                           "symbol":  "₽",
+                           "amountPerStep":  1000,
+                           "tarCoinStep":  1,
+                           "image":  "/files/shop/7e57085248bc4f3ba10e5ac9.webp"
+                       },
+                       {
+                           "tpl":  "5696686a4bdc2da3298b456a",
+                           "name":  "Dollars",
+                           "symbol":  "$",
+                           "amountPerStep":  8,
+                           "tarCoinStep":  1,
+                           "image":  "/files/shop/212152b7769e49e09fa16abf.webp"
+                       },
+                       {
+                           "tpl":  "569668774bdc2da2298b4568",
+                           "name":  "Euros",
+                           "symbol":  "€",
+                           "amountPerStep":  7,
+                           "tarCoinStep":  1,
+                           "image":  "/files/shop/64e667455a0b4f43a1894fe6.webp"
+                       },
+                       {
+                           "tpl":  "5d235b4d86f7742e017bc88a",
+                           "name":  "GP coins",
+                           "symbol":  "GP coins",
+                           "amountPerStep":  2,
+                           "tarCoinStep":  15,
+                           "image":  "/files/shop/232dd519e2af43269e061c8f.webp"
+                       }
+                   ]
+}
