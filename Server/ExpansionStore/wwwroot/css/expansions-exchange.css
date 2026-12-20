@@ -580,10 +580,6 @@
     inset: 0;
     height: auto;
 }
-.duckium .main-layout:not([data-v]), .duckium .empty-layout:not([data-v]) {
-    width: calc(100vh * 16 / 9);
-}
-
 img.purchase-banner__img--mono:not([data-v]) {
     background-color: var(--color-surface-base);
 }

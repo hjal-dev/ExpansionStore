@@ -4,6 +4,23 @@
     color: var(--color-text-primary-warm, #b4b49a);
 }
 
+[b-312weuew2y] .main-layout {
+    width: 100%;
+    aspect-ratio: auto;
+}
+
+[b-312weuew2y] .main-layout__body {
+    width: 100%;
+    max-width: 2400px;
+    margin-inline: auto;
+}
+
+[b-312weuew2y] .catalog-item-page__main-content {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+}
+
 [b-312weuew2y] .product-gallery__thumb {
     width: 150px;
     flex: 0 0 auto;
