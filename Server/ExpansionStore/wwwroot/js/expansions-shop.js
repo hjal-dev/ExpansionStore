@@ -445,6 +445,8 @@ if (/ Servo\//.test(navigator.userAgent)) {
 window.shopExit = function () {
     if (window.vuplex) {
         window.vuplex.postMessage({ type: 'closeShop', payload: {} });
+    } else if (typeof window.duckium?.send === 'function') {
+        window.duckium.send('CloseShop');
     }
 };
 
@@ -480,7 +482,7 @@ window.shopExit = function () {
         } else if (back) {
             back.click();
         } else {
-            post({ type: 'closeShop', payload: {} });
+            window.shopExit();
         }
     });
 
