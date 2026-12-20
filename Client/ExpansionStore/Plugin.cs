@@ -6,7 +6,7 @@ using BepInEx.Logging;
 
 namespace ExpansionStore
 {
-    [BepInPlugin("com.hj.expansionstore", "Expansion Store", "1.0.0")]
+    [BepInPlugin("com.hj.expansionstore", "Expansion Store", "1.0.1")]
     [BepInDependency("com.hj.duckium", "1.0.0")]
     [BepInDependency(FIKA_HEADLESS, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
