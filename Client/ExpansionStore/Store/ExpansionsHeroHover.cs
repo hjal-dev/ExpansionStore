@@ -22,8 +22,9 @@ namespace ExpansionStore.Store
         public CanvasGroup Description;
         public Image Figure;
         public Sprite[] Frames;
-        public AudioClip HoverSound;
-        public AudioClip ClickSound;
+        // Looked up by name at play time: EmbeddedAssets rebuilds clips after an audio reset (raid end).
+        private const string HOVER_SOUND = "shop_entrance_hover";
+        private const string CLICK_SOUND = "shop_entrance_click";
 
         private bool _hovered;
         private float _hoveredFor;
@@ -33,7 +34,7 @@ namespace ExpansionStore.Store
         {
             _hovered = true;
             _hoveredFor = 0f;
-            Play(HoverSound);
+            Play(HOVER_SOUND);
         }
 
         public void OnPointerExit(PointerEventData eventData)
@@ -49,7 +50,7 @@ namespace ExpansionStore.Store
                 return;
             }
 
-            Play(ClickSound);
+            Play(CLICK_SOUND);
             StoreLauncher.Open();
         }
 
@@ -113,9 +114,15 @@ namespace ExpansionStore.Store
             Figure.sprite = Frames[index];
         }
 
-        private static void Play(AudioClip clip)
+        private static void Play(string name)
         {
-            if (clip != null && Singleton<GUISounds>.Instantiated)
+            if (!Singleton<GUISounds>.Instantiated)
+            {
+                return;
+            }
+
+            AudioClip clip = EmbeddedAssets.Clip(name);
+            if (clip != null)
             {
                 Singleton<GUISounds>.Instance.PlaySound(clip);
             }

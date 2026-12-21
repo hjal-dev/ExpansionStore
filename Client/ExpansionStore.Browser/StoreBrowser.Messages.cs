@@ -114,6 +114,8 @@ namespace ExpansionStore.Store
                     _uiSound.outputAudioMixerGroup = UiMixerGroup();
                 }
 
+                UnityEngine.Audio.AudioMixerGroup uiGroup = _uiSound.outputAudioMixerGroup;
+                Plugin.Log.LogInfo("store sound '" + name + "' group='" + (uiGroup != null ? uiGroup.name : "null") + "'");
                 _uiSound.PlayOneShot(clip);
             }
         }
