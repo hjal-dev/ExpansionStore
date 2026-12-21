@@ -31,6 +31,7 @@ namespace ExpansionStore.Store
             source.outputAudioMixerGroup = group;
             source.clip = clip;
             source.Play();
+            Plugin.Log.LogInfo("store loop '" + clipName + "' group='" + (group != null ? group.name : "null") + "' playing=" + source.isPlaying);
             return source;
         }
 

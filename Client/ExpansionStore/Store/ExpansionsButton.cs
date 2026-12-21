@@ -160,8 +160,8 @@ namespace ExpansionStore.Store
             hover.Description = descriptionFade;
             hover.Figure = figure;
             hover.Frames = frames.ToArray();
-            hover.HoverSound = EmbeddedAssets.Clip("shop_entrance_hover");
-            hover.ClickSound = EmbeddedAssets.Clip("shop_entrance_click");
+            EmbeddedAssets.Clip("shop_entrance_hover"); // warm the cache so the first hover doesn't decode the WAV
+            EmbeddedAssets.Clip("shop_entrance_click");
 
             clickArea.SetAsFirstSibling();
         }
