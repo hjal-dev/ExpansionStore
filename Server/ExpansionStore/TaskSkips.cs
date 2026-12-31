@@ -107,7 +107,6 @@ public class TaskSkips(
         if (used.Ok && used.Message == null && active)
         {
             FinishObjectives(task, progress);
-            logger.Info("[ExpansionStore] " + PlayerName.Of(sessionId) + " skipped task " + task.QuestName + " (" + taskId + ")");
         }
 
         return used;
@@ -205,18 +204,6 @@ public class TaskSkipCallbacks(TaskSkips skips, HttpResponseUtil httpResponseUti
         try
         {
             response = await skips.Skip(sessionId, request, cancellationToken);
-            if (!response.Ok)
-            {
-                logger.Info(
-                    "[ExpansionStore] "
-                        + PlayerName.Of(sessionId)
-                        + " was refused a task skip: "
-                        + response.Message
-                        + " ("
-                        + response.Error
-                        + ")"
-                );
-            }
         }
         catch (Exception error)
         {

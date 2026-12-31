@@ -225,7 +225,7 @@ public class RequirementChecker(
         }
         catch (Exception error)
         {
-            logger.Warning("[ExpansionStore] couldn't read " + sessionId + " to check offer requirements: " + error);
+            logger.Warning("[ExpansionStore] couldn't read " + PlayerName.Of(sessionId) + " to check offer requirements: " + error);
         }
 
         DateTime now = DateTime.UtcNow;

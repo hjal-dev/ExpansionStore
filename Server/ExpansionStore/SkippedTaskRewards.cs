@@ -13,7 +13,7 @@ using SPTarkov.Server.Core.Models.Enums;
 namespace ExpansionStore.Server;
 
 [Injectable(InjectionType.Singleton, TypePriority = OnLoadOrder.PostLoad)]
-public class SkippedTaskRewards(TarCoinLedger ledger, ISptLogger<SkippedTaskRewards> logger) : IOnLoad
+public class SkippedTaskRewards(TarCoinLedger ledger) : IOnLoad
 {
     public static SkippedTaskRewards? Instance { get; private set; }
 
@@ -47,9 +47,6 @@ public class SkippedTaskRewards(TarCoinLedger ledger, ISptLogger<SkippedTaskRewa
             return all;
         }
 
-        logger.Info(
-            "[ExpansionStore] " + PlayerName.Of(sessionId) + " handed in skipped task " + taskId + ", its TarCoin reward was left out"
-        );
         return kept;
     }
 }

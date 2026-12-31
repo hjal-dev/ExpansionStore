@@ -122,20 +122,6 @@ public class TarCoinBank(
             profileLock.Release();
         }
 
-        logger.Info(
-            "[ExpansionStore] '"
-                + change.ModName
-                + "' "
-                + (change.Amount > 0 ? "gave " : "took ")
-                + size
-                + " TarCoins ("
-                + TarCoinNotices.Clean(change.Reason)
-                + "), "
-                + PlayerName.Of(sessionId)
-                + " has "
-                + result.Balance
-                + " now"
-        );
         notices.Ping(sessionId);
         return result;
     }

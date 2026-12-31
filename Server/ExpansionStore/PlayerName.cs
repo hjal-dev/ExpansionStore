@@ -20,10 +20,10 @@ public class PlayerName(SaveServer saveServer) : IOnLoad
     {
         if (_profiles == null || !_profiles.ProfileExists(sessionId))
         {
-            return sessionId.ToString();
+            return "a player";
         }
 
         string? name = _profiles.GetProfile(sessionId).CharacterData?.PmcData?.Info?.Nickname;
-        return string.IsNullOrEmpty(name) ? sessionId.ToString() : name + " (" + sessionId + ")";
+        return string.IsNullOrEmpty(name) ? "a player" : name;
     }
 }

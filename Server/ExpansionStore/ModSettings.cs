@@ -57,25 +57,6 @@ public class ModSettings(ModHelper modHelper, ISptLogger<ModSettings> logger)
         get { return Path.Combine(ModFolder, "data"); }
     }
 
-    public string DescribeChanges()
-    {
-        ModConfig normal = new ModConfig();
-        List<string> changes = new List<string>();
-        AddChange(changes, "stashRowsCap", Config.StashRowsCap, normal.StashRowsCap);
-        AddChange(changes, "exchangeLimitTarCoins", Config.ExchangeLimitTarCoins, normal.ExchangeLimitTarCoins);
-        AddChange(changes, "exchangeWindowHours", Config.ExchangeWindowHours, normal.ExchangeWindowHours);
-        AddChange(changes, "debugGrantEnabled", Config.DebugGrantEnabled, normal.DebugGrantEnabled);
-        return string.Join(", ", changes);
-    }
-
-    private static void AddChange(List<string> changes, string name, object value, object normal)
-    {
-        if (!value.Equals(normal))
-        {
-            changes.Add(name + " = " + value);
-        }
-    }
-
     private void EnsureLoaded()
     {
         if (_config != null)

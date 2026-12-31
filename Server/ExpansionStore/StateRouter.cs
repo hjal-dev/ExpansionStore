@@ -31,7 +31,7 @@ public class StateCallbacks(WalletService wallet, HttpResponseUtil httpResponseU
         }
         catch (Exception error)
         {
-            logger.Error("[ExpansionStore] could not build state for " + sessionId + ": " + error);
+            logger.Error("[ExpansionStore] could not build state for " + PlayerName.Of(sessionId) + ": " + error);
             response = new StateResponse();
             response.Ok = false;
             response.Error = error.Message;

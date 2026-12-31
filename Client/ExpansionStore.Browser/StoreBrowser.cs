@@ -229,10 +229,6 @@ namespace ExpansionStore.Store
             }
 
             _pageLoaded = true;
-            float seconds = Time.unscaledTime - _openedAt;
-            Plugin.Log.LogInfo(
-                "store page loaded with Duckium in " + seconds.ToString("0.0") + " s (" + Screen.width + "x" + Screen.height + ")"
-            );
         }
 
         private volatile bool _closeRequested;

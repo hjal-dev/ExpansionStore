@@ -105,7 +105,7 @@ namespace ExpansionStore.Store
                 string path = Path.Combine(BrowserFolder, BROWSER_DLL);
                 if (!File.Exists(path))
                 {
-                    Plugin.Log.LogWarning("the store can't open, this file is missing: " + path);
+                    Plugin.Log.LogWarning("the store can't open, this file is missing: " + BROWSER_DLL);
                     return false;
                 }
 

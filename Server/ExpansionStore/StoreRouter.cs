@@ -187,7 +187,7 @@ public class StoreCallbacks(
         }
         catch (Exception error)
         {
-            logger.Error("[ExpansionStore] kit prices failed for " + sessionId + ": " + error);
+            logger.Error("[ExpansionStore] kit prices failed for " + PlayerName.Of(sessionId) + ": " + error);
             response.Ok = false;
         }
 
@@ -208,7 +208,7 @@ public class StoreCallbacks(
         }
         catch (Exception error)
         {
-            logger.Error("[ExpansionStore] exchange failed for " + sessionId + ": " + error);
+            logger.Error("[ExpansionStore] exchange failed for " + PlayerName.Of(sessionId) + ": " + error);
             result = new ExchangeResult
             {
                 Ok = false,
@@ -322,7 +322,7 @@ public class StoreCallbacks(
         }
         catch (Exception error)
         {
-            logger.Error("[ExpansionStore] purchase failed for " + sessionId + ": " + error);
+            logger.Error("[ExpansionStore] purchase failed for " + PlayerName.Of(sessionId) + ": " + error);
             response = new PurchaseResponse();
             response.Error = "server_error";
             response.Message = error.Message;
@@ -342,7 +342,7 @@ public class StoreCallbacks(
         }
         catch (Exception error)
         {
-            logger.Error("[ExpansionStore] debug grant failed for " + sessionId + ": " + error);
+            logger.Error("[ExpansionStore] debug grant failed for " + PlayerName.Of(sessionId) + ": " + error);
             response = new PurchaseResponse();
             response.Error = "server_error";
             response.Message = error.Message;

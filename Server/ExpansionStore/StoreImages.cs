@@ -25,7 +25,7 @@ public class StoreImages(
         string folder = Path.Combine(catalog.StoreFolder, "images");
         if (!Directory.Exists(folder))
         {
-            logger.Warning("[ExpansionStore] no store images at " + folder + ". Reinstall the mod");
+            logger.Warning("[ExpansionStore] no store images in store/images. Reinstall the mod");
             return Task.CompletedTask;
         }
 

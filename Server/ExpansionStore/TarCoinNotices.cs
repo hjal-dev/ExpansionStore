@@ -171,7 +171,7 @@ public class NoticesCallbacks(
         }
         catch (Exception error)
         {
-            logger.Error("[ExpansionStore] could not read the TarCoin messages for " + sessionId + ": " + error);
+            logger.Error("[ExpansionStore] could not read the TarCoin messages for " + PlayerName.Of(sessionId) + ": " + error);
             response = new NoticesResponse();
             response.Ok = false;
         }

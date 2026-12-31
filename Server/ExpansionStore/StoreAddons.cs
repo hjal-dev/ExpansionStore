@@ -186,10 +186,6 @@ public class StoreAddons(ModSettings settings, CodeAddons codeAddons, ISptLogger
             {
                 logger.Warning("[ExpansionStore] add-on at " + addon.Folder + " skipped: " + addon.Problem);
             }
-            else if (addon.Disabled)
-            {
-                logger.Info("[ExpansionStore] add-on '" + addon.Name + "' is switched off in addon-overrides.json");
-            }
 
             addons.Add(addon);
         }

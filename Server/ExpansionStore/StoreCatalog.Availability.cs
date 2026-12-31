@@ -19,9 +19,6 @@ public partial class StoreCatalog
             prices[id] = amount;
         }
 
-        int buyable = 0;
-        int missingClothing = 0;
-
         foreach (KeyValuePair<string, OfferGrant> entry in _grants)
         {
             string id = entry.Key;
@@ -52,7 +49,6 @@ public partial class StoreCatalog
             else if (missing > 0)
             {
                 availability.Reason = missing + " item(s) don't exist in this game version";
-                missingClothing++;
             }
             else if (grant.Gift != null && !giftService.GiftExists(grant.Gift))
             {
@@ -83,25 +79,7 @@ public partial class StoreCatalog
             else
             {
                 availability.Purchasable = true;
-                buyable++;
             }
-        }
-
-        logger.Info(
-            "[ExpansionStore] "
-                + buyable
-                + " of "
-                + _grants.Count
-                + " cards can be bought, "
-                + missingClothing
-                + " need clothing this server doesn't have. Add-ons: "
-                + extensions.DescribeAddons()
-        );
-
-        string changes = settings.DescribeChanges();
-        if (changes.Length > 0)
-        {
-            logger.Info("[ExpansionStore] changed in config.json: " + changes);
         }
     }
 

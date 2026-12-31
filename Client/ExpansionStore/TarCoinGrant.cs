@@ -85,7 +85,6 @@ namespace ExpansionStore
                 }
 
                 _status = "Granted " + amount.ToString("N0") + ", balance " + result.Balance.ToString("N0");
-                Plugin.Log.LogInfo("debug grant: " + _status);
 
                 ServerState.Refresh();
             }

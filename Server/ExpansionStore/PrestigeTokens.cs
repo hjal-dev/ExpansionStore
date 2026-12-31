@@ -110,13 +110,6 @@ public class PrestigeTokens(TokenService tokens, SaveServer saveServer, Template
         }
 
         request = whole;
-        logger.Info(
-            "[ExpansionStore] prestige token used by "
-                + PlayerName.Of(sessionId)
-                + ": "
-                + whole.Count
-                + " stash item(s) go to their messages"
-        );
     }
 }
 

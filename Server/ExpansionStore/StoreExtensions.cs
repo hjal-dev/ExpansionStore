@@ -72,20 +72,6 @@ public class StoreExtensions(
         return found;
     }
 
-    public string DescribeAddons()
-    {
-        List<string> names = new List<string>();
-        foreach (AddonInfo addon in addons.GetAll())
-        {
-            if (addon.Problem == null && !addon.Disabled)
-            {
-                names.Add(addon.Name + " " + addon.Version);
-            }
-        }
-
-        return names.Count == 0 ? "none" : string.Join(", ", names);
-    }
-
     public bool HasOwnPrice(string offerId)
     {
         return addons.Overrides.Prices!.TryGetValue(offerId, out int amount) && amount > 0;
