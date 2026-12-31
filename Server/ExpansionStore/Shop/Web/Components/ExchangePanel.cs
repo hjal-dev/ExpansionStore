@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.Web;
+using SPTarkov.Common.Models.Logging;
 using SPTarkov.Server.Core.Models.Common;
 
 namespace ExpansionStore.Server.Shop.Web.Components;
@@ -16,6 +17,9 @@ public class ExchangePanel : ComponentBase
 {
     [Inject]
     private ExchangeService Exchange { get; set; } = null!;
+
+    [Inject]
+    private ISptLogger<ExchangePanel> Logger { get; set; } = null!;
 
     [Parameter]
     public string? Token { get; set; }
@@ -156,13 +160,16 @@ public class ExchangePanel : ComponentBase
 
         _busy = true;
         _confirming = false;
-        ExchangeResult result = await Exchange.ExchangeAsync(
-            new MongoId(Token),
-            currency.Tpl,
-            _tarCoins,
-            Guid.NewGuid().ToString("N"),
-            default
-        );
+        ExchangeResult result;
+        try
+        {
+            result = await Exchange.ExchangeAsync(new MongoId(Token), currency.Tpl, _tarCoins, Guid.NewGuid().ToString("N"), default);
+        }
+        catch (Exception error)
+        {
+            Logger.Error("[ExpansionStore] exchange failed for " + PlayerName.Of(new MongoId(Token)) + ": " + error);
+            result = new ExchangeResult { Message = "the server couldn't finish it" };
+        }
         _busy = false;
 
         ExchangeToast toast = new ExchangeToast();

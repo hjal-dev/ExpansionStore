@@ -95,7 +95,6 @@ public class ExchangeService(
 )
 {
     private const long MailStorageSeconds = 365L * 24 * 60 * 60;
-    private const int RememberedRequests = 200;
 
     private ExchangeFile? _file;
 
@@ -141,7 +140,7 @@ public class ExchangeService(
         string profileId = sessionId.ToString();
         if (string.IsNullOrEmpty(tpl) || string.IsNullOrEmpty(requestId) || requestId.Length > 64)
         {
-            return Refuse(sessionId, "bad_request", "currency and requestId are required");
+            return Refuse("bad_request", "currency and requestId are required");
         }
 
         ExchangeCurrency? currency = null;
@@ -155,13 +154,13 @@ public class ExchangeService(
 
         if (currency == null)
         {
-            return Refuse(sessionId, "unknown_currency", "No exchange for " + tpl);
+            return Refuse("unknown_currency", "No exchange for " + tpl);
         }
 
         int step = Math.Max(1, currency.TarCoinStep);
         if (tarCoins <= 0 || tarCoins % step != 0)
         {
-            return Refuse(sessionId, "bad_amount", currency.Name + " is exchanged in steps of " + step + " TC");
+            return Refuse("bad_amount", currency.Name + " is exchanged in steps of " + step + " TC");
         }
 
         SemaphoreSlim profileLock = ledger.GetLock(profileId);
@@ -171,7 +170,7 @@ public class ExchangeService(
             PmcData? pmc = saveServer.GetProfile(sessionId)?.CharacterData?.PmcData;
             if (pmc == null)
             {
-                return Refuse(sessionId, "no_profile", "No PMC profile for this session");
+                return Refuse("no_profile", "No PMC profile for this session");
             }
 
             LedgerData data = ledger.Load(profileId);
@@ -190,13 +189,13 @@ public class ExchangeService(
             long remaining = limiter.GetRemaining(data, now);
             if (tarCoins > remaining)
             {
-                return Refuse(sessionId, "exchange_limit", tarCoins + " TC is more than the " + remaining + " TC exchange budget left");
+                return Refuse("exchange_limit", tarCoins + " TC is more than the " + remaining + " TC exchange budget left");
             }
 
             long balance = WalletService.ComputeBalance(earnings.Earned(pmc), data);
             if (tarCoins > balance)
             {
-                return Refuse(sessionId, "insufficient_funds", tarCoins + " TC, balance is " + balance);
+                return Refuse("insufficient_funds", tarCoins + " TC, balance is " + balance);
             }
 
             long amount = tarCoins / step * currency.AmountPerStep;
@@ -208,11 +207,7 @@ public class ExchangeService(
             mailSendService.SendSystemMessageToPlayer(sessionId, "Expansion Store: exchange " + label, items, MailStorageSeconds);
 
             data.Spent += tarCoins;
-            data.ProcessedRequests.Add(requestId);
-            while (data.ProcessedRequests.Count > RememberedRequests)
-            {
-                data.ProcessedRequests.RemoveAt(0);
-            }
+            data.RememberRequest(requestId);
 
             LedgerEntry entry = new LedgerEntry();
             entry.Time = now.ToString("o");
@@ -223,9 +218,8 @@ public class ExchangeService(
             data.History.Add(entry);
             ledger.Save(profileId, data);
 
-            await saveServer.SaveProfileAsync(sessionId, cancellationToken);
+            await store.SavePaidProfileAsync(sessionId);
 
-            logger.Info("[ExpansionStore] " + PlayerName.Of(sessionId) + " exchanged " + tarCoins + " TarCoins for " + label);
             return new ExchangeResult
             {
                 Ok = true,
@@ -258,9 +252,8 @@ public class ExchangeService(
         return info;
     }
 
-    private ExchangeResult Refuse(MongoId sessionId, string error, string message)
+    private static ExchangeResult Refuse(string error, string message)
     {
-        logger.Info("[ExpansionStore] " + PlayerName.Of(sessionId) + " was refused an exchange: " + message + " (" + error + ")");
         return new ExchangeResult
         {
             Ok = false,

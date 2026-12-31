@@ -59,11 +59,11 @@ public partial class TarcoinStoreService
 
         if (bought > 0)
         {
-            if (bought < wanted)
+            return new ShopPurchaseReceipt(ShopPurchaseOutcome.Success, Guid.NewGuid().ToString("N"))
             {
-                logger.Warning("[ExpansionStore] bought " + bought + " of " + wanted + " of " + offerId + ", then refused: " + error);
-            }
-            return new ShopPurchaseReceipt(ShopPurchaseOutcome.Success, Guid.NewGuid().ToString("N"));
+                Bought = bought,
+                StoppedBy = bought < wanted ? OutcomeFor(error) : ShopPurchaseOutcome.Success,
+            };
         }
 
         return new ShopPurchaseReceipt(OutcomeFor(error));

@@ -66,7 +66,7 @@ public class ClientMods
 }
 
 [Injectable(InjectionType.Singleton)]
-public class TokenService(TarCoinLedger ledger, ISptLogger<TokenService> logger)
+public class TokenService(TarCoinLedger ledger)
 {
     public static readonly Dictionary<string, string> Names = new Dictionary<string, string>
     {
@@ -141,11 +141,7 @@ public class TokenService(TarCoinLedger ledger, ISptLogger<TokenService> logger)
         }
 
         data.Tokens[kind] = owned - amount;
-        data.ProcessedRequests.Add(requestId);
-        while (data.ProcessedRequests.Count > 200)
-        {
-            data.ProcessedRequests.RemoveAt(0);
-        }
+        data.RememberRequest(requestId);
 
         LedgerEntry entry = new LedgerEntry();
         entry.Time = DateTime.UtcNow.ToString("o");
@@ -164,17 +160,6 @@ public class TokenService(TarCoinLedger ledger, ISptLogger<TokenService> logger)
         response.Ok = true;
         response.Remaining = owned - amount;
         response.Tokens = new Dictionary<string, int>(data.Tokens);
-        logger.Info(
-            "[ExpansionStore] "
-                + PlayerName.Of(new MongoId(profileId))
-                + " used "
-                + amount
-                + " x "
-                + Names[kind]
-                + ", "
-                + response.Remaining
-                + " left"
-        );
         return response;
     }
 }

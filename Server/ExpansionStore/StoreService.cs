@@ -38,8 +38,6 @@ public partial class StoreService(
     ISptLogger<StoreService> logger
 )
 {
-    private const int RememberedRequests = 200;
-
     private const long MailStorageSeconds = 365L * 24 * 60 * 60;
 
     public Task<PurchaseResponse> PurchaseAsync(
@@ -73,7 +71,6 @@ public partial class StoreService(
             }
 
             ledger.Save(profileId, data);
-            logger.Info("[ExpansionStore] " + PlayerName.Of(sessionId) + " redeemed the discount code " + data.DiscountCode);
             return "Code redeemed: " + rules.GetDiscountPercent(data) + "% off your next purchase";
         }
         finally
@@ -131,9 +128,9 @@ public partial class StoreService(
     {
         string profileId = sessionId.ToString();
 
-        if (string.IsNullOrEmpty(offerId) || string.IsNullOrEmpty(requestId) || requestId.Length > 64)
+        if (string.IsNullOrEmpty(offerId) || string.IsNullOrEmpty(requestId) || (!free && requestId.Length > 64))
         {
-            return Refuse(sessionId, "bad_request", "offerId and requestId (up to 64 characters) are both required");
+            return Refuse("bad_request", "offerId and requestId (up to 64 characters) are both required");
         }
 
         SemaphoreSlim profileLock = ledger.GetLock(profileId);
@@ -146,7 +143,7 @@ public partial class StoreService(
             PmcData? pmc = profile?.CharacterData?.PmcData;
             if (profile == null || pmc == null)
             {
-                return Refuse(sessionId, "no_profile", "No PMC profile for this session");
+                return Refuse("no_profile", "No PMC profile for this session");
             }
 
             LedgerData data = ledger.Load(profileId);
@@ -163,17 +160,17 @@ public partial class StoreService(
             OfferAvailability? availability = catalog.GetAvailability(offerId);
             if (grant == null || availability == null)
             {
-                return Refuse(sessionId, "unknown_offer", "No offer " + offerId);
+                return Refuse("unknown_offer", "No offer " + offerId);
             }
 
             if (!availability.Purchasable && !(free && api.IsHidden(offerId)))
             {
-                return Refuse(sessionId, "not_purchasable", grant.Name + ": " + availability.Reason);
+                return Refuse("not_purchasable", grant.Name + ": " + availability.Reason);
             }
 
             if (free && grant.Exchange)
             {
-                return Refuse(sessionId, "not_purchasable", grant.Name + " is a TarCoin exchange and can't be given");
+                return Refuse("not_purchasable", grant.Name + " is a TarCoin exchange and can't be given");
             }
 
             DateTime boughtAt = DateTime.UtcNow;
@@ -185,14 +182,14 @@ public partial class StoreService(
                     ?? rules.GetBlockReason(offerId, data, boughtAt);
                 if (unmet != null)
                 {
-                    return Refuse(sessionId, "requirements_not_met", grant.Name + ": " + unmet);
+                    return Refuse("requirements_not_met", grant.Name + ": " + unmet);
                 }
             }
 
             int price = free ? 0 : rules.GetPrice(sessionId, profile, data, offerId, availability.Price, grant.Exchange);
             if (shownPrice.HasValue && shownPrice.Value != price)
             {
-                return Refuse(sessionId, "price_changed", grant.Name + " costs " + price + " TC now, the card showed " + shownPrice.Value);
+                return Refuse("price_changed", grant.Name + " costs " + price + " TC now, the card showed " + shownPrice.Value);
             }
 
             if (grant.Exchange && !free)
@@ -204,7 +201,6 @@ public partial class StoreService(
                     DateTime? freeAt = exchangeLimiter.WhenAffordable(data, price, now);
                     string when = freeAt.HasValue ? ". Available again in " + ExchangeLimiter.FormatWait(freeAt.Value - now) : "";
                     return Refuse(
-                        sessionId,
                         "exchange_limit",
                         grant.Name
                             + " costs "
@@ -221,7 +217,7 @@ public partial class StoreService(
 
             if (!grant.Countable && data.OwnedOffers.Contains(offerId))
             {
-                return Refuse(sessionId, "already_owned", grant.Name + " is already bought");
+                return Refuse("already_owned", grant.Name + " is already bought");
             }
 
             int alreadyUnlocked = CountAlreadyUnlocked(profile, grant);
@@ -236,7 +232,7 @@ public partial class StoreService(
                 && alreadyUnlocked == grant.Customizations.Count
             )
             {
-                return Refuse(sessionId, "already_owned", "You already have everything in " + grant.Name);
+                return Refuse("already_owned", "You already have everything in " + grant.Name);
             }
 
             Gift? gift = null;
@@ -244,13 +240,13 @@ public partial class StoreService(
             {
                 if (WalletService.GetReceivedGiftIds(profile).Contains(grant.Gift))
                 {
-                    return Refuse(sessionId, "already_owned", grant.Name + ": gift " + grant.Gift + " was already received");
+                    return Refuse("already_owned", grant.Name + ": gift " + grant.Gift + " was already received");
                 }
 
                 gift = giftService.GetGiftById(grant.Gift);
                 if (gift == null)
                 {
-                    return Refuse(sessionId, "not_purchasable", grant.Name + ": gift " + grant.Gift + " doesn't exist on this server");
+                    return Refuse("not_purchasable", grant.Name + ": gift " + grant.Gift + " doesn't exist on this server");
                 }
             }
 
@@ -258,7 +254,6 @@ public partial class StoreService(
             if (grant.StashRows > 0 && data.StashRowsBought + grant.StashRows > rowsCap)
             {
                 return Refuse(
-                    sessionId,
                     "stash_cap",
                     grant.Name + " would take bought stash lines to " + (data.StashRowsBought + grant.StashRows) + ", the cap is " + rowsCap
                 );
@@ -267,20 +262,20 @@ public partial class StoreService(
             long balance = GetBalance(pmc, data);
             if (!free && balance < price)
             {
-                return Refuse(sessionId, "insufficient_funds", grant.Name + " costs " + price + ", balance is " + balance);
+                return Refuse("insufficient_funds", grant.Name + " costs " + price + ", balance is " + balance);
             }
 
             List<Item> mailItems = BuildMailItems(grant);
             List<Item> kitItems = BuildKitItems(grant);
             if (grant.ItemTree.HasValue && kitItems.Count == 0)
             {
-                return Refuse(sessionId, "not_purchasable", grant.Name + ": the kit's loadout couldn't be read");
+                return Refuse("not_purchasable", grant.Name + ": the kit's loadout couldn't be read");
             }
             mailItems.AddRange(kitItems);
 
             if (!free && !rules.TryTakeStock(offerId))
             {
-                return Refuse(sessionId, "requirements_not_met", grant.Name + ": Sold out");
+                return Refuse("requirements_not_met", grant.Name + ": Sold out");
             }
 
             string? customProblem = DeliverCustomRewards(sessionId, profile, offerId, requestId, grant, data);
@@ -290,7 +285,7 @@ public partial class StoreService(
                 {
                     rules.ReturnStock(offerId);
                 }
-                return Refuse(sessionId, "delivery_failed", grant.Name + ": " + customProblem);
+                return Refuse("delivery_failed", grant.Name + ": " + customProblem);
             }
 
             PurchaseResponse response = new PurchaseResponse();
@@ -304,7 +299,7 @@ public partial class StoreService(
                     {
                         rules.ReturnStock(offerId);
                     }
-                    return Refuse(sessionId, "delivery_failed", "This profile has no bonus list, so stash rows can't be added");
+                    return Refuse("delivery_failed", "This profile has no bonus list, so stash rows can't be added");
                 }
 
                 await SendStashRowsNotification(sessionId, pmc, grant.StashRows);
@@ -342,7 +337,7 @@ public partial class StoreService(
             }
             AddOwned(data, grant, offerId);
             rules.RecordPurchase(offerId, data, boughtAt, !free);
-            RememberRequest(data, requestId);
+            data.RememberRequest(requestId);
 
             LedgerEntry entry = new LedgerEntry();
             entry.Time = DateTime.UtcNow.ToString("o");
@@ -356,18 +351,7 @@ public partial class StoreService(
 
             ledger.Save(profileId, data);
 
-            await saveServer.SaveProfileAsync(sessionId, cancellationToken);
-
-            logger.Info(
-                "[ExpansionStore] "
-                    + PlayerName.Of(sessionId)
-                    + (free ? " was given '" : " bought '")
-                    + grant.Name
-                    + "' for "
-                    + price
-                    + " TarCoins"
-                    + DescribeDelivery(response)
-            );
+            await SavePaidProfileAsync(sessionId);
 
             if (data.Notices.Count > 0)
             {
@@ -406,12 +390,12 @@ public partial class StoreService(
 
         if (!settings.Config.DebugGrantEnabled)
         {
-            return Refuse(sessionId, "grant_disabled", "debugGrantEnabled is false in config.json");
+            return Refuse("grant_disabled", "debugGrantEnabled is false in config.json");
         }
 
         if (amount <= 0 || amount > 1000000)
         {
-            return Refuse(sessionId, "bad_request", "amount must be between 1 and 1,000,000");
+            return Refuse("bad_request", "amount must be between 1 and 1,000,000");
         }
 
         SemaphoreSlim profileLock = ledger.GetLock(profileId);
@@ -422,7 +406,7 @@ public partial class StoreService(
             PmcData? pmc = saveServer.GetProfile(sessionId)?.CharacterData?.PmcData;
             if (pmc == null)
             {
-                return Refuse(sessionId, "no_profile", "No PMC profile for this session");
+                return Refuse("no_profile", "No PMC profile for this session");
             }
 
             LedgerData data = ledger.Load(profileId);
@@ -480,13 +464,21 @@ public partial class StoreService(
         }
     }
 
-    private static void RememberRequest(LedgerData data, string requestId)
+    public async Task SavePaidProfileAsync(MongoId sessionId)
     {
-        data.ProcessedRequests.Add(requestId);
-
-        while (data.ProcessedRequests.Count > RememberedRequests)
+        try
         {
-            data.ProcessedRequests.RemoveAt(0);
+            await saveServer.SaveProfileAsync(sessionId);
+        }
+        catch (Exception error)
+        {
+            logger.Error(
+                "[ExpansionStore] "
+                    + PlayerName.Of(sessionId)
+                    + " paid, but the profile couldn't be written ("
+                    + error.GetType().Name
+                    + "). SPT tries again when the profile changes. Check for free disk space and programs that block user/profiles"
+            );
         }
     }
 
@@ -499,33 +491,8 @@ public partial class StoreService(
         return response;
     }
 
-    private static string DescribeDelivery(PurchaseResponse response)
+    private static PurchaseResponse Refuse(string error, string message)
     {
-        List<string> parts = new List<string>();
-        if (response.DeliveredCustomizations > 0)
-        {
-            parts.Add(response.DeliveredCustomizations + " clothing, voice or hideout style(s)");
-        }
-        if (response.SkippedCustomizations > 0)
-        {
-            parts.Add(response.SkippedCustomizations + " already owned");
-        }
-        if (response.DeliveredStashRows > 0)
-        {
-            parts.Add(response.DeliveredStashRows + " stash line(s)");
-        }
-        if (response.DeliveredItems > 0)
-        {
-            parts.Add(response.DeliveredItems + " item stack(s) by mail");
-        }
-
-        return parts.Count == 0 ? "" : ": " + string.Join(", ", parts);
-    }
-
-    private PurchaseResponse Refuse(MongoId sessionId, string error, string message)
-    {
-        logger.Info("[ExpansionStore] " + PlayerName.Of(sessionId) + " was refused: " + message + " (" + error + ")");
-
         PurchaseResponse response = new PurchaseResponse();
         response.Ok = false;
         response.Error = error;

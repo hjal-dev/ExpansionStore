@@ -19,8 +19,6 @@ public class ApiBackendConnector(StoreApi store, ApiBackend backend) : IOnLoad
 [Injectable(InjectionType.Singleton)]
 public class ApiBackend(TarCoinLedger ledger, StoreService storeService, StoreCatalog catalog, TarCoinNotices notices) : IStoreBackend
 {
-    private const int RememberedRequests = 200;
-
     public bool Owns(MongoId sessionId, string offerId)
     {
         return ledger.Load(sessionId.ToString()).OwnedOffers.Contains(offerId);
@@ -48,8 +46,9 @@ public class ApiBackend(TarCoinLedger ledger, StoreService storeService, StoreCa
             return result;
         }
 
-        PurchaseResponse response = storeService
-            .GiveCardAsync(sessionId, offerId, "card-" + requestId, reason, CancellationToken.None)
+        PurchaseResponse response = Task.Run(() =>
+                storeService.GiveCardAsync(sessionId, offerId, LedgerData.CardRequestPrefix + requestId, reason, CancellationToken.None)
+            )
             .GetAwaiter()
             .GetResult();
         result.Ok = response.Ok;
@@ -105,10 +104,6 @@ public class ApiBackend(TarCoinLedger ledger, StoreService storeService, StoreCa
 
             data.Tokens[tokenId] = have + change;
             data.ModRequests.Add(key);
-            if (data.ModRequests.Count > RememberedRequests)
-            {
-                data.ModRequests.RemoveRange(0, data.ModRequests.Count - RememberedRequests);
-            }
             ledger.Save(profileId, data);
             notices.Ping(sessionId);
             result.Ok = true;

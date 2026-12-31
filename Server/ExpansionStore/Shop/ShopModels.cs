@@ -214,7 +214,12 @@ public enum ShopPurchaseOutcome
     PriceChanged,
 }
 
-public sealed record ShopPurchaseReceipt(ShopPurchaseOutcome Outcome, string? TransactionId = null);
+public sealed record ShopPurchaseReceipt(ShopPurchaseOutcome Outcome, string? TransactionId = null)
+{
+    public int Bought { get; init; }
+
+    public ShopPurchaseOutcome StoppedBy { get; init; }
+}
 
 public static class ShopPurchaseOutcomeExtensions
 {

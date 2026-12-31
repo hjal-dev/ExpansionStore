@@ -39,7 +39,7 @@ public class HideoutSkipResponse : TokenUseResponse
 }
 
 [Injectable(InjectionType.Singleton)]
-public class HideoutSkips(TokenService tokens, SaveServer saveServer, ISptLogger<HideoutSkips> logger)
+public class HideoutSkips(TokenService tokens, SaveServer saveServer)
 {
     public const int SecondsPerToken = 6 * 60 * 60;
 
@@ -102,15 +102,6 @@ public class HideoutSkips(TokenService tokens, SaveServer saveServer, ISptLogger
             if (used.Ok && used.Message == null)
             {
                 target.CompleteTime = (int)now;
-                logger.Info(
-                    "[ExpansionStore] "
-                        + PlayerName.Of(sessionId)
-                        + " skipped the "
-                        + HideoutKits.AreaName(request.Area)
-                        + " upgrade ("
-                        + response.Cost
-                        + " token(s))"
-                );
             }
 
             return response;
@@ -169,15 +160,6 @@ public class HideoutSkips(TokenService tokens, SaveServer saveServer, ISptLogger
             if (used.Ok && used.Message == null)
             {
                 craft.Progress = total;
-                logger.Info(
-                    "[ExpansionStore] "
-                        + PlayerName.Of(sessionId)
-                        + " skipped craft "
-                        + request.RecipeId
-                        + " ("
-                        + response.Cost
-                        + " token(s))"
-                );
             }
 
             return response;
@@ -209,31 +191,28 @@ public class HideoutSkipRouter(JsonUtil jsonUtil, HideoutSkipCallbacks callbacks
         jsonUtil,
         [
             new RouteAction<HideoutSkipRequest>("/expansionstore/hideout/skip", async (url, info, sessionId, output, cancellationToken) =>
-                callbacks.Skip(sessionId, info)
+                await callbacks.Skip(sessionId, info)
             ),
         ]
     ) { }
 
 [Injectable]
-public class HideoutSkipCallbacks(HideoutSkips skips, HttpResponseUtil httpResponseUtil, ISptLogger<HideoutSkipCallbacks> logger)
+public class HideoutSkipCallbacks(
+    HideoutSkips skips,
+    StoreService store,
+    HttpResponseUtil httpResponseUtil,
+    ISptLogger<HideoutSkipCallbacks> logger
+)
 {
-    public string Skip(MongoId sessionId, HideoutSkipRequest? request)
+    public async ValueTask<string> Skip(MongoId sessionId, HideoutSkipRequest? request)
     {
         HideoutSkipResponse response;
         try
         {
             response = skips.Skip(sessionId, request);
-            if (!response.Ok)
+            if (response.Ok && request?.Quote == false)
             {
-                logger.Info(
-                    "[ExpansionStore] "
-                        + PlayerName.Of(sessionId)
-                        + " was refused a skip: "
-                        + response.Message
-                        + " ("
-                        + response.Error
-                        + ")"
-                );
+                await store.SavePaidProfileAsync(sessionId);
             }
         }
         catch (Exception error)

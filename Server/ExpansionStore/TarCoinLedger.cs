@@ -2,11 +2,16 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.Models.Common;
 
 namespace ExpansionStore.Server;
 
 public class LedgerData
 {
+    public const string CardRequestPrefix = "card-";
+
+    private const int RememberedShopRequests = 200;
+
     [JsonPropertyName("version")]
     public int Version { get; set; } = 1;
 
@@ -54,6 +59,17 @@ public class LedgerData
 
     [JsonPropertyName("usedCodes")]
     public List<string> UsedCodes { get; set; } = new List<string>();
+
+    public void RememberRequest(string requestId)
+    {
+        ProcessedRequests.Add(requestId);
+
+        List<string> shopRequests = ProcessedRequests.FindAll(id => !id.StartsWith(CardRequestPrefix));
+        for (int i = 0; i < shopRequests.Count - RememberedShopRequests; i++)
+        {
+            ProcessedRequests.Remove(shopRequests[i]);
+        }
+    }
 }
 
 public class LedgerEntry
@@ -129,45 +145,29 @@ public class TarCoinLedger(ModSettings settings, ISptLogger<TarCoinLedger> logge
         }
         catch (JsonException error)
         {
-            logger.Error("[ExpansionStore] TarCoin ledger for " + profileId + " is corrupt, refusing to use it: " + path);
-            throw new InvalidDataException("TarCoin ledger is corrupt: " + path, error);
+            logger.Error(
+                "[ExpansionStore] the TarCoin file of "
+                    + PlayerName.Of(new MongoId(profileId))
+                    + " in user/mods/ExpansionStore/data is damaged and won't be used. Restore it from a backup"
+            );
+            throw new InvalidDataException("TarCoin ledger is corrupt", error);
         }
 
         if (data == null)
         {
-            throw new InvalidDataException("TarCoin ledger is empty: " + path);
+            throw new InvalidDataException("TarCoin ledger is empty");
         }
 
-        if (data.OwnedOffers == null)
-        {
-            data.OwnedOffers = new List<string>();
-        }
-
-        if (data.ProcessedRequests == null)
-        {
-            data.ProcessedRequests = new List<string>();
-        }
-
-        if (data.SkippedTasks == null)
-        {
-            data.SkippedTasks = new Dictionary<string, long>();
-        }
-
-        if (data.ModRequests == null)
-        {
-            data.ModRequests = new List<string>();
-        }
-
-        if (data.Notices == null)
-        {
-            data.Notices = new List<string>();
-        }
-
-        if (data.History == null)
-        {
-            data.History = new List<LedgerEntry>();
-        }
-
+        data.OwnedOffers ??= new List<string>();
+        data.ProcessedRequests ??= new List<string>();
+        data.Tokens ??= new Dictionary<string, int>();
+        data.SkippedTasks ??= new Dictionary<string, long>();
+        data.ModRequests ??= new List<string>();
+        data.Notices ??= new List<string>();
+        data.History ??= new List<LedgerEntry>();
+        data.Bought ??= new Dictionary<string, int>();
+        data.LastBought ??= new Dictionary<string, string>();
+        data.UsedCodes ??= new List<string>();
         return data;
     }
 
@@ -213,7 +213,7 @@ public class TarCoinLedger(ModSettings settings, ISptLogger<TarCoinLedger> logge
     {
         if (string.IsNullOrEmpty(profileId) || profileId.Length != 24)
         {
-            throw new ArgumentException("Not a valid profile id: " + profileId);
+            throw new ArgumentException("Not a valid profile id");
         }
 
         foreach (char character in profileId)
@@ -223,7 +223,7 @@ public class TarCoinLedger(ModSettings settings, ISptLogger<TarCoinLedger> logge
 
             if (!isHex)
             {
-                throw new ArgumentException("Not a valid profile id: " + profileId);
+                throw new ArgumentException("Not a valid profile id");
             }
         }
     }

@@ -65,9 +65,23 @@ public partial class ExpansionsPage
             else
             {
                 _receipt = receipt;
+                int wanted = _confirmCount;
+                _confirmCount = receipt.Bought;
                 string name = TarcoinStoreService.Localise(_confirming?.NameKey, _language);
                 await Task.Delay(2000);
-                JS.InvokeVoidAsync("shopPurchased", name, _confirmCount).AsTask();
+                JS.InvokeVoidAsync("shopPurchased", name, receipt.Bought).AsTask();
+                if (receipt.Bought < wanted)
+                {
+                    JS.InvokeVoidAsync(
+                            "shopNotify",
+                            "Only " + receipt.Bought + " of " + wanted + " bought",
+                            TarcoinStoreService.Localise(
+                                "common.notification." + receipt.StoppedBy.NotificationKey() + ".summary",
+                                _language
+                            )
+                        )
+                        .AsTask();
+                }
                 JS.InvokeVoidAsync("shopSignTransaction", receipt.TransactionId).AsTask();
             }
         }

@@ -57,15 +57,16 @@ public class NewCharacter(
         try
         {
             LedgerData data = ledger.Load(profileId);
-            bool changed = FreeGiftCodes(profileId, profile, data);
-            if (GiveStashLinesBack(sessionId, pmc, data))
-            {
-                changed = true;
-            }
-
-            if (changed)
+            bool codesFreed = FreeGiftCodes(profile, data);
+            bool linesGiven = GiveStashLinesBack(sessionId, pmc, data);
+            if (codesFreed || linesGiven)
             {
                 ledger.Save(profileId, data);
+            }
+
+            if (linesGiven)
+            {
+                saveServer.SaveProfileAsync(sessionId).GetAwaiter().GetResult();
             }
         }
         finally
@@ -74,7 +75,7 @@ public class NewCharacter(
         }
     }
 
-    private bool FreeGiftCodes(string profileId, SptProfile profile, LedgerData data)
+    private bool FreeGiftCodes(SptProfile profile, LedgerData data)
     {
         HashSet<string> received = WalletService.GetReceivedGiftIds(profile);
         List<string> free = new List<string>();
@@ -90,11 +91,6 @@ public class NewCharacter(
         foreach (string offerId in free)
         {
             data.OwnedOffers.Remove(offerId);
-        }
-
-        if (free.Count > 0)
-        {
-            logger.Info("[ExpansionStore] " + PlayerName.Of(new MongoId(profileId)) + " can buy " + free.Count + " gift code(s) again");
         }
 
         return free.Count > 0;
@@ -116,8 +112,6 @@ public class NewCharacter(
         if (missing > 0)
         {
             profileHelper.AddStashRowsBonusToProfile(sessionId, missing);
-            saveServer.SaveProfileAsync(sessionId).GetAwaiter().GetResult();
-            logger.Info("[ExpansionStore] gave " + PlayerName.Of(sessionId) + " " + missing + " bought stash line(s) back");
         }
 
         data.StashRowsCharacter = CharacterOf(pmc);
