@@ -49,8 +49,7 @@ public partial class ExpansionsPage
                 SetPurchasePhase(PurchasePhase.Confirm, "PurchaseAnimationStop", "PurchaseTimerStop");
                 string text = receipt.Outcome.NotificationKey();
                 _confirmPrice = TarcoinStoreService.GetPrices(_sessionId, new string[] { offerId }).FirstOrDefault();
-                _balance = TarcoinStoreService.GetBalance(_sessionId);
-                _tokens = TarcoinStoreService.GetTokens(_sessionId);
+                ReadWallet();
                 if ((object)_selected != null)
                 {
                     Select(_selected);
@@ -105,9 +104,7 @@ public partial class ExpansionsPage
             _purchaseFlow++;
             if ((object)_receipt != null)
             {
-                _balance = TarcoinStoreService.GetBalance(_sessionId);
-                _tokens = TarcoinStoreService.GetTokens(_sessionId);
-                _purchased = TarcoinStoreService.GetPurchasedOffers(_sessionId);
+                ReadWallet();
                 if ((object)_selected != null)
                 {
                     Select(_selected);
@@ -121,8 +118,7 @@ public partial class ExpansionsPage
 
     private void OnExchangeDone(ExchangeToast toast)
     {
-        _balance = TarcoinStoreService.GetBalance(_sessionId);
-        _tokens = TarcoinStoreService.GetTokens(_sessionId);
+        ReadWallet();
         if (toast.Failed)
         {
             JS.InvokeVoidAsync("shopNotify", "Exchange refused", toast.Text).AsTask();

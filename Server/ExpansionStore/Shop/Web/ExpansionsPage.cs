@@ -75,9 +75,7 @@ public partial class ExpansionsPage : ComponentBase
         if (!string.IsNullOrWhiteSpace(Token))
         {
             _sessionId = new MongoId(Token);
-            _balance = TarcoinStoreService.GetBalance(_sessionId);
-            _tokens = TarcoinStoreService.GetTokens(_sessionId);
-            _purchased = TarcoinStoreService.GetPurchasedOffers(_sessionId);
+            ReadWallet();
         }
         NameValueCollection nameValueCollection = HttpUtility.ParseQueryString(new Uri(Navigation.Uri).Query);
         string text = nameValueCollection["code"];
@@ -111,6 +109,14 @@ public partial class ExpansionsPage : ComponentBase
             }
         }
         LoadOffer();
+    }
+
+    private void ReadWallet()
+    {
+        StateResponse wallet = TarcoinStoreService.GetWallet(_sessionId);
+        _balance = (int)wallet.Balance;
+        _tokens = wallet.Tokens;
+        _purchased = new HashSet<string>(wallet.OwnedOffers);
     }
 
     private List<ShopMenuItem> ChildrenOf(ShopMenuItem? tab)

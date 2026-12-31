@@ -45,42 +45,21 @@ public partial class TarcoinStoreService(
             ["common.notification.error.detail"] = "It isn't for sale right now.",
         };
 
-    public int GetBalance(MongoId sessionId)
+    public StateResponse GetWallet(MongoId sessionId)
     {
         try
         {
-            return (int)wallet.GetState(sessionId).Balance;
+            return wallet.GetState(sessionId);
         }
         catch (Exception error)
         {
-            logger.Warning("[ExpansionStore] store page couldn't read the balance: " + error);
-            return 0;
-        }
-    }
-
-    public Dictionary<string, int> GetTokens(MongoId sessionId)
-    {
-        try
-        {
-            return new Dictionary<string, int>(wallet.GetState(sessionId).Tokens);
-        }
-        catch (Exception error)
-        {
-            logger.Warning("[ExpansionStore] store page couldn't read tokens: " + error);
-            return new Dictionary<string, int>();
-        }
-    }
-
-    public HashSet<string> GetPurchasedOffers(MongoId sessionId)
-    {
-        try
-        {
-            return new HashSet<string>(wallet.GetState(sessionId).OwnedOffers);
-        }
-        catch (Exception error)
-        {
-            logger.Warning("[ExpansionStore] store page couldn't read owned offers: " + error);
-            return new HashSet<string>();
+            logger.Warning(
+                "[ExpansionStore] store page couldn't read the balance, tokens and owned cards of "
+                    + PlayerName.Of(sessionId)
+                    + ": "
+                    + error
+            );
+            return new StateResponse();
         }
     }
 
