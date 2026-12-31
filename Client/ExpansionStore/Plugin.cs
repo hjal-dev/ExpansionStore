@@ -63,6 +63,13 @@ namespace ExpansionStore
                 }
             );
             TryEnable(
+                "stash lines shortcut",
+                delegate
+                {
+                    new Patches.StashLinesPatch().Enable();
+                }
+            );
+            TryEnable(
                 "store blocks game keys",
                 delegate
                 {

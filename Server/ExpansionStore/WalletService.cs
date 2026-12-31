@@ -40,6 +40,9 @@ public class StateResponse
 
     [JsonPropertyName("debug")]
     public bool Debug { get; set; }
+
+    [JsonPropertyName("stashLinesRemaining")]
+    public int StashLinesRemaining { get; set; }
 }
 
 [Injectable(InjectionType.Singleton)]
@@ -68,6 +71,7 @@ public class WalletService(
         response.Tokens = new Dictionary<string, int>(data.Tokens);
         response.SkippedTasks = new List<string>(TaskSkips.StillSkipped(pmc, data));
         response.Debug = settings.Config.DebugGrantEnabled;
+        response.StashLinesRemaining = Math.Max(0, settings.Config.StashRowsCap - data.StashRowsBought);
         AddOwnedByUnlocks(sessionId, response.OwnedOffers);
 
         return response;

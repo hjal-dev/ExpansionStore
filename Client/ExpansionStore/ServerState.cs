@@ -33,6 +33,9 @@ namespace ExpansionStore
 
         [JsonProperty("debug")]
         public bool Debug;
+
+        [JsonProperty("stashLinesRemaining")]
+        public int? StashLinesRemaining;
     }
 
     public static class ServerState

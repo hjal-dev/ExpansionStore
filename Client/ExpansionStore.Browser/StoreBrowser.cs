@@ -59,6 +59,11 @@ namespace ExpansionStore.Store
 
         public static void Open()
         {
+            OpenPage(null);
+        }
+
+        public static void OpenPage(string pageId)
+        {
             if (Instance != null)
             {
                 return;
@@ -70,7 +75,7 @@ namespace ExpansionStore.Store
 
             try
             {
-                Instance.Build();
+                Instance.Build(pageId);
             }
             catch
             {
@@ -88,7 +93,7 @@ namespace ExpansionStore.Store
             }
         }
 
-        private void Build()
+        private void Build(string pageId)
         {
             _openedAt = Time.unscaledTime;
             gameObject.layer = 5;
@@ -109,11 +114,11 @@ namespace ExpansionStore.Store
             black.raycastTarget = true;
             Ui.Fill(black.rectTransform, 0f, 0f, 0f, 0f);
 
-            BuildPage(root);
+            BuildPage(root, pageId);
             BuildLoader(root);
         }
 
-        private void BuildPage(RectTransform root)
+        private void BuildPage(RectTransform root, string pageId)
         {
             RawImage view = Ui.Picture("Browser", root);
             view.color = Color.white;
@@ -132,7 +137,7 @@ namespace ExpansionStore.Store
 
             duckium.Scale = Mathf.Min(Screen.width / PAGE_WIDTH, Screen.height / PAGE_HEIGHT);
 
-            string url = BuildStoreUrl();
+            string url = BuildStoreUrl(pageId);
             if (!duckium.Begin(url, Screen.width, Screen.height))
             {
                 _duckiumBroken = true;
@@ -156,10 +161,11 @@ namespace ExpansionStore.Store
             StoreLauncher.ShowProblem("The Expansion Store stopped working. Restart the game to open it again.");
         }
 
-        private static string BuildStoreUrl()
+        private static string BuildStoreUrl(string pageId)
         {
             string host = RequestHandler.Host.TrimEnd('/');
-            return host + "/shop/" + RequestHandler.SessionId + "?code=" + GetLanguage();
+            string url = host + "/shop/" + RequestHandler.SessionId + "?code=" + Uri.EscapeDataString(GetLanguage());
+            return string.IsNullOrEmpty(pageId) ? url : url + "&pageId=" + Uri.EscapeDataString(pageId);
         }
 
         private static string GetLanguage()

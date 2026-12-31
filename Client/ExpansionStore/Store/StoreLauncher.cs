@@ -62,6 +62,16 @@ namespace ExpansionStore.Store
 
         public static void Open()
         {
+            OpenPage(null);
+        }
+
+        public static void OpenStash()
+        {
+            OpenPage("69fde1cffa4973367f66a663");
+        }
+
+        private static void OpenPage(string pageId)
+        {
             if (StoreLauncher.InRaid)
             {
                 return;
@@ -69,7 +79,7 @@ namespace ExpansionStore.Store
 
             try
             {
-                if (!_browserBroken && TryOpenBrowser())
+                if (!_browserBroken && TryOpenBrowser(pageId))
                 {
                     return;
                 }
@@ -88,7 +98,7 @@ namespace ExpansionStore.Store
             NotificationManager.DisplayWarningNotification(message, ENotificationDurationType.Long);
         }
 
-        private static bool TryOpenBrowser()
+        private static bool TryOpenBrowser(string pageId)
         {
             if (_browserType == null)
             {
@@ -119,7 +129,14 @@ namespace ExpansionStore.Store
 
             try
             {
-                _browserType.GetMethod("Open", BindingFlags.Public | BindingFlags.Static).Invoke(null, null);
+                if (string.IsNullOrEmpty(pageId))
+                {
+                    _browserType.GetMethod("Open", BindingFlags.Public | BindingFlags.Static).Invoke(null, null);
+                }
+                else
+                {
+                    _browserType.GetMethod("OpenPage", BindingFlags.Public | BindingFlags.Static).Invoke(null, new object[] { pageId });
+                }
             }
             catch (TargetInvocationException wrapped)
             {
