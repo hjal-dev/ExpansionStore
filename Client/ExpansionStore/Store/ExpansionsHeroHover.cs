@@ -22,8 +22,6 @@ namespace ExpansionStore.Store
         public CanvasGroup Description;
         public Image Figure;
         public Sprite[] Frames;
-        public AudioClip HoverSound;
-        public AudioClip ClickSound;
 
         private bool _hovered;
         private float _hoveredFor;
@@ -33,7 +31,7 @@ namespace ExpansionStore.Store
         {
             _hovered = true;
             _hoveredFor = 0f;
-            Play(HoverSound);
+            Play("shop_entrance_hover");
         }
 
         public void OnPointerExit(PointerEventData eventData)
@@ -49,7 +47,7 @@ namespace ExpansionStore.Store
                 return;
             }
 
-            Play(ClickSound);
+            Play("shop_entrance_click");
             StoreLauncher.Open();
         }
 
@@ -113,8 +111,9 @@ namespace ExpansionStore.Store
             Figure.sprite = Frames[index];
         }
 
-        private static void Play(AudioClip clip)
+        private static void Play(string sound)
         {
+            AudioClip clip = EmbeddedAssets.Clip(sound);
             if (clip != null && Singleton<GUISounds>.Instantiated)
             {
                 Singleton<GUISounds>.Instance.PlaySound(clip);

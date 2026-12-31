@@ -11,6 +11,17 @@ namespace ExpansionStore.Store
 
         private static readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
         private static readonly Dictionary<string, AudioClip> _clips = new Dictionary<string, AudioClip>();
+        private static int _clipsLoadedAfter;
+
+        public static int AudioResets { get; private set; }
+
+        static EmbeddedAssets()
+        {
+            AudioSettings.OnAudioConfigurationChanged += delegate(bool deviceChanged)
+            {
+                AudioResets++;
+            };
+        }
 
         public static Sprite Sprite(string name)
         {
@@ -43,6 +54,16 @@ namespace ExpansionStore.Store
 
         public static AudioClip Clip(string name)
         {
+            if (_clipsLoadedAfter != AudioResets)
+            {
+                _clipsLoadedAfter = AudioResets;
+                foreach (AudioClip old in _clips.Values)
+                {
+                    UnityEngine.Object.Destroy(old);
+                }
+                _clips.Clear();
+            }
+
             if (_clips.TryGetValue(name, out AudioClip cached) && cached != null)
             {
                 return cached;

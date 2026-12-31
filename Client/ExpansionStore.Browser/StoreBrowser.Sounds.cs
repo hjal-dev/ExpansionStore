@@ -15,6 +15,25 @@ namespace ExpansionStore.Store
             }
         }
 
+        private void PlayPageSound(string clipName)
+        {
+            AudioClip clip = Store.EmbeddedAssets.Clip(clipName);
+            if (clip == null)
+            {
+                return;
+            }
+
+            if (_uiSound == null)
+            {
+                _uiSound = gameObject.AddComponent<AudioSource>();
+                _uiSound.playOnAwake = false;
+                _uiSound.spatialBlend = 0f;
+                _uiSound.outputAudioMixerGroup = UiMixerGroup();
+            }
+
+            _uiSound.PlayOneShot(clip);
+        }
+
         private AudioSource LoopSource(string clipName, UnityEngine.Audio.AudioMixerGroup group)
         {
             AudioClip clip = Store.EmbeddedAssets.Clip(clipName);
@@ -37,10 +56,25 @@ namespace ExpansionStore.Store
         private void StartPageAudio()
         {
             _pageAudioStarted = true;
+            _audioResets = Store.EmbeddedAssets.AudioResets;
             _ambient = LoopSource("shop_Ambient", UiMixerGroup());
             Store.EmbeddedAssets.Clip("shop_PurchaseTimerLoop");
             Store.EmbeddedAssets.Clip("shop_PurchaseAnimation");
             Store.EmbeddedAssets.Clip("shop_PurchaseAnimationStart");
+        }
+
+        private void RestartPageAudioAfterReset()
+        {
+            if (!_pageAudioStarted || _audioResets == Store.EmbeddedAssets.AudioResets)
+            {
+                return;
+            }
+
+            Destroy(_ambient);
+            Destroy(_music);
+            _ambient = null;
+            _music = null;
+            StartPageAudio();
         }
 
         private void UpdateMusic()

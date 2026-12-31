@@ -85,36 +85,15 @@ namespace ExpansionStore.Store
                 if (name == "PurchaseTimerStop" || name == "PurchaseAnimationStop")
                 {
                     StopTimerLoop();
-                    if (name == "PurchaseTimerStop")
-                    {
-                        continue;
-                    }
+                    continue;
                 }
 
                 if (name == "PurchaseAnimationStart")
                 {
-                    AudioClip animation = Store.EmbeddedAssets.Clip("shop_PurchaseAnimation");
-                    if (animation != null && _uiSound != null)
-                    {
-                        _uiSound.PlayOneShot(animation);
-                    }
+                    PlayPageSound("shop_PurchaseAnimation");
                 }
 
-                AudioClip clip = Store.EmbeddedAssets.Clip("shop_" + name);
-                if (clip == null)
-                {
-                    continue;
-                }
-
-                if (_uiSound == null)
-                {
-                    _uiSound = gameObject.AddComponent<AudioSource>();
-                    _uiSound.playOnAwake = false;
-                    _uiSound.spatialBlend = 0f;
-                    _uiSound.outputAudioMixerGroup = UiMixerGroup();
-                }
-
-                _uiSound.PlayOneShot(clip);
+                PlayPageSound("shop_" + name);
             }
         }
 

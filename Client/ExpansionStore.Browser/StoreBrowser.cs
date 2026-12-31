@@ -245,6 +245,7 @@ namespace ExpansionStore.Store
         private AudioSource _music;
         private bool _musicMissing;
         private bool _pageAudioStarted;
+        private int _audioResets;
 
         private const float AmbientVolume = 0.05f;
         private const float MusicVolume = 1f;
@@ -271,6 +272,7 @@ namespace ExpansionStore.Store
             {
                 StartPageAudio();
             }
+            RestartPageAudioAfterReset();
             FadeInPageAudio();
             UpdateMusic();
             FadeOutTimerLoop();
