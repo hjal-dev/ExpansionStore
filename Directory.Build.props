@@ -1,5 +1,21 @@
 <Project>
   <PropertyGroup>
     <ApiRepo Condition="'$(ApiRepo)' == ''">$(MSBuildThisFileDirectory)..\ExpansionStore-API</ApiRepo>
+    <ExpansionStoreVersionFile>$(MSBuildThisFileDirectory)version.txt</ExpansionStoreVersionFile>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'ExpansionStore' Or '$(MSBuildProjectName)' == 'ExpansionStore.Server'">
+    <Version>$([System.IO.File]::ReadAllText('$(ExpansionStoreVersionFile)').Trim())</Version>
+  </PropertyGroup>
+  <Target Name="GenerateExpansionStoreVersion" BeforeTargets="CoreCompile"
+          Condition="'$(MSBuildProjectName)' == 'ExpansionStore' Or '$(MSBuildProjectName)' == 'ExpansionStore.Server'">
+    <PropertyGroup>
+      <ExpansionStoreVersionSource>$(IntermediateOutputPath)ExpansionStoreVersion.g.cs</ExpansionStoreVersionSource>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(ExpansionStoreVersionSource)"
+                      Lines="namespace ExpansionStore { internal static class StoreReleaseVersion { internal const string Value = &quot;$(Version)&quot;%3B } }"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(ExpansionStoreVersionSource)" />
+    </ItemGroup>
+  </Target>
 </Project>

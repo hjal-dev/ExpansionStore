@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '1.0.1',
+    [string]$Version,
     [switch]$SkipBuild
 )
 
@@ -8,6 +8,13 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $root = Split-Path $PSScriptRoot -Parent
+$storeVersion = (Get-Content -LiteralPath (Join-Path $root 'version.txt') -Raw).Trim()
+if (!$Version) {
+    $Version = $storeVersion
+}
+if ($Version -ne $storeVersion) {
+    throw "Release version $Version does not match version.txt ($storeVersion)"
+}
 if (-not $env:NUGET_PACKAGES -and (Test-Path 'H:\DevTools\nuget')) {
     $env:NUGET_PACKAGES = 'H:\DevTools\nuget'
 }

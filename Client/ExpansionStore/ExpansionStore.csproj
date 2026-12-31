@@ -9,7 +9,6 @@
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>portable</DebugType>
-    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <ItemGroup>
