@@ -411,9 +411,16 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
                 _global = JsonSerializer.Deserialize<StoreGlobalData>(File.ReadAllText(GlobalPath));
             }
         }
+        catch (JsonException)
+        {
+            File.Move(GlobalPath, GlobalPath + ".damaged", true);
+            logger.Error(
+                "[ExpansionStore] store-global.json is damaged, so sold stock and used codes start over. The old file is kept as store-global.json.damaged"
+            );
+        }
         catch (Exception error)
         {
-            logger.Warning("[ExpansionStore] couldn't read " + GlobalPath + ": " + error.Message);
+            logger.Warning("[ExpansionStore] couldn't read store-global.json: " + error.Message);
         }
 
         if (_global == null)
@@ -435,7 +442,7 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
         }
         catch (Exception error)
         {
-            logger.Warning("[ExpansionStore] couldn't save " + GlobalPath + ": " + error.Message);
+            logger.Warning("[ExpansionStore] couldn't save store-global.json: " + error.Message);
         }
     }
 }
