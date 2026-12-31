@@ -10963,13 +10963,15 @@
           "imageUrl": "/files/shop/6a1d953fded5910b7c059d6a.webp",
           "sound": "Bear_05_Nikita",
           "thumbUrl": "/files/shop/6abfc4274cb855f7a001f70f.png",
-          "type": "Sound"
+          "type": "Sound",
+          "voiceId": "690d4eef8cef6e31cb0d7b88"
         },
         {
           "imageUrl": "/files/shop/6a1d953fded5910b7c059d6a.webp",
           "sound": "Usec_08_Nikita",
           "thumbUrl": "/files/shop/6abf8e0586b66ad9ae069fe5.png",
-          "type": "Sound"
+          "type": "Sound",
+          "voiceId": "690d4eda458927196f0775f8"
         }
       ],
       "items": [
@@ -14706,7 +14708,8 @@
           "imageUrl": "/files/shop/6ae20a8e4b5b4ea36a02679e.webp",
           "sound": "Usec_09_Tony",
           "thumbUrl": "/files/shop/6abf8e0586b66ad9ae069fe5.png",
-          "type": "Sound"
+          "type": "Sound",
+          "voiceId": "6a1d7767b27e39cbd4054a37"
         }
       ],
       "items": [
@@ -14735,7 +14738,8 @@
           "imageUrl": "/files/shop/6ae20aff3cf752267c074a3d.webp",
           "sound": "Bear_07_Den",
           "thumbUrl": "/files/shop/6abfc4274cb855f7a001f70f.png",
-          "type": "Sound"
+          "type": "Sound",
+          "voiceId": "6abc1725b750ab704b028037"
         }
       ],
       "items": [

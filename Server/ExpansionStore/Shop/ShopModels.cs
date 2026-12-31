@@ -187,6 +187,15 @@ public sealed record ShopDemonstrationItem
 
     [JsonPropertyName("sound")]
     public string? Sound { get; set; }
+
+    [JsonPropertyName("voiceId")]
+    public string? VoiceId { get; set; }
+
+    [JsonPropertyName("faction")]
+    public string? Faction { get; set; }
+
+    [JsonPropertyName("clips")]
+    public List<string> Clips { get; set; } = new List<string>();
 }
 
 public static class ShopDemonstrationItemType

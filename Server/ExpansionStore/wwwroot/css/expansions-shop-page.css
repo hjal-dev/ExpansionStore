@@ -28,6 +28,16 @@
     border: 1px solid var(--color-border-default, #323530);
 }
 
+[b-312weuew2y] .voice-preview-faction {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 4px;
+    z-index: 1;
+    color: #e5e2cb;
+    font-weight: 700;
+    text-align: center;
+}
+
 [b-312weuew2y] .category-tree__root-footer {
     width: 100%;
     text-align: center;

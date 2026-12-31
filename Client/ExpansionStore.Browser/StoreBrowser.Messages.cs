@@ -23,6 +23,10 @@ namespace ExpansionStore.Store
             {
                 OnPageSound(argument);
             }
+            else if (name == "VoicePreview")
+            {
+                PlayVoicePreview(argument);
+            }
         }
 
         private void OnPageClose()

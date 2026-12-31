@@ -8,6 +8,7 @@ namespace ExpansionStore.Store
     public static class EmbeddedAssets
     {
         private const string PREFIX = "ExpansionStore.Expansions5.";
+        private const int SAMPLES_AT_ONCE = 65536;
 
         private static readonly Dictionary<string, Sprite> _sprites = new Dictionary<string, Sprite>();
         private static readonly Dictionary<string, AudioClip> _clips = new Dictionary<string, AudioClip>();
@@ -75,58 +76,77 @@ namespace ExpansionStore.Store
                 return null;
             }
 
-            try
+            AudioClip clip = ReadWave(name, bytes);
+            if (clip == null)
             {
-                int channels = 0;
-                int rate = 0;
-                int bits = 0;
-                int dataStart = -1;
-                int dataLength = 0;
-
-                int position = 12;
-                while (position + 8 <= bytes.Length)
-                {
-                    string chunk = System.Text.Encoding.ASCII.GetString(bytes, position, 4);
-                    int length = BitConverter.ToInt32(bytes, position + 4);
-                    if (chunk == "fmt ")
-                    {
-                        channels = BitConverter.ToInt16(bytes, position + 10);
-                        rate = BitConverter.ToInt32(bytes, position + 12);
-                        bits = BitConverter.ToInt16(bytes, position + 22);
-                    }
-                    else if (chunk == "data")
-                    {
-                        dataStart = position + 8;
-                        dataLength = Math.Min(length, bytes.Length - dataStart);
-                        break;
-                    }
-                    position += 8 + length;
-                }
-
-                if (dataStart < 0 || bits != 16 || channels <= 0 || rate <= 0)
-                {
-                    Plugin.Log.LogWarning("embedded sound " + name + " isn't 16-bit PCM WAV");
-                    return null;
-                }
-
-                int sampleCount = dataLength / 2;
-                float[] samples = new float[sampleCount];
-                for (int i = 0; i < sampleCount; i++)
-                {
-                    samples[i] = BitConverter.ToInt16(bytes, dataStart + i * 2) / 32768f;
-                }
-
-                AudioClip clip = AudioClip.Create(name, sampleCount / channels, channels, rate, false);
-                clip.SetData(samples, 0);
-                clip.hideFlags = HideFlags.DontUnloadUnusedAsset;
-                _clips[name] = clip;
-                return clip;
-            }
-            catch (Exception error)
-            {
-                Plugin.Log.LogWarning("embedded sound " + name + " failed to load: " + error.Message);
+                Plugin.Log.LogWarning("embedded sound " + name + " is unreadable");
                 return null;
             }
+
+            clip.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            _clips[name] = clip;
+            return clip;
+        }
+
+        public static AudioClip ReadWave(string name, byte[] bytes)
+        {
+            if (
+                bytes == null
+                || bytes.Length < 44
+                || BitConverter.ToUInt32(bytes, 0) != 0x46464952
+                || BitConverter.ToUInt32(bytes, 8) != 0x45564157
+            )
+            {
+                return null;
+            }
+
+            int channels = 0;
+            int rate = 0;
+            int position = 12;
+            while (position <= bytes.Length - 8)
+            {
+                uint chunk = BitConverter.ToUInt32(bytes, position);
+                int length = BitConverter.ToInt32(bytes, position + 4);
+                position += 8;
+                if (length < 0 || length > bytes.Length - position)
+                {
+                    return null;
+                }
+                if (chunk == 0x20746D66 && length >= 16)
+                {
+                    if (BitConverter.ToUInt16(bytes, position) != 1 || BitConverter.ToUInt16(bytes, position + 14) != 16)
+                    {
+                        return null;
+                    }
+                    channels = BitConverter.ToUInt16(bytes, position + 2);
+                    rate = BitConverter.ToInt32(bytes, position + 4);
+                }
+                else if (chunk == 0x61746164 && channels >= 1 && channels <= 2 && rate >= 8000 && rate <= 96000)
+                {
+                    int sampleCount = length / 2;
+                    if (sampleCount == 0 || sampleCount % channels != 0)
+                    {
+                        return null;
+                    }
+                    AudioClip clip = AudioClip.Create(name, sampleCount / channels, channels, rate, false);
+                    float[] samples = new float[Math.Min(SAMPLES_AT_ONCE, sampleCount)];
+                    for (int start = 0; start < sampleCount; start += samples.Length)
+                    {
+                        if (samples.Length > sampleCount - start)
+                        {
+                            samples = new float[sampleCount - start];
+                        }
+                        for (int i = 0; i < samples.Length; i++)
+                        {
+                            samples[i] = BitConverter.ToInt16(bytes, position + (start + i) * 2) / 32768f;
+                        }
+                        clip.SetData(samples, start / channels);
+                    }
+                    return clip;
+                }
+                position += length + (length & 1);
+            }
+            return null;
         }
 
         private static byte[] Read(string file)

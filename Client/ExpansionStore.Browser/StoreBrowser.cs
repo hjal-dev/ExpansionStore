@@ -182,11 +182,12 @@ namespace ExpansionStore.Store
                 + "    var duckium = window.duckium; if (!duckium) { return; }"
                 + "    duckium.send(name, arg);"
                 + "  }"
-                + "  var skip = { needTransactionSign: 1, shopHideLoader: 1, shopChangeSoundThemeEvent: 1, playSoundPreview: 1 };"
+                + "  var skip = { needTransactionSign: 1, shopHideLoader: 1, shopChangeSoundThemeEvent: 1 };"
                 + "  window.vuplex = { postMessage: function (message) {"
                 + "    if (!message || !message.type) { return; }"
                 + "    var t = message.type;"
                 + "    if (t === 'closeShop') { call('CloseShop'); return; }"
+                + "    if (t === 'playSoundPreview') { call('VoicePreview', message.soundId); return; }"
                 + "    if (t === 'expansionPurchased') { call('Purchased', (message.name || '') + ((message.count || 1) > 1 ? ' x' + message.count : '') + ' purchased'); return; }"
                 + "    if (t === 'expansionNotify') { call('Purchased', message.text || ''); return; }"
                 + "    if (t === 'shopNotification') { call('Notify', (message.summary || '') + (message.detail ? '\\n' + message.detail : '')); return; }"
@@ -320,6 +321,7 @@ namespace ExpansionStore.Store
             }
 
             _closing = true;
+            ReleaseVoicePreview();
             Instance = null;
 
             Destroy(gameObject);

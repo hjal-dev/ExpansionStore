@@ -8,6 +8,22 @@ namespace ExpansionStore.Server;
 
 public partial class CodeAddons
 {
+    private static void AddVoicePreview(List<ShopDemonstrationItem> gallery, StoreAddon addon, string faction, List<string> files)
+    {
+        ShopDemonstrationItem preview = new ShopDemonstrationItem { Type = ShopDemonstrationItemType.Sound, Faction = faction };
+        foreach (string file in files)
+        {
+            if (IsVoiceClip(file))
+            {
+                preview.Clips.Add(PicturePath + PictureId(addon, file) + ".wav");
+            }
+        }
+        if (preview.Clips.Count > 0)
+        {
+            gallery.Add(preview);
+        }
+    }
+
     private static List<object> BuildBlocks(StoreAddon addon, List<StoreCard> cards)
     {
         List<object> blocks = new List<object>();
@@ -132,7 +148,7 @@ public partial class CodeAddons
             text[key + "additionalSubtitleLabel"] = card.Label ?? "";
 
             string picture = PictureUrl(addon, card.Picture);
-            List<object> pictures = new List<object>();
+            List<Dictionary<string, string>> pictures = new List<Dictionary<string, string>>();
             pictures.Add(
                 new Dictionary<string, string>
                 {
@@ -146,6 +162,18 @@ public partial class CodeAddons
                 pictures.Add(new Dictionary<string, string> { { "url", url }, { "thumbUrl", url } });
             }
 
+            List<ShopDemonstrationItem> voicePreviews = new List<ShopDemonstrationItem>();
+            AddVoicePreview(voicePreviews, addon, "BEAR", card.BearVoicePreviews);
+            AddVoicePreview(voicePreviews, addon, "USEC", card.UsecVoicePreviews);
+            if (voicePreviews.Count > 0)
+            {
+                int imageIndex = 0;
+                foreach (Dictionary<string, string> detail in pictures)
+                {
+                    voicePreviews.Insert(imageIndex++, new ShopDemonstrationItem { Url = detail["url"], ThumbUrl = detail["thumbUrl"] });
+                }
+            }
+
             content.Offers.Add(
                 JsonSerializer.SerializeToElement(
                     new Dictionary<string, object>
@@ -156,6 +184,7 @@ public partial class CodeAddons
                         { "subtitleKey", key + "subtitle" },
                         { "countable", !card.BuyOnce },
                         { "detailImages", pictures },
+                        { "additionalDemonstrationItems", voicePreviews },
                         { "purchaseMethod", "INTERNAL_CURRENCY" },
                         { "items", new List<object>() },
                         { "tags", new List<string>() },

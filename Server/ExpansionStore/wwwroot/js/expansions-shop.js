@@ -462,8 +462,29 @@ window.shopExit = function () {
         post({ type: name });
     };
 
+    var voiceGallery;
+    var voiceObserver = new MutationObserver(function () {
+        if (voiceGallery && !voiceGallery.isConnected) {
+            voiceGallery = null;
+            voiceObserver.disconnect();
+            sendVoicePreview('');
+        }
+    });
+
+    function sendVoicePreview(soundId) {
+        if (typeof window.duckium?.send === 'function') {
+            window.duckium.send('VoicePreview', soundId);
+        } else {
+            post({ type: 'playSoundPreview', soundId: soundId });
+        }
+    }
+
     window.shopPlaySoundPreview = function (soundId) {
-        post({ type: 'playSoundPreview', soundId: soundId });
+        voiceGallery = document.querySelector('.product-gallery');
+        if (voiceGallery) {
+            voiceObserver.observe(document.body, { childList: true, subtree: true });
+        }
+        sendVoicePreview(soundId);
     };
 
     window.shopNotify = function (summary, detail) {

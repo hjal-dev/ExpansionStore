@@ -215,7 +215,28 @@ public partial class CodeAddons(
             files.Add(card.PurchasePicture);
             files.AddRange(card.MorePictures);
             files.Add(card.MovingPicture);
+            foreach (string file in card.BearVoicePreviews)
+            {
+                if (IsVoiceClip(file))
+                {
+                    files.Add(file);
+                }
+            }
+            foreach (string file in card.UsecVoicePreviews)
+            {
+                if (IsVoiceClip(file))
+                {
+                    files.Add(file);
+                }
+            }
         }
+    }
+
+    private static bool IsVoiceClip(string file)
+    {
+        return string.Equals(Path.GetExtension(file), ".wav", StringComparison.OrdinalIgnoreCase)
+            && File.Exists(file)
+            && new FileInfo(file).Length <= 16 * 1024 * 1024;
     }
 
     private static string PictureId(StoreAddon addon, string file)
