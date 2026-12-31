@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using SPT.Common.Http;
 
@@ -41,8 +43,13 @@ namespace ExpansionStore
     public static class ServerState
     {
         private const string ROUTE = "/expansionstore/state";
+        private const string MODS_ROUTE = "/expansionstore/client/mods";
 
         private static bool _loadTried;
+        private static int _fetching;
+        private static volatile bool _fetchAgain;
+        private static volatile string _clientMods;
+        private static volatile int _localChanges;
 
         public static StateSnapshot Current { get; private set; }
 
@@ -67,6 +74,7 @@ namespace ExpansionStore
             if (Current != null && tokens != null)
             {
                 Current.Tokens = tokens;
+                _localChanges++;
             }
         }
 
@@ -87,9 +95,10 @@ namespace ExpansionStore
                 Current.SkippedTasks = new List<string>();
             }
             Current.SkippedTasks.Add(taskId);
+            _localChanges++;
         }
 
-        internal static void ReportClientMods()
+        private static string ListClientMods()
         {
             List<string> mods = new List<string>();
             if (Patches.Skipper.Installed)
@@ -97,12 +106,14 @@ namespace ExpansionStore
                 mods.Add(Plugin.TaskSkipTokens.Value ? "Skipper" : "TaskSkipOff");
             }
 
+            return JsonConvert.SerializeObject(new Dictionary<string, object> { { "mods", mods } });
+        }
+
+        internal static void ReportClientMods()
+        {
             try
             {
-                RequestHandler.PostJson(
-                    "/expansionstore/client/mods",
-                    JsonConvert.SerializeObject(new Dictionary<string, object> { { "mods", mods } })
-                );
+                RequestHandler.PostJson(MODS_ROUTE, ListClientMods());
             }
             catch (Exception error)
             {
@@ -118,37 +129,102 @@ namespace ExpansionStore
             }
 
             _loadTried = true;
-            Refresh();
+            ReportClientMods();
+            try
+            {
+                StateSnapshot snapshot = Read(RequestHandler.GetJson(ROUTE));
+                if (snapshot != null)
+                {
+                    Use(snapshot);
+                }
+            }
+            catch (Exception error)
+            {
+                WarnUnreachable(error);
+            }
         }
 
         public static void Refresh()
         {
-            ReportClientMods();
             ExpansionStoreClient.Refresh();
-            try
+            _clientMods = ListClientMods();
+            _fetchAgain = true;
+            if (Interlocked.Exchange(ref _fetching, 1) == 1)
             {
-                string json = RequestHandler.GetJson(ROUTE);
-                StateSnapshot snapshot = JsonConvert.DeserializeObject<StateSnapshot>(json);
-
-                if (snapshot == null)
-                {
-                    Plugin.Log.LogWarning("server state came back empty, keeping what we had");
-                    return;
-                }
-
-                if (!snapshot.Ok)
-                {
-                    Plugin.Log.LogWarning("server couldn't build state: " + snapshot.Error);
-                    return;
-                }
-
-                Current = snapshot;
-                Plugin.ShowDebugSettings(snapshot.Debug);
+                return;
             }
-            catch (Exception error)
+
+            Task.Run(Fetch);
+        }
+
+        private static async Task Fetch()
+        {
+            do
             {
-                Plugin.Log.LogWarning("could not reach " + ROUTE + " (is the server mod installed?): " + error.Message);
+                try
+                {
+                    while (_fetchAgain)
+                    {
+                        _fetchAgain = false;
+                        int localChanges = _localChanges;
+                        await RequestHandler.PostJsonAsync(MODS_ROUTE, _clientMods);
+                        StateSnapshot snapshot = Read(await RequestHandler.GetJsonAsync(ROUTE));
+                        if (snapshot != null)
+                        {
+                            ExpansionStoreClient.RunOnMainThread(() => Apply(snapshot, localChanges));
+                        }
+                    }
+                }
+                catch (Exception error)
+                {
+                    WarnUnreachable(error);
+                }
+                finally
+                {
+                    Interlocked.Exchange(ref _fetching, 0);
+                }
+            } while (_fetchAgain && Interlocked.Exchange(ref _fetching, 1) == 0);
+        }
+
+        private static StateSnapshot Read(string json)
+        {
+            StateSnapshot snapshot = JsonConvert.DeserializeObject<StateSnapshot>(json);
+            if (snapshot == null)
+            {
+                Plugin.Log.LogWarning("server state came back empty, keeping what we had");
+                return null;
             }
+
+            if (!snapshot.Ok)
+            {
+                Plugin.Log.LogWarning("server couldn't build state: " + snapshot.Error);
+                return null;
+            }
+
+            return snapshot;
+        }
+
+        private static void Apply(StateSnapshot snapshot, int localChanges)
+        {
+            if (localChanges != _localChanges)
+            {
+                Refresh();
+                return;
+            }
+
+            Use(snapshot);
+            Store.ExpansionsButton.RefreshAll();
+        }
+
+        private static void Use(StateSnapshot snapshot)
+        {
+            Current = snapshot;
+            Plugin.ShowDebugSettings(snapshot.Debug);
+        }
+
+        private static void WarnUnreachable(Exception error)
+        {
+            Plugin.Log.LogWarning("could not reach " + ROUTE + " (is the server mod installed?): " + error.Message);
         }
     }
 }

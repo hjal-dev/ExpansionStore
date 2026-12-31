@@ -105,6 +105,11 @@ namespace ExpansionStore
             Task.Run(Fetch);
         }
 
+        internal static void RunOnMainThread(Action action)
+        {
+            _mainThread.Enqueue(action);
+        }
+
         internal static void RunWaiting()
         {
             while (_mainThread.TryDequeue(out Action action))
