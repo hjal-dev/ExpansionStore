@@ -38,6 +38,12 @@ public static class ShopFormat
         };
     }
 
+    public static string TintedIcon(string file, string color = "rgb(176, 186, 193)")
+    {
+        string url = "url(/ExpansionStore.Server/shop/" + file + ")";
+        return $"-webkit-mask-image: {url}; mask-image: {url}; background-color: {color};";
+    }
+
     public static bool IsFree(IEnumerable<string> tags)
     {
         return tags.Contains("FREE");
@@ -45,7 +51,7 @@ public static class ShopFormat
 
     public static int? DiscountPercent(ShopPrice? price)
     {
-        if ((object)price == null || price.Amount <= 0 || price.Amount <= price.AmountWithDiscount)
+        if (price == null || price.Amount <= 0 || price.Amount <= price.AmountWithDiscount)
         {
             return null;
         }
