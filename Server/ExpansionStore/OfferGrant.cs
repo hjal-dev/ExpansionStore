@@ -62,6 +62,9 @@ public class OfferGrant
     [JsonPropertyName("feature")]
     public bool Feature { get; set; }
 
+    [JsonPropertyName("randomSale")]
+    public bool RandomSale { get; set; }
+
     [JsonPropertyName("foundInRaid")]
     public bool FoundInRaid { get; set; }
 

@@ -49,6 +49,7 @@ public partial class CodeAddons
         grant.Countable = !card.BuyOnce;
         grant.StashRows = card.StashLines;
         grant.Feature = card.IsFeature;
+        grant.RandomSale = card.CanGoOnRandomSale;
         grant.Gift = card.GiftCode.Length > 0 ? card.GiftCode : null;
         grant.CoveredOffers.AddRange(card.CoveredOffers);
 
