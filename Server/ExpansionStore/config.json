@@ -4,5 +4,9 @@
   "loadExampleExtension": false,
   "writeApiSnapshot": true,
   "exchangeLimitTarCoins": 1000,
-  "exchangeWindowHours": 12
+  "exchangeWindowHours": 12,
+  "randomSales": true,
+  "randomSaleCards": 8,
+  "randomSaleMinPercent": 15,
+  "randomSaleMaxPercent": 35
 }

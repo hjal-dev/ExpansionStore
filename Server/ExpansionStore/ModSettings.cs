@@ -25,6 +25,18 @@ public record ModConfig
 
     [JsonPropertyName("exchangeWindowHours")]
     public double ExchangeWindowHours { get; set; } = 12;
+
+    [JsonPropertyName("randomSales")]
+    public bool RandomSales { get; set; } = true;
+
+    [JsonPropertyName("randomSaleCards")]
+    public int RandomSaleCards { get; set; } = 8;
+
+    [JsonPropertyName("randomSaleMinPercent")]
+    public int RandomSaleMinPercent { get; set; } = 15;
+
+    [JsonPropertyName("randomSaleMaxPercent")]
+    public int RandomSaleMaxPercent { get; set; } = 35;
 }
 
 [Injectable(InjectionType.Singleton)]
