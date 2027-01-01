@@ -1,0 +1,77 @@
+@using ExpansionStore.Api
+@inject TarcoinStoreService Store
+@inject StoreApi Api
+@inject StoreCatalog Catalog
+
+@{
+    HashSet<string> soldTokens = new HashSet<string>();
+}
+
+<div class="xs-tokens">
+    @foreach (string kind in TokenOffers.Kinds)
+    {
+        List<TokenPack> packs = ShownPacks(kind);
+        if (packs.Count > 0)
+        {
+            TokenPack picked = PickedPack(kind, packs);
+            string offerId = TokenOffers.OfferIdFor(picked);
+            ShopBlock block = FindBlock(picked)!;
+            <TokenCard @key="kind"
+                       Picture="@(offerId + "icon")"
+                       Name="@TokenOffers.ShortName(kind)"
+                       Text="@Store.Localise(block.SubtitleKey, Language)"
+                       More="@Store.Localise("offer." + offerId + ".description", Language)"
+                       Owned="Owned.GetValueOrDefault(kind)"
+                       Block="block"
+                       Price="Prices.GetValueOrDefault(offerId)"
+                       OnBuy="OnBuy">
+                <div class="s-tab-view xs-token__packs" style="--tab-columns: @(packs.Count);">
+                    @if (packs.Count > 1)
+                    {
+                        <div class="s-tab-view__nav">
+                            @foreach (TokenPack pack in packs)
+                            {
+                                <button @key="pack.Count"
+                                        class="s-tab-view__tab @(pack == picked ? "s-tab-view__tab--active" : "")"
+                                        @onclick="() => Pick(pack)">
+                                    <span class="s-tab-view__tab-content">
+                                        <span class="s-tab-view__tab-header">x@(pack.Count)</span>
+                                    </span>
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            </TokenCard>
+        }
+    }
+    @foreach (ShopBlock block in Blocks)
+    {
+        string offerId = block.OfferId.ToString();
+        TokenKind? sold = SoldToken(offerId, out int count);
+        if (sold != null)
+        {
+            soldTokens.Add(sold.Id);
+            <TokenCard @key="offerId"
+                       Picture="@PictureOf(sold)"
+                       Name="@Store.Localise(block.NameKey, Language)"
+                       Text="@sold.Description"
+                       More="@($"{count} × {sold.Name}")"
+                       Owned="Owned.GetValueOrDefault(sold.Id)"
+                       Block="block"
+                       Price="Prices.GetValueOrDefault(offerId)"
+                       OnBuy="OnBuy" />
+        }
+    }
+    @foreach (TokenKind token in Api.GetTokenKinds())
+    {
+        if (!soldTokens.Contains(token.Id))
+        {
+            <TokenCard @key="token.Id"
+                       Picture="@PictureOf(token)"
+                       Name="@token.Name"
+                       Text="@token.Description"
+                       Owned="Owned.GetValueOrDefault(token.Id)" />
+        }
+    }
+</div>

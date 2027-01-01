@@ -1,0 +1,76 @@
+@inject TarcoinStoreService Store
+
+<div class="xs-token @(Block == null ? "xs-token--own" : "")">
+    @if (Picture.Length > 0)
+    {
+        <img class="xs-token__icon" src="/files/shop/@(Picture).webp" alt="" draggable="false" />
+    }
+    <div class="xs-token__name">@Name</div>
+    <div class="xs-token__text">@Text</div>
+    <div class="xs-token__owned">@TokenOffers.OwnedText(Owned)</div>
+    <div class="xs-token__more">@More</div>
+    @ChildContent
+    @if (Block != null)
+    {
+        <div class="xs-token__price">
+            @if (Price == null)
+            {
+                string note = Store.Localise(Block.AdditionalSubtitleKey, Language);
+                <span class="xs-token__locked">@(string.IsNullOrWhiteSpace(note) ? "Unavailable" : note)</span>
+            }
+            else
+            {
+                <img class="xs-token__coin" src="/ExpansionStore.Server/shop/ExpansionsHub_Currency_TC_Icon_1.png" alt="" draggable="false" />
+                <span>@ShopFormat.Price(Price.AmountWithDiscount)</span>
+                @if (Price.Amount > Price.AmountWithDiscount)
+                {
+                    <span class="product-card__price-old">@ShopFormat.Price(Price.Amount)</span>
+                }
+            }
+        </div>
+        <button class="button btn-grid-overlay button--gold button--md xs-token__buy"
+                disabled="@(Price == null)"
+                @onclick="() => OnBuy.InvokeAsync(Block.OfferId.ToString())">
+            <span class="button__content">
+                <span class="button__label">
+                    <div class="flex gap-1 items-center">
+                        <img class="textures-icon mb-[7px]" src="/ExpansionStore.Server/shop/ExpansionsHub_MainButtons_Icon_1.png" alt="" />
+                        <span class="catalog-item-purchase__button-label">@Store.Localise("features.purchase.buttons.buy", Language)</span>
+                    </div>
+                </span>
+            </span>
+        </button>
+    }
+</div>
+
+@code {
+    [CascadingParameter(Name = "ShopLanguage")]
+    public string Language { get; set; } = "en";
+
+    [Parameter]
+    public string Picture { get; set; } = "";
+
+    [Parameter]
+    public string Name { get; set; } = "";
+
+    [Parameter]
+    public string Text { get; set; } = "";
+
+    [Parameter]
+    public string More { get; set; } = "";
+
+    [Parameter]
+    public int Owned { get; set; }
+
+    [Parameter]
+    public ShopBlock? Block { get; set; }
+
+    [Parameter]
+    public ShopPrice? Price { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnBuy { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}
