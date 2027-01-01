@@ -6,27 +6,27 @@ using UnityEngine;
 
 namespace ExpansionStore
 {
+    public class BalanceResult
+    {
+        [JsonProperty("ok")]
+        public bool Ok { get; set; }
+
+        [JsonProperty("error")]
+        public string Error { get; set; }
+
+        [JsonProperty("message")]
+        public string Message { get; set; }
+
+        [JsonProperty("balance")]
+        public long Balance { get; set; }
+    }
+
     public static class TarCoinGrant
     {
         private const string ROUTE = "/expansionstore/debug/grant";
 
         private static string _amountText;
         private static string _status = "";
-
-        private class GrantResult
-        {
-            [JsonProperty("ok")]
-            public bool Ok { get; set; }
-
-            [JsonProperty("error")]
-            public string Error { get; set; }
-
-            [JsonProperty("message")]
-            public string Message { get; set; }
-
-            [JsonProperty("balance")]
-            public long Balance { get; set; }
-        }
 
         public static void Draw(ConfigEntryBase entry)
         {
@@ -70,7 +70,7 @@ namespace ExpansionStore
             try
             {
                 string json = RequestHandler.PostJson(ROUTE, "{\"amount\":" + amount + "}");
-                GrantResult result = JsonConvert.DeserializeObject<GrantResult>(json);
+                BalanceResult result = JsonConvert.DeserializeObject<BalanceResult>(json);
 
                 if (result == null)
                 {
