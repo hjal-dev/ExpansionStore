@@ -1,0 +1,155 @@
+@inject TarcoinStoreService Store
+@inject ItemGrid ItemGrid
+
+@{
+    string grid = ItemGrid.PageHtml(Block.OfferId.ToString());
+    List<KeyValuePair<string, string>> unlocks = TraderUnlockLines();
+    bool priced = ShopFormat.IsTarcoinPriced(Block);
+    bool free = ShopFormat.IsFree(Block.Tags);
+    int? discount = ShopFormat.DiscountPercent(Price);
+    bool onSale = discount.HasValue && Price?.AmountWithDiscount > 0;
+}
+
+<div class="catalog-item-page">
+    <div class="catalog-item-page__body">
+        <div class="catalog-item-page__content">
+            <div class="product-tags catalog-item-page__tags pl-[13px]">
+                @foreach (string tag in Block.Tags)
+                {
+                    string? picture = ShopFormat.TagTexture(tag);
+                    if (picture != null)
+                    {
+                        <img class="product-tags__item" src="@picture" alt="@tag" draggable="false" />
+                    }
+                }
+            </div>
+
+            <div class="catalog-item-page__gallery">
+                @if (grid.Length > 0)
+                {
+                    <div class="xs-grid-page xs-grid-back">@((MarkupString)grid)</div>
+                }
+                else
+                {
+                    <ProductGallery @key="Block.OfferId" Images="GalleryImages()" />
+                    @if (Offer?.ProductTint != "off")
+                    {
+                        <div class="catalog-item-page__gallery__bg-mask @(Offer?.ProductTint == "light" ? "catalog-item-page__gallery__bg-mask--light" : "")"></div>
+                    }
+                }
+            </div>
+
+            <div class="common__vignette"></div>
+
+            <div class="catalog-item-page__details">
+                <div class="catalog-item-summary">
+                    <div class="catalog-item-summary__meta">
+                        @if (!string.IsNullOrEmpty(Category))
+                        {
+                            <span>Category: @Category</span>
+                        }
+                    </div>
+                    <h2 class="catalog-item-summary__title">@Store.Localise(Block.NameKey, Language)</h2>
+                </div>
+                <div class="catalog-item-description">
+                    <p class="catalog-item-description__text">
+                        @foreach (string line in Description().Split('\n'))
+                        {
+                            @line.Trim()
+                            <br />
+                        }
+                    </p>
+                </div>
+                @if (unlocks.Count > 0)
+                {
+                    <div class="xs-unlocks">
+                        <div class="xs-unlocks__title">Trader unlocks, sold for RUB</div>
+                        @foreach (KeyValuePair<string, string> unlock in unlocks)
+                        {
+                            <div class="xs-unlocks__line">
+                                <span class="xs-unlocks__trader">@unlock.Key</span>
+                                <span>@unlock.Value</span>
+                            </div>
+                        }
+                    </div>
+                }
+                <OfferContents Offer="Offer" Token="@Token" PurchasedOffers="PurchasedOffers" />
+                <div class="catalog-item-purchase">
+                    @if (Purchased)
+                    {
+                        <div class="catalog-item-purchase__purchased-block">
+                            <div class="texture absolute inset-0" style="background-image: url(/ExpansionStore.Server/shop/ExpansionsHub_PriceTag_Background_Received.png); background-size: cover; background-repeat: no-repeat;"></div>
+                            <span class="catalog-item-purchase__received">@Store.Localise("common.status.received", Language)</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="catalog-item-purchase__content">
+                            <div class="texture !absolute inset-0"
+                                 style="background-image: url(/ExpansionStore.Server/shop/ExpansionsHub_PriceTag_Background_@(free ? "Free" : onSale ? "Sale" : "Default").png); background-size: cover; background-repeat: no-repeat;"></div>
+
+                            <div class="catalog-item-purchase__quantity-grid @(Block.Countable ? "" : "invisible")">
+                                <span></span>
+                                <span>@Store.Localise("common.labels.quantity", Language):</span>
+                                <span class="font-bold">@_count</span>
+                            </div>
+
+                            <div class="catalog-item-purchase__price-row">
+                                @if (!priced)
+                                {
+                                    <span class="catalog-item-purchase__price-check">@Store.Localise($"custom.{Block.OfferId}.priceCaption", Language)</span>
+                                }
+                                else if (Price != null)
+                                {
+                                    <div class="catalog-item-purchase__currency-block">
+                                        <span class="catalog-item-purchase__currency">
+                                            <img class="textures-icon h-full" src="/ExpansionStore.Server/shop/ExpansionsHub_Currency_TC_Icon_1.png" alt="" />
+                                        </span>
+                                    </div>
+                                    <span class="catalog-item-purchase__price">@ShopFormat.Price(Price.AmountWithDiscount * _count)</span>
+                                    @if (onSale)
+                                    {
+                                        <span class="catalog-item-purchase__old-price">@ShopFormat.Price(Price.Amount * _count)</span>
+                                    }
+                                }
+                            </div>
+
+                            <div class="catalog-item-purchase__discount-row">
+                                @if (discount.HasValue && (free || onSale))
+                                {
+                                    <div class="ticket-wrapper">
+                                        <div class="ticket @(free ? "ticket-free" : "ticket-sale")">
+                                            <div class="ticket-body">-@(discount)%</div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="catalog-item-purchase__buy-row @(Block.Countable ? "pr-[40px]" : "px-[40px]")">
+                            @if (Block.Countable && priced)
+                            {
+                                <QuantityCounter @bind-Value="_count" Max="999" />
+                            }
+                            <div class="purchase-single-button catalog-item-purchase__button">
+                                <button class="button btn-grid-overlay @(free ? "button--purple" : "button--gold") button--md !w-full !h-full"
+                                        disabled="@(Price == null || !priced)"
+                                        @onclick="() => OnBuy.InvokeAsync(_count)">
+                                    <span class="button__content">
+                                        <span class="button__label">
+                                            <div class="flex gap-1 items-center">
+                                                <img class="textures-icon @(free ? "" : "mb-[7px]")"
+                                                     src="/ExpansionStore.Server/shop/@(free ? "ExpansionsHub_MainButtons_Icon_Big_4.png" : "ExpansionsHub_MainButtons_Icon_1.png")"
+                                                     alt="" />
+                                                <span class="catalog-item-purchase__button-label">@Store.Localise(free ? "features.purchase.buttons.get" : "features.purchase.buttons.buy", Language)</span>
+                                            </div>
+                                        </span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

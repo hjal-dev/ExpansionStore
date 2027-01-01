@@ -1,0 +1,154 @@
+@inject IJSRuntime JS
+@inject TarcoinStoreService Store
+
+@{
+    List<ShopRelatedOffer> contents = Contents();
+    List<ShopRelatedOffer> linked = Offer != null && Offer.ShowRelatedOffers ? Offer.RelatedOffers : new List<ShopRelatedOffer>();
+    bool showLinked = linked.Count > 0 && (_linkedTab || contents.Count == 0);
+    List<ShopRelatedOffer> shown = showLinked ? linked : contents;
+}
+
+@if (shown.Count > 0)
+{
+    <div class="catalog-item-composition">
+        <div class="s-tab-view" style="--tab-columns: 2;">
+            <div class="s-tab-view__nav">
+                <button class="s-tab-view__tab @TabClass(contents.Count, !showLinked)" @onclick="() => _linkedTab = false">
+                    <span class="s-tab-view__tab-content">
+                        <div class="textures-icon textures-icon--tinted s-tab-view__tab-icon" style="@ShopFormat.TintedIcon("ExpansionsHub_Offers_Icon.png")"></div>
+                        <span class="s-tab-view__tab-header">Edition contents</span>
+                        <span class="s-tab-view__tab-badge">(@contents.Count)</span>
+                    </span>
+                </button>
+                <button class="s-tab-view__tab @TabClass(linked.Count, showLinked)" @onclick="() => _linkedTab = true">
+                    <span class="s-tab-view__tab-content">
+                        <div class="textures-icon textures-icon--tinted s-tab-view__tab-icon" style="@ShopFormat.TintedIcon("ExpansionsHub_Offers_Icon.png")"></div>
+                        <span class="s-tab-view__tab-header">Linked bundles</span>
+                        <span class="s-tab-view__tab-badge">(@linked.Count)</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="s-tab-view__panels">
+                <div class="s-tab-panel catalog-item-composition__bundle-carousel">
+                    <div class="product-horizontal-carousel">
+                        <button class="product-horizontal-carousel__arrow" disabled aria-label="Scroll left">
+                            <div class="textures-icon textures-icon--tinted w-[16px] h-[28px] rotate-180" style="@ShopFormat.TintedIcon("ExpansionsHub_Arrow.png", ArrowColor)"></div>
+                        </button>
+                        <div class="product-horizontal-carousel__viewport">
+                            <div class="product-horizontal-carousel__fade-left"></div>
+                            <div class="product-horizontal-carousel__fade-right"></div>
+                            <div class="product-horizontal-carousel__track">
+                                @for (int i = 0; i < shown.Count; i++)
+                                {
+                                    ShopRelatedOffer part = shown[i];
+                                    bool purchased = PurchasedOffers.Contains(part.Id.ToString());
+                                    <div class="product-horizontal-carousel__slide product-horizontal-carousel__slide--square">
+                                        <a class="product-horizontal-carousel__media @(purchased ? "product-horizontal-carousel__media--purchased" : "")"
+                                           href="/shop/@(Token)/catalog-item/@(part.Id)?code=@(Language)">
+                                            <div class="product-horizontal-carousel__counter">@(i + 1)</div>
+                                            <img class="product-horizontal-carousel__image" src="@part.Images.FirstOrDefault()?.Url" alt="" />
+                                            @if (purchased)
+                                            {
+                                                <div class="product-horizontal-carousel__media-purchased__vignette"></div>
+                                                <div class="product-horizontal-carousel__media-purchased__striped-lines"></div>
+                                                <div class="product-horizontal-carousel__media-purchased__logo">
+                                                    <img class="textures-icon h-[110px] w-[90px]" src="/ExpansionStore.Server/shop/ExpansionsHub_Anim_Banner_2.png" alt="" />
+                                                </div>
+                                            }
+                                            <div class="product-horizontal-carousel__meta">
+                                                <div class="product-horizontal-carousel__name">@Store.Localise(part.NameKey, Language)</div>
+                                                <div class="product-horizontal-carousel__description">@Store.Localise(part.DescriptionKey, Language)</div>
+                                            </div>
+
+                                            <div class="product-horizontal-carousel__overlay">
+                                                <div class="product-horizontal-carousel__cta">
+                                                    <div class="textures-icon textures-icon--tinted product-horizontal-carousel__cta-icon" style="@ShopFormat.TintedIcon("ExpansionsHub_Links_MoveTo_Icon.png")"></div>
+                                                    <span>Visit</span>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <button class="product-horizontal-carousel__arrow" aria-label="Scroll right">
+                            <div class="textures-icon textures-icon--tinted w-[16px] h-[28px]" style="@ShopFormat.TintedIcon("ExpansionsHub_Arrow.png", ArrowColor)"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private const string ArrowColor = "rgb(88, 93, 96)";
+
+    private bool _linkedTab;
+    private string? _shownOfferId;
+
+    [CascadingParameter(Name = "ShopLanguage")]
+    public string Language { get; set; } = "en";
+
+    [Parameter]
+    public ShopOffer? Offer { get; set; }
+
+    [Parameter]
+    public string? Token { get; set; }
+
+    [Parameter]
+    public HashSet<string> PurchasedOffers { get; set; } = new HashSet<string>();
+
+    protected override void OnParametersSet()
+    {
+        string? offerId = Offer?.Id.ToString();
+        if (offerId != _shownOfferId)
+        {
+            _shownOfferId = offerId;
+            _linkedTab = false;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await JS.InvokeVoidAsync("shopLayoutCarousels");
+    }
+
+    private List<ShopRelatedOffer> Contents()
+    {
+        List<ShopRelatedOffer> contents = new List<ShopRelatedOffer>();
+        if (Offer == null || !Offer.ShowBundleComposition)
+        {
+            return contents;
+        }
+
+        foreach (ShopOfferItem item in Offer.Items)
+        {
+            if (item.OfferId.HasValue)
+            {
+                contents.Add(
+                    new ShopRelatedOffer
+                    {
+                        Id = item.OfferId.Value,
+                        NameKey = item.NameKey,
+                        DescriptionKey = item.DescriptionKey,
+                        Images = item.Images,
+                    }
+                );
+            }
+        }
+
+        return contents;
+    }
+
+    private static string TabClass(int count, bool active)
+    {
+        if (count == 0)
+        {
+            return "s-tab-view__tab--hidden";
+        }
+
+        return active ? "s-tab-view__tab--active" : "";
+    }
+}
