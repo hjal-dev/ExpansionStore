@@ -1,0 +1,63 @@
+@inject IJSRuntime JS
+
+@{
+    ShopDemonstrationItem current = _shown < Images.Count ? Images[_shown] : new ShopDemonstrationItem();
+}
+
+<div class="product-gallery">
+    <div class="product-gallery__viewer">
+        <img @key="_shown"
+             class="product-gallery__main-img @(_visible ? "product-gallery__main-img--visible" : "")"
+             src="@(current.Url ?? current.ImageUrl)"
+             alt=""
+             draggable="false"
+             @onload="OnImageSettled"
+             @onerror="OnImageSettled" />
+        @if (_noise)
+        {
+            <video class="product-gallery__video" src="/ExpansionStore.Server/shop/Animation_NOISE_BG_EKRAN.webm" autoplay muted playsinline loop draggable="false"></video>
+        }
+        @if (Images.Count > 1 || (Images.Count == 1 && !IsImage(Images[0])))
+        {
+            <div class="product-gallery__thumbs">
+                @for (int i = 0; i < Images.Count; i++)
+                {
+                    int index = i;
+                    ShopDemonstrationItem item = Images[index];
+                    string active = index == _selected || index == _previewing ? "product-gallery__thumb--active" : "";
+                    if (IsSound(item))
+                    {
+                        string label = "Preview " + FactionOf(item) + " voice";
+                        <button class="product-gallery__thumb @active"
+                                type="button"
+                                aria-label="@label"
+                                title="@label"
+                                @onclick="() => OnThumbClick(index)">
+                            @if (string.IsNullOrEmpty(item.ThumbUrl))
+                            {
+                                <img class="textures-icon product-gallery__thumb__icon" src="/ExpansionStore.Server/shop/ExpansionsHub_Gallery_Icon_Sound.png" alt="" draggable="false" />
+                                <span class="voice-preview-faction">@((item.Faction ?? "").ToUpperInvariant())</span>
+                            }
+                            else
+                            {
+                                <img src="@item.ThumbUrl" alt="" class="w-full h-full object-cover" />
+                                <img class="textures-icon product-gallery__thumb__icon" src="/ExpansionStore.Server/shop/ExpansionsHub_Gallery_Icon_Sound.png" alt="" draggable="false" />
+                            }
+                            <div class="product-gallery__thumb__vignette"></div>
+                        </button>
+                    }
+                    else
+                    {
+                        <div class="product-gallery__thumb @active" @onclick="() => OnThumbClick(index)">
+                            @if (!string.IsNullOrEmpty(item.ThumbUrl))
+                            {
+                                <img src="@item.ThumbUrl" alt="" class="w-full h-full object-cover" />
+                            }
+                            <div class="product-gallery__thumb__vignette"></div>
+                        </div>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>
