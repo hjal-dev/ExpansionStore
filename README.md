@@ -29,6 +29,7 @@ Adds the Expansion Hub to SPT 4.1. Spend TarCoins on clothing, stash upgrades, h
 - Clothing, full outfits, voices, stash lines, hideout styles and gift packs
 - Tokens that finish a task, a hideout upgrade or a craft
 - An exchange from TarCoins to roubles, dollars, euros and GP coins
+- Daily Deals: random cards on sale, new ones every day
 - Other mods and add-ons can add their own tabs and cards
 
 ## Installation
@@ -57,6 +58,7 @@ You should now have:
 | Tab | What's in it |
 |---|---|
 | Hot | A selection from the other tabs |
+| Daily Deals | Random cards for 15 to 35% less. New ones every day at midnight, the same for everyone on the server |
 | Battle Pass | Season cards |
 | Apparel | Themed bundles, full outfits, uppers and lowers |
 | Stash | Extra stash lines |
@@ -68,6 +70,8 @@ You should now have:
 | Tokens | Skip tokens |
 
 Items arrive by mail. Clothing, voices and hideout styles unlock permanently.
+
+Tokens and the exchange never go on sale. Cards from add-ons only do if their creator allows it.
 
 ### TarCoins
 
@@ -125,6 +129,9 @@ You keep your TarCoins after a prestige.
 | `stashRowsCap` | 80 | The most stash lines one profile can buy |
 | `exchangeLimitTarCoins` | 1000 | The most TarCoins a user can exchange in one period |
 | `exchangeWindowHours` | 12 | How long that period is, in hours |
+| `randomSales` | `true` | `false`: no Daily Deals |
+| `randomSaleCards` | 8 | How many cards are on sale each day |
+| `randomSaleMinPercent`, `randomSaleMaxPercent` | 15, 35 | The smallest and biggest sale, in steps of 5% |
 | `writeApiSnapshot` | `true` | Writes the item and store data that Expansion Store Studio reads |
 | `debugGrantEnabled` | `false` | Adds a button in F12 that gives you TarCoins for testing |
 | `loadExampleExtension` | `false` | Loads local extensions whose folder names start with `_` |
