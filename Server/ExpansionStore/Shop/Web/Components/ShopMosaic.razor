@@ -1,0 +1,83 @@
+@inject IJSRuntime JS
+
+<section class="p-2 h-full">
+    <div class="grid-stack grid-stack--pending"
+         data-rows="@CountRows()"
+         style="--grid-column-width: 25%; --grid-margin-top: 10px; --grid-margin-right: 10px; --grid-margin-bottom: 10px; --grid-margin-left: 10px;">
+        @foreach (ShopBlock block in Blocks)
+        {
+            string offerId = block.OfferId.ToString();
+            <div class="grid-stack-item" style="@PlaceOf(block)">
+                <div class="grid-stack-item-content @(ShopFormat.IsFree(block.Tags) ? "grid-stack-item-content--free" : "grid-stack-item-content--default")">
+                    <div class="grid-stack-item-content__inner">
+                        <ProductCard Block="block"
+                                     Price="Prices.GetValueOrDefault(offerId)"
+                                     Token="@Token"
+                                     Purchased="!block.Countable && PurchasedOffers.Contains(offerId)"
+                                     OnBuy="OnBuy" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter]
+    [EditorRequired]
+    public required List<ShopBlock> Blocks { get; set; }
+
+    [Parameter]
+    [EditorRequired]
+    public required Dictionary<string, ShopPrice> Prices { get; set; }
+
+    [Parameter]
+    public string? Token { get; set; }
+
+    [Parameter]
+    public HashSet<string> PurchasedOffers { get; set; } = new HashSet<string>();
+
+    [Parameter]
+    public EventCallback<string> OnBuy { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await JS.InvokeVoidAsync("shopLayoutMosaic");
+    }
+
+    private int CountRows()
+    {
+        int rows = 0;
+        foreach (ShopBlock block in Blocks)
+        {
+            rows = Math.Max(rows, block.Position.Y + SizeOf(block).Height);
+        }
+
+        return rows;
+    }
+
+    private static string PlaceOf(ShopBlock block)
+    {
+        (int width, int height) = SizeOf(block);
+        return $"top: calc({block.Position.Y} * var(--grid-cell-height)); "
+            + $"left: calc({block.Position.X} * var(--grid-column-width)); "
+            + $"width: calc({width} * var(--grid-column-width)); "
+            + $"height: calc({height} * var(--grid-cell-height));";
+    }
+
+    private static (int Width, int Height) SizeOf(ShopBlock block)
+    {
+        string[] parts = (block.AspectRatio ?? "1:1").Split(':');
+        if (parts.Length != 2)
+        {
+            return (1, 1);
+        }
+
+        return (ReadCells(parts[1]), ReadCells(parts[0]));
+    }
+
+    private static int ReadCells(string text)
+    {
+        return int.TryParse(text, out int cells) ? Math.Max(1, cells) : 1;
+    }
+}
