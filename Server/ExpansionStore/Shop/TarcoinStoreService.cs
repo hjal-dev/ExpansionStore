@@ -304,6 +304,7 @@ public partial class TarcoinStoreService(
             profile = saveServer.GetProfile(sessionId);
             data = ledger.Load(sessionId.ToString());
         }
+        int discountPercent = data == null ? 0 : rules.GetDiscountPercent(data);
         List<ShopPrice> prices = new List<ShopPrice>();
 
         foreach (ShopPrice price in Content.Prices)
@@ -337,7 +338,7 @@ public partial class TarcoinStoreService(
                     };
 
             OfferGrant? grant = catalog.GetGrant(id);
-            int own = rules.GetPrice(sessionId, profile, data, id, availability.Price, grant != null && grant.Exchange);
+            int own = rules.GetPrice(sessionId, profile, id, availability.Price, grant != null && grant.Exchange, discountPercent);
             if (own != availability.Price)
             {
                 shared = shared with { Amount = Math.Max(shared.Amount, availability.Price), AmountWithDiscount = own, Multiplier = 1 };

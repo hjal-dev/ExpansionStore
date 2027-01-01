@@ -16,6 +16,11 @@ using SPTarkov.Server.Core.Utils.Cloners;
 
 namespace ExpansionStore.Server;
 
+public class StoreOrder
+{
+    public int? DiscountPercent { get; set; }
+}
+
 [Injectable(InjectionType.Singleton)]
 public partial class StoreService(
     ModSettings settings,
@@ -45,10 +50,11 @@ public partial class StoreService(
         string? offerId,
         string? requestId,
         int? shownPrice,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken,
+        StoreOrder? order = null
     )
     {
-        return BuyAsync(sessionId, offerId, requestId, shownPrice, false, "", cancellationToken);
+        return BuyAsync(sessionId, offerId, requestId, shownPrice, false, "", order ?? new StoreOrder(), cancellationToken);
     }
 
     public async Task<string> RedeemCodeAsync(MongoId sessionId, string code, CancellationToken cancellationToken)
@@ -87,7 +93,7 @@ public partial class StoreService(
         CancellationToken cancellationToken
     )
     {
-        return BuyAsync(sessionId, offerId, requestId, null, true, reason, cancellationToken);
+        return BuyAsync(sessionId, offerId, requestId, null, true, reason, new StoreOrder(), cancellationToken);
     }
 
     private async Task<PurchaseResponse> BuyAsync(
@@ -97,11 +103,22 @@ public partial class StoreService(
         int? shownPrice,
         bool free,
         string reason,
+        StoreOrder order,
         CancellationToken cancellationToken
     )
     {
         List<StorePurchase> done = new List<StorePurchase>();
-        PurchaseResponse response = await BuyLockedAsync(sessionId, offerId, requestId, shownPrice, free, reason, done, cancellationToken);
+        PurchaseResponse response = await BuyLockedAsync(
+            sessionId,
+            offerId,
+            requestId,
+            shownPrice,
+            free,
+            reason,
+            order,
+            done,
+            cancellationToken
+        );
         foreach (StorePurchase purchase in done)
         {
             api.ReportPurchase(sessionId, purchase);
@@ -122,6 +139,7 @@ public partial class StoreService(
         int? shownPrice,
         bool free,
         string reason,
+        StoreOrder order,
         List<StorePurchase> done,
         CancellationToken cancellationToken
     )
@@ -186,7 +204,8 @@ public partial class StoreService(
                 }
             }
 
-            int price = free ? 0 : rules.GetPrice(sessionId, profile, data, offerId, availability.Price, grant.Exchange);
+            int discountPercent = order.DiscountPercent ?? rules.GetDiscountPercent(data);
+            int price = free ? 0 : rules.GetPrice(sessionId, profile, offerId, availability.Price, grant.Exchange, discountPercent);
             if (shownPrice.HasValue && shownPrice.Value != price)
             {
                 return Refuse("price_changed", grant.Name + " costs " + price + " TC now, the card showed " + shownPrice.Value);
@@ -351,6 +370,8 @@ public partial class StoreService(
             {
                 SaveRewardTarCoins(sessionId, data);
             }
+
+            order.DiscountPercent = discountPercent;
 
             await SavePaidProfileAsync(sessionId);
 

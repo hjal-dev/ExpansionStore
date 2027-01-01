@@ -126,7 +126,7 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
         return parts.Count == 0 ? null : string.Join(" · ", parts);
     }
 
-    public int GetPrice(MongoId sessionId, SptProfile? profile, LedgerData? data, string offerId, int sharedPrice, bool exchange)
+    public int GetPrice(MongoId sessionId, SptProfile? profile, string offerId, int sharedPrice, bool exchange, int discountPercent)
     {
         int price = sharedPrice;
         StoreCard? card = api.FindCard(offerId);
@@ -159,10 +159,9 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
             price = Math.Max(1, price * (100 - sale) / 100);
         }
 
-        int discount = data == null ? 0 : GetDiscountPercent(data);
-        if (discount > 0 && price > 0)
+        if (discountPercent > 0 && price > 0)
         {
-            price = Math.Max(0, price * (100 - discount) / 100);
+            price = Math.Max(0, price * (100 - discountPercent) / 100);
         }
 
         return price;

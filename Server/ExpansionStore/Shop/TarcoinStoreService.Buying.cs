@@ -32,6 +32,7 @@ public partial class TarcoinStoreService
         int wanted = Math.Max(1, count);
         int bought = 0;
         string error = "";
+        StoreOrder order = new StoreOrder();
         try
         {
             for (int i = 0; i < wanted; i++)
@@ -41,7 +42,8 @@ public partial class TarcoinStoreService
                     offerId,
                     Guid.NewGuid().ToString("N"),
                     shownPrice,
-                    cancellationToken
+                    cancellationToken,
+                    order
                 );
                 if (!response.Ok)
                 {
