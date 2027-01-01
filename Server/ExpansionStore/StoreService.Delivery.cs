@@ -12,6 +12,101 @@ namespace ExpansionStore.Server;
 
 public partial class StoreService
 {
+    private async Task<string?> DeliverAsync(
+        MongoId sessionId,
+        SptProfile profile,
+        PmcData pmc,
+        string offerId,
+        string requestId,
+        OfferGrant grant,
+        Gift? gift,
+        List<Item> mailItems,
+        LedgerData data,
+        PurchaseResponse response
+    )
+    {
+        string? customProblem = DeliverCustomRewards(sessionId, profile, offerId, requestId, grant, data);
+        if (customProblem != null)
+        {
+            return customProblem;
+        }
+
+        if (grant.StashRows > 0)
+        {
+            profileHelper.AddStashRowsBonusToProfile(sessionId, grant.StashRows);
+            await SendStashRowsNotification(sessionId, pmc, grant.StashRows);
+            response.DeliveredStashRows = grant.StashRows;
+        }
+
+        if (mailItems.Count > 0)
+        {
+            mailSendService.SendSystemMessageToPlayer(sessionId, "Expansion Store: " + grant.Name, mailItems, MailStorageSeconds);
+            response.DeliveredItems = mailItems.Count;
+        }
+
+        if (gift != null)
+        {
+            response.DeliveredItems += DeliverGift(sessionId, grant, gift);
+        }
+
+        DeliverCustomizations(profile, grant, response);
+        if (response.DeliveredCustomizations > 0)
+        {
+            await SendCustomizationNotification(sessionId);
+        }
+
+        return null;
+    }
+
+    private void UndoPurchase(MongoId sessionId, LedgerData beforePurchase, bool paid, string offerId, bool free)
+    {
+        if (!free)
+        {
+            rules.ReturnStock(offerId);
+        }
+
+        if (paid)
+        {
+            GiveTarCoinsBack(sessionId, beforePurchase);
+        }
+    }
+
+    public void GiveTarCoinsBack(MongoId sessionId, LedgerData beforePurchase)
+    {
+        try
+        {
+            ledger.Save(sessionId.ToString(), beforePurchase);
+        }
+        catch (Exception error)
+        {
+            logger.Error(
+                "[ExpansionStore] "
+                    + PlayerName.Of(sessionId)
+                    + " paid for something that couldn't be delivered, and the TarCoins couldn't be given back ("
+                    + error.GetType().Name
+                    + "). Check for free disk space and programs that block user/mods/ExpansionStore/data"
+            );
+        }
+    }
+
+    private void SaveRewardTarCoins(MongoId sessionId, LedgerData data)
+    {
+        try
+        {
+            ledger.Save(sessionId.ToString(), data);
+        }
+        catch (Exception error)
+        {
+            logger.Error(
+                "[ExpansionStore] "
+                    + PlayerName.Of(sessionId)
+                    + " got a purchase, but the TarCoins its reward gives couldn't be saved ("
+                    + error.GetType().Name
+                    + "). Check for free disk space and programs that block user/mods/ExpansionStore/data"
+            );
+        }
+    }
+
     private string? CheckCustomRewards(MongoId sessionId, SptProfile profile, string offerId, OfferGrant grant)
     {
         foreach (CustomKindUse use in grant.Custom)

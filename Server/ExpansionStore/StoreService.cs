@@ -284,45 +284,10 @@ public partial class StoreService(
                 return Refuse("delivery_failed", "This profile has no bonus list, so stash rows can't be added");
             }
 
+            LedgerData beforePurchase = ledger.Load(profileId);
             if (!free && !rules.TryTakeStock(offerId))
             {
                 return Refuse("requirements_not_met", grant.Name + ": Sold out");
-            }
-
-            string? deliveryProblem = DeliverCustomRewards(sessionId, profile, offerId, requestId, grant, data);
-            if (deliveryProblem != null)
-            {
-                if (!free)
-                {
-                    rules.ReturnStock(offerId);
-                }
-                return Refuse("delivery_failed", grant.Name + ": " + deliveryProblem);
-            }
-
-            PurchaseResponse response = new PurchaseResponse();
-
-            if (grant.StashRows > 0)
-            {
-                profileHelper.AddStashRowsBonusToProfile(sessionId, grant.StashRows);
-                await SendStashRowsNotification(sessionId, pmc, grant.StashRows);
-                response.DeliveredStashRows = grant.StashRows;
-            }
-
-            if (mailItems.Count > 0)
-            {
-                mailSendService.SendSystemMessageToPlayer(sessionId, "Expansion Store: " + grant.Name, mailItems, MailStorageSeconds);
-                response.DeliveredItems = mailItems.Count;
-            }
-
-            if (gift != null)
-            {
-                response.DeliveredItems += DeliverGift(sessionId, grant, gift);
-            }
-
-            DeliverCustomizations(profile, grant, response);
-            if (response.DeliveredCustomizations > 0)
-            {
-                await SendCustomizationNotification(sessionId);
             }
 
             foreach (KeyValuePair<string, int> token in grant.Tokens)
@@ -351,7 +316,41 @@ public partial class StoreService(
             entry.RequestId = requestId;
             data.History.Add(entry);
 
-            ledger.Save(profileId, data);
+            PurchaseResponse response = new PurchaseResponse();
+            bool paid = false;
+            try
+            {
+                ledger.Save(profileId, data);
+                paid = true;
+
+                string? deliveryProblem = await DeliverAsync(
+                    sessionId,
+                    profile,
+                    pmc,
+                    offerId,
+                    requestId,
+                    grant,
+                    gift,
+                    mailItems,
+                    data,
+                    response
+                );
+                if (deliveryProblem != null)
+                {
+                    UndoPurchase(sessionId, beforePurchase, paid, offerId, free);
+                    return Refuse("delivery_failed", grant.Name + ": " + deliveryProblem);
+                }
+            }
+            catch
+            {
+                UndoPurchase(sessionId, beforePurchase, paid, offerId, free);
+                throw;
+            }
+
+            if (data.BonusCredits != beforePurchase.BonusCredits)
+            {
+                SaveRewardTarCoins(sessionId, data);
+            }
 
             await SavePaidProfileAsync(sessionId);
 
