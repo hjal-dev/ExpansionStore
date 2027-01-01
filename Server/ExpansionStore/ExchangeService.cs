@@ -204,7 +204,6 @@ public class ExchangeService(
             grant.Items.Add(new ItemGrant { Tpl = currency.Tpl, Count = (int)amount });
             List<Item> items = store.BuildMailItems(grant);
             string label = amount.ToString("N0").Replace(",", " ") + " " + currency.Symbol;
-            mailSendService.SendSystemMessageToPlayer(sessionId, "Expansion Store: exchange " + label, items, MailStorageSeconds);
 
             data.Spent += tarCoins;
             data.RememberRequest(requestId);
@@ -216,7 +215,18 @@ public class ExchangeService(
             entry.Amount = tarCoins;
             entry.RequestId = requestId;
             data.History.Add(entry);
+
+            LedgerData beforeExchange = ledger.Load(profileId);
             ledger.Save(profileId, data);
+            try
+            {
+                mailSendService.SendSystemMessageToPlayer(sessionId, "Expansion Store: exchange " + label, items, MailStorageSeconds);
+            }
+            catch
+            {
+                store.GiveTarCoinsBack(sessionId, beforeExchange);
+                throw;
+            }
 
             await store.SavePaidProfileAsync(sessionId);
 
