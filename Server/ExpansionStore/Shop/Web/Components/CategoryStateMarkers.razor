@@ -1,0 +1,30 @@
+@if (Markers.Count > 0)
+{
+    <span class="category-state-markers" aria-hidden="true">
+        <span class="category-state-markers__grid">
+            @for (int i = 0; i < Math.Min(2, Markers.Count); i++)
+            {
+                string marker = Markers[i].ToLowerInvariant();
+                string place = i == 0 ? "top" : "bottom";
+                string? icon = ShopFormat.MarkerTexture(Markers[i]);
+                if (BgGlow)
+                {
+                    <span class="category-state-markers__glow category-state-markers__glow--@(marker) category-state-markers__glow--@(place)"></span>
+                }
+                if (icon != null)
+                {
+                    <img class="textures-icon category-state-markers__icon category-state-markers__icon--@(marker) category-state-markers__icon--@(place)"
+                         src="@icon" alt="" draggable="false" />
+                }
+            }
+        </span>
+    </span>
+}
+
+@code {
+    [Parameter]
+    public List<string> Markers { get; set; } = new List<string>();
+
+    [Parameter]
+    public bool BgGlow { get; set; } = true;
+}

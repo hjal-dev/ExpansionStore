@@ -1,0 +1,38 @@
+@inject TarcoinStoreService Store
+
+@{
+    string name = Store.Localise(Tab.NameKey, Language);
+}
+
+<button type="button"
+        class="category-tree__root-button btn-grid-overlay @(Active ? "category-tree__root-button--active" : "category-tree__root-button--default")"
+        data-sound-theme="@Tab.SoundTheme"
+        @onclick="() => OnSelect.InvokeAsync(Tab)">
+    @if (!string.IsNullOrEmpty(Tab.IconUrl))
+    {
+        <img class="category-tree__root-icon"
+             src="@(Active && !string.IsNullOrEmpty(Tab.SelectedIconUrl) ? Tab.SelectedIconUrl : Tab.IconUrl)"
+             alt="@name"
+             draggable="false" />
+    }
+    <span class="category-tree__root-footer z-10">
+        <span class="category-tree__root-label">@name</span>
+    </span>
+
+    <CategoryStateMarkers Markers="Tab.Labels" />
+</button>
+
+@code {
+    [CascadingParameter(Name = "ShopLanguage")]
+    public string Language { get; set; } = "en";
+
+    [Parameter]
+    [EditorRequired]
+    public required ShopMenuItem Tab { get; set; }
+
+    [Parameter]
+    public bool Active { get; set; }
+
+    [Parameter]
+    public EventCallback<ShopMenuItem> OnSelect { get; set; }
+}
