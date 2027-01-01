@@ -23,6 +23,7 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
 {
     private readonly object _lock = new object();
     private StoreGlobalData? _global;
+    private bool _globalUnreadable;
 
     private string GlobalPath
     {
@@ -62,9 +63,18 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
             return "No longer available";
         }
 
-        if (card.Stock > 0 && GetSold(offerId) >= card.Stock)
+        if (card.Stock > 0)
         {
-            return "Sold out";
+            int? sold = GetSold(offerId);
+            if (sold == null)
+            {
+                return "The stock can't be checked right now";
+            }
+
+            if (sold.Value >= card.Stock)
+            {
+                return "Sold out";
+            }
         }
 
         if (card.PerPlayerLimit > 0 && CountBought(data, offerId) >= card.PerPlayerLimit)
@@ -96,9 +106,10 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
         }
 
         List<string> parts = new List<string>();
-        if (card.Stock > 0)
+        int? sold = card.Stock > 0 ? GetSold(offerId) : null;
+        if (sold != null)
         {
-            parts.Add(Math.Max(0, card.Stock - GetSold(offerId)) + " left");
+            parts.Add(Math.Max(0, card.Stock - sold.Value) + " left");
         }
 
         if (card.PerPlayerLimit > 0)
@@ -308,7 +319,12 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
 
         lock (_lock)
         {
-            StoreGlobalData global = LoadGlobal();
+            StoreGlobalData? global = LoadGlobal();
+            if (global == null)
+            {
+                return "Codes can't be checked right now, try again";
+            }
+
             global.CodeUses.TryGetValue(code.Code, out int uses);
             if (code.MaxUses > 0 && uses >= code.MaxUses)
             {
@@ -334,7 +350,12 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
 
         lock (_lock)
         {
-            StoreGlobalData global = LoadGlobal();
+            StoreGlobalData? global = LoadGlobal();
+            if (global == null)
+            {
+                return false;
+            }
+
             global.Sold.TryGetValue(offerId, out int sold);
             if (sold >= card.Stock)
             {
@@ -357,7 +378,12 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
 
         lock (_lock)
         {
-            StoreGlobalData global = LoadGlobal();
+            StoreGlobalData? global = LoadGlobal();
+            if (global == null)
+            {
+                return;
+            }
+
             global.Sold.TryGetValue(offerId, out int sold);
             global.Sold[offerId] = Math.Max(0, sold - 1);
             SaveGlobal(global);
@@ -381,17 +407,22 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
         return count;
     }
 
-    private int GetSold(string offerId)
+    private int? GetSold(string offerId)
     {
         lock (_lock)
         {
-            StoreGlobalData global = LoadGlobal();
+            StoreGlobalData? global = LoadGlobal();
+            if (global == null)
+            {
+                return null;
+            }
+
             global.Sold.TryGetValue(offerId, out int sold);
             return sold;
         }
     }
 
-    private StoreGlobalData LoadGlobal()
+    private StoreGlobalData? LoadGlobal()
     {
         if (_global != null)
         {
@@ -400,10 +431,30 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
 
         try
         {
-            if (File.Exists(GlobalPath))
+            _global = File.Exists(GlobalPath) ? ReadGlobal() : new StoreGlobalData();
+            _globalUnreadable = false;
+        }
+        catch (Exception error)
+        {
+            if (!_globalUnreadable)
             {
-                _global = JsonSerializer.Deserialize<StoreGlobalData>(File.ReadAllText(GlobalPath));
+                _globalUnreadable = true;
+                logger.Warning(
+                    "[ExpansionStore] couldn't read store-global.json, so cards with a limited stock and discount codes wait until it can be read: "
+                        + error.Message
+                );
             }
+        }
+
+        return _global;
+    }
+
+    private StoreGlobalData ReadGlobal()
+    {
+        string text = File.ReadAllText(GlobalPath);
+        try
+        {
+            return JsonSerializer.Deserialize<StoreGlobalData>(text) ?? new StoreGlobalData();
         }
         catch (JsonException)
         {
@@ -411,18 +462,8 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
             logger.Error(
                 "[ExpansionStore] store-global.json is damaged, so sold stock and used codes start over. The old file is kept as store-global.json.damaged"
             );
+            return new StoreGlobalData();
         }
-        catch (Exception error)
-        {
-            logger.Warning("[ExpansionStore] couldn't read store-global.json: " + error.Message);
-        }
-
-        if (_global == null)
-        {
-            _global = new StoreGlobalData();
-        }
-
-        return _global;
     }
 
     private void SaveGlobal(StoreGlobalData global)
