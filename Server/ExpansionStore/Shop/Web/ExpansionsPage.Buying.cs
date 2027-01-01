@@ -1,5 +1,3 @@
-#nullable enable annotations
-#nullable disable warnings
 using ExpansionStore.Server.Shop.Web.Components;
 using Microsoft.JSInterop;
 
@@ -7,84 +5,60 @@ namespace ExpansionStore.Server.Shop.Web;
 
 public partial class ExpansionsPage
 {
+    private ShopBlock? _confirming;
+    private ShopPrice? _confirmPrice;
+    private int _confirmCount = 1;
+    private PurchasePhase _phase;
+    private ShopPurchaseReceipt? _receipt;
+    private int _purchaseFlow;
+
     private bool CanAfford(ShopPrice? price, int count)
     {
-        if (!_sessionId.IsEmpty && (object)price != null)
-        {
-            return _balance >= price.AmountWithDiscount * count;
-        }
-        return false;
+        return !_sessionId.IsEmpty && price != null && _balance >= price.AmountWithDiscount * count;
     }
 
     private void Confirm(string offerId, int count)
     {
         _confirming = FindBlock(offerId);
-        _confirmPrice = TarcoinStoreService.GetPrices(_sessionId, new string[] { offerId }).FirstOrDefault();
-        _confirmCount = (((object)_confirming == null || !_confirming.Countable) ? 1 : count);
-    }
-
-    private ShopBlock? FindBlock(string offerId)
-    {
-        return (from tab in _menu where tab.PageId.HasValue select TarcoinStoreService.GetPage(tab.PageId.ToString()))
-            .SelectMany((ShopPage page) => page?.Blocks ?? new List<ShopBlock>())
-            .FirstOrDefault((ShopBlock block) => block.OfferId.ToString() == offerId);
+        _confirmPrice = PriceOf(offerId);
+        _confirmCount = _confirming != null && _confirming.Countable ? count : 1;
     }
 
     private async Task BuyAsync(string offerId)
     {
-        if (!_sessionId.IsEmpty && _phase == PurchasePhase.Confirm)
+        if (_sessionId.IsEmpty || _phase != PurchasePhase.Confirm)
         {
-            _purchaseFlow++;
-            _receipt = null;
-            SetPurchasePhase(PurchasePhase.Transfer, "PurchaseTimerStart");
-            await Task.Yield();
-            ShopPurchaseReceipt receipt = await TarcoinStoreService.TryPurchaseAsync(
-                _sessionId,
-                offerId,
-                _confirmCount,
-                _confirmPrice?.AmountWithDiscount
-            );
-            if (receipt.Outcome != ShopPurchaseOutcome.Success)
-            {
-                SetPurchasePhase(PurchasePhase.Confirm, "PurchaseAnimationStop", "PurchaseTimerStop");
-                string text = receipt.Outcome.NotificationKey();
-                _confirmPrice = TarcoinStoreService.GetPrices(_sessionId, new string[] { offerId }).FirstOrDefault();
-                ReadWallet();
-                if ((object)_selected != null)
-                {
-                    Select(_selected);
-                }
-                LoadOffer();
-                JS.InvokeVoidAsync(
-                        "shopNotify",
-                        TarcoinStoreService.Localise("common.notification." + text + ".summary", _language),
-                        TarcoinStoreService.Localise("common.notification." + text + ".detail", _language)
-                    )
-                    .AsTask();
-            }
-            else
-            {
-                _receipt = receipt;
-                int wanted = _confirmCount;
-                _confirmCount = receipt.Bought;
-                string name = TarcoinStoreService.Localise(_confirming?.NameKey, _language);
-                await Task.Delay(2000);
-                JS.InvokeVoidAsync("shopPurchased", name, receipt.Bought).AsTask();
-                if (receipt.Bought < wanted)
-                {
-                    JS.InvokeVoidAsync(
-                            "shopNotify",
-                            "Only " + receipt.Bought + " of " + wanted + " bought",
-                            TarcoinStoreService.Localise(
-                                "common.notification." + receipt.StoppedBy.NotificationKey() + ".summary",
-                                _language
-                            )
-                        )
-                        .AsTask();
-                }
-                JS.InvokeVoidAsync("shopSignTransaction", receipt.TransactionId).AsTask();
-            }
+            return;
         }
+
+        _purchaseFlow++;
+        _receipt = null;
+        SetPurchasePhase(PurchasePhase.Transfer, "PurchaseTimerStart");
+        await Task.Yield();
+        ShopPurchaseReceipt receipt = await Store.TryPurchaseAsync(_sessionId, offerId, _confirmCount, _confirmPrice?.AmountWithDiscount);
+        if (receipt.Outcome != ShopPurchaseOutcome.Success)
+        {
+            SetPurchasePhase(PurchasePhase.Confirm, "PurchaseAnimationStop", "PurchaseTimerStop");
+            _confirmPrice = PriceOf(offerId);
+            Reload();
+            string outcome = receipt.Outcome.NotificationKey();
+            Notify(NotificationText(outcome, "summary"), NotificationText(outcome, "detail"));
+            return;
+        }
+
+        _receipt = receipt;
+        int wanted = _confirmCount;
+        _confirmCount = receipt.Bought;
+        string name = Store.Localise(_confirming?.NameKey, _language);
+        await Task.Delay(2000);
+        _ = JS.InvokeVoidAsync("shopPurchased", name, receipt.Bought);
+        if (receipt.Bought < wanted)
+        {
+            string reason = NotificationText(receipt.StoppedBy.NotificationKey(), "summary");
+            Notify("Only " + receipt.Bought + " of " + wanted + " bought", reason);
+        }
+
+        _ = JS.InvokeVoidAsync("shopSignTransaction", receipt.TransactionId);
     }
 
     private void StartReveal()
@@ -92,8 +66,7 @@ public partial class ExpansionsPage
         if (_phase == PurchasePhase.Transfer)
         {
             SetPurchasePhase(PurchasePhase.Reveal, "PurchaseTimerStop", "PurchaseAnimationStart");
-            int purchaseFlow = _purchaseFlow;
-            CompletePurchaseFlowAfter(purchaseFlow, 5000);
+            _ = CompletePurchaseFlowAfter(_purchaseFlow, 5000);
         }
     }
 
@@ -102,32 +75,36 @@ public partial class ExpansionsPage
         await Task.Delay(delayMs);
         if (flow == _purchaseFlow)
         {
-            await InvokeAsync((Action)CompletePurchaseFlow);
+            await InvokeAsync(CompletePurchaseFlow);
         }
     }
 
     private void CompletePurchaseFlow()
     {
-        if ((object)_confirming == null)
+        if (_confirming == null || _phase == PurchasePhase.Confirm || _phase == PurchasePhase.Transfer)
         {
             return;
         }
-        PurchasePhase phase = _phase;
-        if (phase != PurchasePhase.Confirm && phase != PurchasePhase.Transfer)
+
+        _purchaseFlow++;
+        if (_receipt != null)
         {
-            _purchaseFlow++;
-            if ((object)_receipt != null)
-            {
-                ReadWallet();
-                if ((object)_selected != null)
-                {
-                    Select(_selected);
-                }
-                LoadOffer();
-            }
-            _confirming = null;
-            SetPurchasePhase(PurchasePhase.Confirm, "PurchaseTimerStop");
+            Reload();
         }
+
+        _confirming = null;
+        SetPurchasePhase(PurchasePhase.Confirm, "PurchaseTimerStop");
+    }
+
+    private void Reload()
+    {
+        ReadWallet();
+        if (_selected != null)
+        {
+            Select(_selected);
+        }
+
+        LoadOffer();
     }
 
     private void OnExchangeDone(ExchangeToast toast)
@@ -135,21 +112,31 @@ public partial class ExpansionsPage
         ReadWallet();
         if (toast.Failed)
         {
-            JS.InvokeVoidAsync("shopNotify", "Exchange refused", toast.Text).AsTask();
+            Notify("Exchange refused", toast.Text);
         }
         else
         {
-            JS.InvokeVoidAsync("shopNotifyText", toast.Text).AsTask();
+            _ = JS.InvokeVoidAsync("shopNotifyText", toast.Text);
         }
     }
 
-    private void SetPurchasePhase(PurchasePhase next, params string[] sounds)
+    private string NotificationText(string outcome, string part)
     {
-        _phase = next;
+        return Store.Localise("common.notification." + outcome + "." + part, _language);
+    }
+
+    private void Notify(string summary, string detail)
+    {
+        _ = JS.InvokeVoidAsync("shopNotify", summary, detail);
+    }
+
+    private void SetPurchasePhase(PurchasePhase phase, params string[] sounds)
+    {
+        _phase = phase;
         StateHasChanged();
-        foreach (string text in sounds)
+        foreach (string sound in sounds)
         {
-            JS.InvokeVoidAsync("shopSound", text).AsTask();
+            _ = JS.InvokeVoidAsync("shopSound", sound);
         }
     }
 }

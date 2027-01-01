@@ -1,0 +1,118 @@
+@page "/shop/{Token}"
+@page "/shop/{Token}/catalog-item/{OfferId}"
+@page "/shop/{Token}/item/{OfferId}"
+@layout EmptyLayout
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+@inject TarcoinStoreService Store
+
+@{
+    string? background = TabBackground();
+    string openTab = _selected?.Id.ToString() ?? "";
+}
+
+<HeadContent>
+    <link rel="stylesheet" href="/ExpansionStore.Server/css/expansions-shop.css?v=@(AssetVersion)" />
+    <link rel="stylesheet" href="/ExpansionStore.Server/css/expansions-shop-host.css?v=@(AssetVersion)" />
+    <link rel="stylesheet" href="/ExpansionStore.Server/css/expansions-shop-page.css?v=@(AssetVersion)" />
+    <link rel="stylesheet" href="/ExpansionStore.Server/css/expansions-exchange.css?v=@(AssetVersion)" />
+    <script src="/ExpansionStore.Server/js/expansions-shop.js?v=@(AssetVersion)" defer></script>
+</HeadContent>
+
+<PageTitle>Expansion Hub</PageTitle>
+
+<CascadingValue Name="ShopLanguage" Value="_language">
+    <div class="shop-page">
+        <div class="app-bg w-screen">
+            <div class="parallax-wrapper">
+                @if (background != null)
+                {
+                    <div class="texture parallax-background"
+                         style="background-image: url(@(background)); background-size: cover; background-position: center center; background-repeat: no-repeat; width: calc(150px + 100vw); left: -75px;"></div>
+                }
+                else
+                {
+                    <div class="texture parallax-background"
+                         style="background-image: url(/ExpansionStore.Server/shop/ExpansionsHub_Background_Paralax_Store.jpg); background-size: contain; background-position: center center; background-repeat: no-repeat; width: calc(150px + 100vw); left: -75px;"></div>
+                }
+            </div>
+
+            <div class="loader-container">
+                <div class="main-layout">
+                    <ShopHeader Balance="_balance" OnBalanceClick="OpenExchange" />
+                    <div class="main-layout__global-header__border"></div>
+
+                    <div class="main-layout__body">
+                        <div class="catalog-shell main-layout__section-host">
+                            <CategoryTree Menu="RailMenu()"
+                                          Selected="_selected"
+                                          Children="ChildrenOf(_openRoot)"
+                                          OnSelectRoot="SelectRootFromRail"
+                                          OnSelect="SelectFromRail" />
+
+                            <ShopPageHost>
+                                <HeaderContent>
+                                    <ShopCategoryBar Parent="@BreadcrumbParent()"
+                                                     Title="@BreadcrumbTitle()"
+                                                     BackUrl="@(_openBlock == null ? null : HomeUrl())" />
+                                </HeaderContent>
+                                <ChildContent>
+                                    @if (_openBlock != null)
+                                    {
+                                        <CatalogItemPurchasePanel Block="_openBlock"
+                                                                  Offer="_openOffer"
+                                                                  Price="_openPrice"
+                                                                  Token="@Token"
+                                                                  Category="@Store.Localise(_selected?.NameKey, _language)"
+                                                                  Purchased="!_openBlock.Countable && _purchased.Contains(_openBlock.OfferId.ToString())"
+                                                                  PurchasedOffers="_purchased"
+                                                                  OnBuy="(int count) => Confirm(_openBlock.OfferId.ToString(), count)" />
+                                    }
+                                    else if (openTab == StoreLayout.Tokens)
+                                    {
+                                        <TokenPanel Blocks="_blocks"
+                                                    Prices="_prices"
+                                                    Owned="_tokens"
+                                                    OnBuy="(string offerId) => Confirm(offerId, 1)" />
+                                    }
+                                    else if (openTab == StoreLayout.DiscountCodes)
+                                    {
+                                        <RedeemCodeBox SessionId="_sessionId" />
+                                    }
+                                    else if (IsExchange(_selected))
+                                    {
+                                        <ExchangePanel Token="@Token" OnDone="OnExchangeDone" />
+                                    }
+                                    else
+                                    {
+                                        <ShopMosaic @key="openTab"
+                                                    Blocks="_blocks"
+                                                    Prices="_prices"
+                                                    Token="@Token"
+                                                    PurchasedOffers="_purchased"
+                                                    OnBuy="(string offerId) => Confirm(offerId, 1)" />
+                                    }
+                                </ChildContent>
+                            </ShopPageHost>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-glow-overlay"></div>
+        </div>
+        @if (_confirming != null)
+        {
+            <PurchaseConfirmation Block="_confirming"
+                                  Price="_confirmPrice"
+                                  Count="_confirmCount"
+                                  CanBuy="CanAfford(_confirmPrice, _confirmCount)"
+                                  Phase="_phase"
+                                  OnConfirm="BuyAsync"
+                                  OnCancel="() => _confirming = null"
+                                  OnCountdownComplete="StartReveal"
+                                  OnWipeEnd="() => SetPurchasePhase(PurchasePhase.Accepted)"
+                                  OnAccepted="CompletePurchaseFlow" />
+        }
+    </div>
+</CascadingValue>
