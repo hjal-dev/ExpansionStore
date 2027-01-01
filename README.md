@@ -112,6 +112,9 @@ F12 > Expansion Store:
 | Task Skip tokens | On | Only matters with Skipper. Off: Skipper works like normal, and you can't buy or use Task Skip tokens |
 | Smooth scrolling | On | Scrolling glides a little instead of jumping |
 | Corner button X and Y offset | 0 | Moves the EXPANSIONS button |
+| Reset TarCoins | | Sets your TarCoins to 0 for a fresh start. You keep everything you bought and your tokens. It asks first, and it can't be undone |
+
+You keep your TarCoins after a prestige.
 
 ### Server
 
