@@ -11,6 +11,7 @@ public static class StoreLayout
     public const string HideoutCraftingKits = "5e1d7c3a9b2f4e6d8c3b2a02";
     public const string Tokens = StoreTabs.Tokens;
     public const string DiscountCodes = "d15c0c0de5a94f2b8e5a1c77";
+    public const string DailyDeals = "d15c0c0de5a94f2b8e5a1c78";
     public const string ExchangeLabel = "expansionstore:exchange";
 
     private static readonly HashSet<string> RemovedTabs = new HashSet<string> { StoreParentTabs.HideoutStyles, "5e1d7c3a9b2f4e6d8c3b2a00" };

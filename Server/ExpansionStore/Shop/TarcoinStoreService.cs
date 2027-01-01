@@ -16,6 +16,7 @@ public partial class TarcoinStoreService(
     WalletService wallet,
     RequirementChecker requirements,
     CardRules rules,
+    RandomSales randomSales,
     TarCoinLedger ledger,
     SaveServer saveServer,
     JsonUtil jsonUtil,
@@ -116,6 +117,12 @@ public partial class TarcoinStoreService(
             }
         }
 
+        ShopMenuItem? deals = GetDailyDealsTab();
+        if (deals != null)
+        {
+            shown.Insert(Math.Min(1, shown.Count), deals);
+        }
+
         if (api.HasCodes())
         {
             ShopMenuItem codes = new ShopMenuItem();
@@ -132,6 +139,11 @@ public partial class TarcoinStoreService(
 
     public ShopPage? GetPage(string pageId)
     {
+        if (pageId == StoreLayout.DailyDeals)
+        {
+            return BuildDailyDeals();
+        }
+
         ShopPage? page = GetStorePage(pageId);
         if (page == null || !_placements.TryGetValue(pageId, out List<ShopPlacement>? placements))
         {
@@ -256,7 +268,9 @@ public partial class TarcoinStoreService(
             }
         }
 
-        if (notes.Count == 0)
+        DateTime now = DateTime.UtcNow;
+        Dictionary<string, int> sales = randomSales.GetPercents(now);
+        if (notes.Count == 0 && sales.Count == 0)
         {
             return page;
         }
@@ -264,14 +278,13 @@ public partial class TarcoinStoreService(
         List<ShopBlock> blocks = new List<ShopBlock>();
         foreach (ShopBlock block in page.Blocks)
         {
-            if (notes.TryGetValue(block.OfferId.ToString(), out CardNote? note))
+            string offerId = block.OfferId.ToString();
+            ShopBlock shown = sales.ContainsKey(offerId) ? ShowSale(block, now) : block;
+            if (notes.TryGetValue(offerId, out CardNote? note))
             {
-                blocks.Add(block with { AdditionalSubtitleKey = RuntimeTextKey(note.Text) });
+                shown = shown with { AdditionalSubtitleKey = RuntimeTextKey(note.Text) };
             }
-            else
-            {
-                blocks.Add(block);
-            }
+            blocks.Add(shown);
         }
 
         return page with
