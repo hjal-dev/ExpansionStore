@@ -143,13 +143,13 @@ public class NewCharacter(
         try
         {
             LedgerData data = ledger.Load(profileId);
-            if (!prestige)
+            if (!prestige && data.BonusCredits >= 0)
             {
                 return;
             }
 
             data.PreviousCharacter = CharacterOf(pmc);
-            data.PrestigeEarned = earnings.Earned(pmc);
+            data.PrestigeEarned = prestige ? earnings.Earned(pmc) : 0;
             ledger.Save(profileId, data);
         }
         finally
@@ -176,6 +176,12 @@ public class NewCharacter(
             entry.Name = "Kept after a prestige";
             entry.Amount = lost;
             data.History.Add(entry);
+        }
+
+        long debt = data.Spent - data.BonusCredits - earnings.Earned(pmc);
+        if (debt > 0 && data.BonusCredits < 0)
+        {
+            data.BonusCredits += Math.Min(debt, -data.BonusCredits);
         }
 
         data.PreviousCharacter = 0;
