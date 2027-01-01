@@ -1,0 +1,38 @@
+@if (Filled)
+{
+    <button class="button btn-grid-overlay button--gold button--md xs-filled" disabled="@Disabled" title="@Title" @onclick="() => OnClick.InvokeAsync()">
+        <span class="button__content">
+            <span class="button__label">@Text</span>
+        </span>
+    </button>
+}
+else
+{
+    string look = Gold ? "btn--primary" : "btn--secondary";
+    string picture = Gold ? "ExpansionsHub_MainButton_220_Background_2.png" : "ExpansionsHub_MainButton_220_Background_1.png";
+    <button class="btn @look btn--size--lg min-w-[220px] @(Disabled ? "btn--disabled" : "")" disabled="@Disabled" title="@Title" @onclick="() => OnClick.InvokeAsync()">
+        <span class="btn-text">@Text</span>
+        <div class="texture btn-texture" style="background-image: url(/ExpansionStore.Server/shop/@(picture));"></div>
+    </button>
+}
+
+@code {
+    [Parameter]
+    [EditorRequired]
+    public required string Text { get; set; }
+
+    [Parameter]
+    public string? Title { get; set; }
+
+    [Parameter]
+    public bool Gold { get; set; } = true;
+
+    [Parameter]
+    public bool Filled { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public EventCallback OnClick { get; set; }
+}

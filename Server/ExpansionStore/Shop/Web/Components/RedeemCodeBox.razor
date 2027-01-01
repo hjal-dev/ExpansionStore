@@ -1,0 +1,62 @@
+@using SPTarkov.Server.Core.Models.Common
+@inject TarcoinStoreService Store
+
+@{
+    string shown = _message.Length > 0 ? _message : Store.GetDiscountText(SessionId);
+}
+
+<div class="xs-redeem">
+    <div class="xs-redeem__title">Discount codes</div>
+    <div class="xs-redeem__row">
+        <input class="xs-redeem__input"
+               type="text"
+               maxlength="32"
+               placeholder="Enter a code"
+               value="@_code"
+               @oninput="OnTyped"
+               @onkeydown="OnKey" />
+        <StoreButton Text="Redeem" Filled="true" Disabled="_busy || _code.Trim().Length == 0" OnClick="Redeem" />
+    </div>
+    @if (shown.Length > 0)
+    {
+        <div class="xs-redeem__message">@shown</div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public MongoId SessionId { get; set; }
+
+    private string _code = "";
+    private string _message = "";
+    private bool _busy;
+
+    private void OnTyped(ChangeEventArgs args)
+    {
+        _code = args.Value?.ToString() ?? "";
+    }
+
+    private async Task OnKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+        {
+            await Redeem();
+        }
+    }
+
+    private async Task Redeem()
+    {
+        if (_busy)
+        {
+            return;
+        }
+
+        _busy = true;
+        _message = await Store.RedeemCodeAsync(SessionId, _code);
+        _busy = false;
+        if (_message.StartsWith("Code redeemed"))
+        {
+            _code = "";
+        }
+    }
+}
