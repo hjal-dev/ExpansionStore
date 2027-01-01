@@ -6,7 +6,6 @@ using EFT.Hideout;
 using EFT.UI;
 using HarmonyLib;
 using Newtonsoft.Json;
-using SPT.Common.Http;
 using SPT.Reflection.Patching;
 using TMPro;
 using UnityEngine;
@@ -40,7 +39,9 @@ namespace ExpansionStore.Patches
 
     public static class HideoutSkipClient
     {
-        public static HideoutSkipResult Send(string kind, int area, string recipeId, bool quote, string requestId)
+        private static bool _busy;
+
+        private static void Send(string kind, int area, string recipeId, bool quote, string requestId, Action<HideoutSkipResult> onAnswer)
         {
             Dictionary<string, object> body = new Dictionary<string, object>
             {
@@ -51,16 +52,17 @@ namespace ExpansionStore.Patches
                 { "requestId", requestId },
             };
 
-            try
-            {
-                string json = RequestHandler.PostJson("/expansionstore/hideout/skip", JsonConvert.SerializeObject(body));
-                return JsonConvert.DeserializeObject<HideoutSkipResult>(json);
-            }
-            catch (Exception error)
-            {
-                Plugin.Log.LogWarning("hideout skip request failed: " + error.Message);
-                return null;
-            }
+            _busy = true;
+            ServerRequest.Send<HideoutSkipResult>(
+                "/expansionstore/hideout/skip",
+                body,
+                "hideout skip request failed",
+                delegate(HideoutSkipResult result)
+                {
+                    _busy = false;
+                    onAnswer(result);
+                }
+            );
         }
 
         public static string Duration(long seconds)
@@ -74,9 +76,38 @@ namespace ExpansionStore.Patches
             return span.Minutes + "m " + span.Seconds + "s";
         }
 
-        public static void Ask(string kind, string tokenName, int area, string recipeId, Action onSkipped)
+        public static void Ask(DefaultUIButton button, string kind, string tokenName, int area, string recipeId, Action onSkipped)
         {
-            HideoutSkipResult quote = Send(kind, area, recipeId, true, null);
+            if (_busy)
+            {
+                return;
+            }
+
+            Send(
+                kind,
+                area,
+                recipeId,
+                true,
+                null,
+                delegate(HideoutSkipResult quote)
+                {
+                    if (button != null && button.isActiveAndEnabled)
+                    {
+                        ShowQuestion(quote, kind, tokenName, area, recipeId, onSkipped);
+                    }
+                }
+            );
+        }
+
+        private static void ShowQuestion(
+            HideoutSkipResult quote,
+            string kind,
+            string tokenName,
+            int area,
+            string recipeId,
+            Action onSkipped
+        )
+        {
             if (quote == null)
             {
                 EFT.Communications.NotificationManager.DisplayWarningNotification("Couldn't reach the Expansion Store server");
@@ -112,28 +143,17 @@ namespace ExpansionStore.Patches
                 question,
                 delegate
                 {
-                    HideoutSkipResult result = Send(kind, area, recipeId, false, requestId);
-                    if (result == null || !result.Ok)
-                    {
-                        EFT.Communications.NotificationManager.DisplayWarningNotification(
-                            result != null && result.Message != null ? result.Message : "The skip didn't go through"
-                        );
-                        return;
-                    }
-
-                    ServerState.SetTokens(result.Tokens);
-                    try
-                    {
-                        onSkipped();
-                        EFT.Communications.NotificationManager.DisplayMessageNotification(
-                            "Skipped, " + result.Remaining + " " + tokenName + "(s) left"
-                        );
-                    }
-                    catch (Exception error)
-                    {
-                        EFT.Communications.NotificationManager.DisplayWarningNotification("Skipped on the server. Log in again to see it");
-                        Plugin.Log.LogError("skip applied on the server but the screen couldn't update: " + error);
-                    }
+                    Send(
+                        kind,
+                        area,
+                        recipeId,
+                        false,
+                        requestId,
+                        delegate(HideoutSkipResult result)
+                        {
+                            Finish(result, tokenName, onSkipped);
+                        }
+                    );
                 },
                 delegate { },
                 tokenName,
@@ -141,6 +161,31 @@ namespace ExpansionStore.Patches
                 false,
                 TextAlignmentOptions.Center
             );
+        }
+
+        private static void Finish(HideoutSkipResult result, string tokenName, Action onSkipped)
+        {
+            if (result == null || !result.Ok)
+            {
+                EFT.Communications.NotificationManager.DisplayWarningNotification(
+                    result != null && result.Message != null ? result.Message : "The skip didn't go through"
+                );
+                return;
+            }
+
+            ServerState.SetTokens(result.Tokens);
+            try
+            {
+                onSkipped();
+                EFT.Communications.NotificationManager.DisplayMessageNotification(
+                    "Skipped, " + result.Remaining + " " + tokenName + "(s) left"
+                );
+            }
+            catch (Exception error)
+            {
+                EFT.Communications.NotificationManager.DisplayWarningNotification("Skipped on the server. Log in again to see it");
+                Plugin.Log.LogError("skip applied on the server but the screen couldn't update: " + error);
+            }
         }
     }
 
@@ -163,12 +208,9 @@ namespace ExpansionStore.Patches
                     return;
                 }
 
-                EAreaStatus status = ____dataToShow.Status;
-                bool building =
-                    status == EAreaStatus.Constructing || status == EAreaStatus.Upgrading || status == EAreaStatus.AutoUpgrading;
                 Transform parent = ____contentLayout.transform;
                 Transform existing = parent.Find(BUTTON_NAME);
-                if (!building)
+                if (!IsBuilding(____dataToShow))
                 {
                     if (existing != null)
                     {
@@ -205,13 +247,17 @@ namespace ExpansionStore.Patches
                     delegate
                     {
                         HideoutSkipClient.Ask(
+                            button,
                             "upgradeSkip",
                             "Upgrade Skip token",
                             (int)area.Template.Type,
                             null,
                             delegate
                             {
-                                System.Threading.Tasks.Task finish = area.InitConstructing(DateTimeExtensions.UtcNowUnixInt, false);
+                                if (IsBuilding(area))
+                                {
+                                    System.Threading.Tasks.Task finish = area.InitConstructing(DateTimeExtensions.UtcNowUnixInt, false);
+                                }
                             }
                         );
                     }
@@ -221,6 +267,12 @@ namespace ExpansionStore.Patches
             {
                 Plugin.WarnOnce("couldn't add the upgrade skip button", error);
             }
+        }
+
+        private static bool IsBuilding(AreaData area)
+        {
+            EAreaStatus status = area.Status;
+            return status == EAreaStatus.Constructing || status == EAreaStatus.Upgrading || status == EAreaStatus.AutoUpgrading;
         }
     }
 
@@ -294,6 +346,7 @@ namespace ExpansionStore.Patches
                     delegate
                     {
                         HideoutSkipClient.Ask(
+                            button,
                             "craftSkip",
                             "Craft Skip token",
                             (int)areaType,
