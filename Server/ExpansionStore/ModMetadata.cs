@@ -5,7 +5,7 @@ namespace ExpansionStore.Server;
 
 public record ModMetadata : IModMetadata, IModBlazorMetadata
 {
-    public string ModGuid { get; init; } = "com.hj.expansionstore.server";
+    public string ModGuid { get; init; } = "com.hj.expansionstore";
     public string Name { get; init; } = "Expansion Store";
     public string Author { get; init; } = "hj";
     public List<string>? Contributors { get; init; }
