@@ -8,7 +8,6 @@ using EFT.Quests;
 using EFT.UI;
 using HarmonyLib;
 using Newtonsoft.Json;
-using SPT.Common.Http;
 using SPT.Reflection.Patching;
 using TMPro;
 using UnityEngine;
@@ -201,7 +200,6 @@ namespace ExpansionStore.Patches
                 question,
                 delegate
                 {
-                    _asking = false;
                     Skip(quest, requestId);
                 },
                 delegate
@@ -219,10 +217,25 @@ namespace ExpansionStore.Patches
         {
             if (quest.QuestStatus != EQuestStatus.Started)
             {
+                _asking = false;
                 return;
             }
 
-            TokenUseResult result = Send(quest.Id, requestId);
+            Dictionary<string, string> body = new Dictionary<string, string> { { "taskId", quest.Id }, { "requestId", requestId } };
+            ServerRequest.Send<TokenUseResult>(
+                "/expansionstore/tasks/skip",
+                body,
+                "task skip failed",
+                delegate(TokenUseResult result)
+                {
+                    _asking = false;
+                    Finish(quest, result);
+                }
+            );
+        }
+
+        private static void Finish(Quest quest, TokenUseResult result)
+        {
             if (result == null)
             {
                 NotificationManager.DisplayWarningNotification("Couldn't reach the Expansion Store server");
@@ -244,7 +257,10 @@ namespace ExpansionStore.Patches
                 {
                     quest.CompletedConditions.Add(objective.id);
                 }
-                quest.SetStatus(EQuestStatus.AvailableForFinish, true, false);
+                if (quest.QuestStatus == EQuestStatus.Started)
+                {
+                    quest.SetStatus(EQuestStatus.AvailableForFinish, true, false);
+                }
                 NotificationManager.DisplayMessageNotification(
                     "Task skipped, press Complete to hand it in. " + result.Remaining + " Task Skip token(s) left"
                 );
@@ -253,21 +269,6 @@ namespace ExpansionStore.Patches
             {
                 NotificationManager.DisplayWarningNotification("The task is skipped and saved. Restart the game to see it");
                 Plugin.Log.LogError("task skipped on the server but the screen couldn't update: " + error);
-            }
-        }
-
-        private static TokenUseResult Send(string taskId, string requestId)
-        {
-            try
-            {
-                Dictionary<string, string> body = new Dictionary<string, string> { { "taskId", taskId }, { "requestId", requestId } };
-                string json = RequestHandler.PostJson("/expansionstore/tasks/skip", JsonConvert.SerializeObject(body));
-                return JsonConvert.DeserializeObject<TokenUseResult>(json);
-            }
-            catch (Exception error)
-            {
-                Plugin.Log.LogWarning("task skip failed: " + error.Message);
-                return null;
             }
         }
     }
