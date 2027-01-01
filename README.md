@@ -44,6 +44,7 @@ You should now have:
 - `BepInEx/plugins/ExpansionStore`
 - `BepInEx/plugins/Duckium`
 - `SPT_Runtime/user/mods/ExpansionStore`
+- `SPT_Runtime/user/mods/ExpansionStoreCompatibility`, which lets older add-on mods find the store
 
 ### Recommended mods
 
@@ -190,6 +191,7 @@ dotnet build ../Duckium/Unity -c Release
 dotnet build Client/ExpansionStore -c Release
 dotnet build Client/ExpansionStore.Browser -c Release
 dotnet build Server/ExpansionStore -c Release
+dotnet build Server/ExpansionStoreCompatibility -c Release
 ```
 
 The store pictures and sounds are in the release ZIP. Keep your local copies in the source folders before running `Tools/Build-Release.ps1`. That script packages the Store and uses the Duckium Unity build you made above.

@@ -84,6 +84,7 @@ New-Folder $stageRoot | Out-Null
 
 if (-not $SkipBuild) {
     Invoke-Build (Join-Path $root 'Server\ExpansionStore\ExpansionStore.Server.csproj')
+    Invoke-Build (Join-Path $root 'Server\ExpansionStoreCompatibility\ExpansionStore.Compatibility.csproj')
     Invoke-Build (Join-Path $root 'Client\ExpansionStore\ExpansionStore.csproj')
     Invoke-Build (Join-Path $root 'Client\ExpansionStore.Browser\ExpansionStore.Browser.csproj')
 }
@@ -117,6 +118,9 @@ foreach ($folder in $ownContent) {
 Copy-Folder (Join-Path $root 'Server\ExpansionStore\wwwroot') (Join-Path $server 'wwwroot') @() @()
 Copy-Folder (Join-Path $root 'Server\ExpansionStore\tarcoin') (Join-Path $server 'tarcoin') @() @()
 Copy-Folder (Join-Path $root 'Server\ExpansionStore\bundles') (Join-Path $server 'bundles') @() @()
+
+$compatibility = New-Folder (Join-Path $store 'SPT_Runtime\user\mods\ExpansionStoreCompatibility')
+Copy-Item (Join-Path $root 'Server\ExpansionStoreCompatibility\bin\Release\ExpansionStore.Compatibility.dll') $compatibility
 
 $config = Get-Content (Join-Path $server 'config.json') -Raw | ConvertFrom-Json
 if ($config.debugGrantEnabled -ne $false) {
