@@ -440,6 +440,44 @@ public partial class StoreService(
         }
     }
 
+    public async Task<PurchaseResponse> ResetBalanceAsync(MongoId sessionId, CancellationToken cancellationToken)
+    {
+        string profileId = sessionId.ToString();
+        SemaphoreSlim profileLock = ledger.GetLock(profileId);
+        await profileLock.WaitAsync(cancellationToken);
+
+        try
+        {
+            PmcData? pmc = saveServer.GetProfile(sessionId)?.CharacterData?.PmcData;
+            if (pmc == null)
+            {
+                return Refuse("no_profile", "No PMC profile for this session");
+            }
+
+            LedgerData data = ledger.Load(profileId);
+            long balance = GetBalance(pmc, data);
+            long creditsAtZero = data.Spent - earnings.Earned(pmc);
+            if (data.BonusCredits != creditsAtZero)
+            {
+                data.BonusCredits = creditsAtZero;
+
+                LedgerEntry entry = new LedgerEntry();
+                entry.Time = DateTime.UtcNow.ToString("o");
+                entry.Kind = "reset";
+                entry.Amount = balance;
+                data.History.Add(entry);
+
+                ledger.Save(profileId, data);
+            }
+
+            return Succeed(pmc, data);
+        }
+        finally
+        {
+            profileLock.Release();
+        }
+    }
+
     private long GetBalance(PmcData pmc, LedgerData data)
     {
         long earned = earnings.Earned(pmc);

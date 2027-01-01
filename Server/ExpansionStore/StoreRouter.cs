@@ -40,6 +40,8 @@ public record GrantRequest : IRequestData
 
 public record GiftArtRequest : IRequestData { }
 
+public record ResetBalanceRequest : IRequestData { }
+
 public record ExchangeRequest : IRequestData
 {
     [JsonPropertyName("tpl")]
@@ -110,6 +112,9 @@ public class StoreRouter(JsonUtil jsonUtil, StoreCallbacks callbacks)
             ),
             new RouteAction<GrantRequest>("/expansionstore/debug/grant", async (url, info, sessionId, output, cancellationToken) =>
                 await callbacks.Grant(sessionId, info, cancellationToken)
+            ),
+            new RouteAction<ResetBalanceRequest>("/expansionstore/balance/reset", async (url, info, sessionId, output, cancellationToken) =>
+                await callbacks.ResetBalance(sessionId, cancellationToken)
             ),
             new RouteAction<GiftArtRequest>("/expansionstore/debug/giftart", async (url, info, sessionId, output, cancellationToken) =>
                 await callbacks.GetGiftArt()
@@ -343,6 +348,25 @@ public class StoreCallbacks(
         catch (Exception error)
         {
             logger.Error("[ExpansionStore] debug grant failed for " + PlayerName.Of(sessionId) + ": " + error);
+            response = new PurchaseResponse();
+            response.Error = "server_error";
+            response.Message = error.Message;
+        }
+
+        return httpResponseUtil.NoBody(response);
+    }
+
+    public async ValueTask<string> ResetBalance(MongoId sessionId, CancellationToken cancellationToken)
+    {
+        PurchaseResponse response;
+
+        try
+        {
+            response = await store.ResetBalanceAsync(sessionId, cancellationToken);
+        }
+        catch (Exception error)
+        {
+            logger.Error("[ExpansionStore] couldn't reset the TarCoins of " + PlayerName.Of(sessionId) + ": " + error);
             response = new PurchaseResponse();
             response.Error = "server_error";
             response.Message = error.Message;
