@@ -1,0 +1,23 @@
+@inject ItemGrid ItemGrid
+
+@{
+    string grid = ItemGrid.PopupHtml(Block.OfferId.ToString());
+}
+
+@if (grid.Length > 0)
+{
+    <div class="@Class xs-grid-back">@((MarkupString)grid)</div>
+}
+else
+{
+    <img class="@Class" src="@(Block.PurchasePopupImage ?? Block.Images.FirstOrDefault())" alt="" />
+}
+
+@code {
+    [Parameter]
+    [EditorRequired]
+    public required ShopBlock Block { get; set; }
+
+    [Parameter]
+    public string Class { get; set; } = "";
+}

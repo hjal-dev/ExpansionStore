@@ -1,0 +1,103 @@
+@implements IDisposable
+@inject IJSRuntime JS
+@inject TarcoinStoreService Store
+
+@{
+    bool revealing = Phase == PurchasePhase.Reveal || Phase == PurchasePhase.Accepted;
+    string revealingClass = revealing ? "purchase-banner__img--mono--revealing" : "";
+    string titleKey = Phase == PurchasePhase.Confirm ? "features.purchase.dialog.confirmTitle" : "features.purchase.dialog.transferTitle";
+}
+
+<div class="s-dialog">
+    <div class="s-dialog__mask" @onclick="Dismiss"></div>
+
+    <div class="s-dialog__panel purchase-single-button__dialog-panel">
+        <div class="s-dialog__header">
+            <div class="text-2xl">@Store.Localise(titleKey, Language)</div>
+        </div>
+
+        <div class="s-dialog__content">
+            <div class="purchase-confirm">
+                <div class="purchase-banner">
+                    <div class="purchase-banner__inner">
+                        <div class="purchase-banner__media">
+                            <PurchasePicture Block="Block" Class="purchase-banner__img purchase-banner__img--color" />
+                            @if (revealing)
+                            {
+                                <video class="purchase-banner__video"
+                                       src="/ExpansionStore.Server/shop/Animation_STORE_2pt.webm"
+                                       preload="auto"
+                                       muted
+                                       playsinline
+                                       @onended="() => OnAccepted.InvokeAsync()"
+                                       @onerror="() => OnAccepted.InvokeAsync()"></video>
+                            }
+                            <PurchasePicture Block="Block" Class="@("purchase-banner__img purchase-banner__img--mono " + revealingClass)" />
+                            @if (Phase == PurchasePhase.Reveal)
+                            {
+                                <div class="purchase-banner__scanline"></div>
+                            }
+                            @if (Phase != PurchasePhase.Accepted)
+                            {
+                                <video class="purchase-banner__video purchase-banner__img--mono opacity-50 @revealingClass"
+                                       src="/ExpansionStore.Server/shop/Animation_NOISE_BG_EKRAN_animation_2menshecontrst.webm"
+                                       autoplay
+                                       loop
+                                       muted
+                                       playsinline></video>
+                            }
+                        </div>
+
+                        <div class="texture purchase-banner__vignette" style="background-image: url(/ExpansionStore.Server/shop/ExpansionsHub_Anim_Effects.png); mix-blend-mode: multiply; background-size: cover; background-position: center center; background-repeat: no-repeat;"></div>
+                        <div class="purchase-banner__scanlines"></div>
+
+                        <div class="purchase-banner__meta">
+                            <div class="purchase-banner__title">@Title()</div>
+                            <div class="purchase-banner__subtitle">@Store.Localise(Block.SubtitleKey, Language)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="s-dialog__footer">
+            @if (Phase != PurchasePhase.Confirm)
+            {
+                <div class="purchase-confirm__transfer">
+                    <div class="countdown countdown--numeric">
+                        <span class="countdown__value" data-countdown-ms="2000">00:02.000</span>
+                        <div class="countdown__glow"></div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="purchase-confirm__footer">
+                    <div class="purchase-confirm__price-box">
+                        <div class="texture purchase-confirm__price-box-texture" style="background-image: url(/ExpansionStore.Server/shop/ExpansionsHub_PriceTag_Popup_Background_Default.png);"></div>
+
+                        <div class="purchase-confirm__price-box-currency">
+                            <div class="purchase-confirm__currency-wrapper">
+                                <div class="textures-icon textures-icon--tinted purchase-confirm__currency"
+                                     style="@ShopFormat.TintedIcon("ExpansionsHub_Currency_TC_Icon_1.png", CanBuy ? "var(--color-text-primary-warm)" : "var(--color-accent-red)")"></div>
+                            </div>
+
+                            <div class="purchase-confirm__price-value @(CanBuy ? "" : "purchase-confirm__price-value--short")">
+                                @(Price == null ? "-" : ShopFormat.Price(Price.AmountWithDiscount * Count))
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="purchase-confirm__actions">
+                        <StoreButton Text="@Store.Localise("features.purchase.buttons.buy", Language)"
+                                     Title="@(CanBuy ? null : "Not enough TarCoins")"
+                                     Disabled="!CanBuy"
+                                     OnClick="() => OnConfirm.InvokeAsync(Block.OfferId.ToString())" />
+
+                        <StoreButton Text="@Store.Localise("features.purchase.buttons.back", Language)" Gold="false" OnClick="OnCancel" />
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
