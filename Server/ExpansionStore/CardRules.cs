@@ -19,7 +19,7 @@ public class StoreGlobalData
 }
 
 [Injectable(InjectionType.Singleton)]
-public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog, ISptLogger<CardRules> logger)
+public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog, RandomSales randomSales, ISptLogger<CardRules> logger)
 {
     private readonly object _lock = new object();
     private StoreGlobalData? _global;
@@ -159,14 +159,8 @@ public class CardRules(ModSettings settings, StoreApi api, StoreCatalog catalog,
 
     public int GetSalePercent(string offerId)
     {
-        List<StoreSale> sales = api.GetSales();
-        if (sales.Count == 0)
-        {
-            return 0;
-        }
-
-        int best = 0;
-        foreach (StoreSale sale in sales)
+        int best = randomSales.GetPercent(offerId, DateTime.UtcNow);
+        foreach (StoreSale sale in api.GetSales())
         {
             if (sale.Percent > best && InSale(sale, offerId))
             {
