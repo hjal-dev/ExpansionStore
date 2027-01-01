@@ -33,6 +33,12 @@ public class LedgerData
     [JsonPropertyName("stashRowsCharacter")]
     public long StashRowsCharacter { get; set; }
 
+    [JsonPropertyName("previousCharacter")]
+    public long PreviousCharacter { get; set; }
+
+    [JsonPropertyName("prestigeEarned")]
+    public long PrestigeEarned { get; set; }
+
     [JsonPropertyName("tokens")]
     public Dictionary<string, int> Tokens { get; set; } = new Dictionary<string, int>();
 

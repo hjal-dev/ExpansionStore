@@ -11,12 +11,14 @@ using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Profile;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Servers;
+using SPTarkov.Server.Core.Services.Profile;
 
 namespace ExpansionStore.Server;
 
 [Injectable(InjectionType.Singleton, TypePriority = OnLoadOrder.PostLoad)]
 public class NewCharacter(
     TarCoinLedger ledger,
+    TarCoinEarningsReader earnings,
     StoreCatalog catalog,
     SaveServer saveServer,
     ProfileHelper profileHelper,
@@ -29,6 +31,7 @@ public class NewCharacter(
     {
         Instance = this;
         new NewCharacterPatch().Enable();
+        new CharacterReplacedPatch().Enable();
         return Task.CompletedTask;
     }
 
@@ -59,7 +62,8 @@ public class NewCharacter(
             LedgerData data = ledger.Load(profileId);
             bool codesFreed = FreeGiftCodes(profile, data);
             bool linesGiven = GiveStashLinesBack(sessionId, pmc, data);
-            if (codesFreed || linesGiven)
+            bool tarCoinsKept = CarryTarCoinsOver(pmc, data);
+            if (codesFreed || linesGiven || tarCoinsKept)
             {
                 ledger.Save(profileId, data);
             }
@@ -118,9 +122,92 @@ public class NewCharacter(
         return true;
     }
 
+    public void RememberCharacter(MongoId sessionId)
+    {
+        if (!saveServer.ProfileExists(sessionId))
+        {
+            return;
+        }
+
+        SptProfile profile = saveServer.GetProfile(sessionId);
+        PmcData? pmc = profile.CharacterData?.PmcData;
+        if (pmc == null || CharacterOf(pmc) == 0)
+        {
+            return;
+        }
+
+        string profileId = sessionId.ToString();
+        bool prestige = profile.SptData?.PendingPrestige != null;
+        SemaphoreSlim profileLock = ledger.GetLock(profileId);
+        profileLock.Wait();
+        try
+        {
+            LedgerData data = ledger.Load(profileId);
+            if (!prestige)
+            {
+                return;
+            }
+
+            data.PreviousCharacter = CharacterOf(pmc);
+            data.PrestigeEarned = earnings.Earned(pmc);
+            ledger.Save(profileId, data);
+        }
+        finally
+        {
+            profileLock.Release();
+        }
+    }
+
+    private bool CarryTarCoinsOver(PmcData pmc, LedgerData data)
+    {
+        if (data.PreviousCharacter == 0 || data.PreviousCharacter == CharacterOf(pmc))
+        {
+            return false;
+        }
+
+        long lost = data.PrestigeEarned - EarnedBefore(pmc);
+        if (data.PrestigeEarned > 0 && lost > 0)
+        {
+            data.BonusCredits += lost;
+
+            LedgerEntry entry = new LedgerEntry();
+            entry.Time = DateTime.UtcNow.ToString("o");
+            entry.Kind = "prestige";
+            entry.Name = "Kept after a prestige";
+            entry.Amount = lost;
+            data.History.Add(entry);
+        }
+
+        data.PreviousCharacter = 0;
+        data.PrestigeEarned = 0;
+        return true;
+    }
+
+    private long EarnedBefore(PmcData pmc)
+    {
+        Dictionary<MongoId, long> older = new Dictionary<MongoId, long>();
+        if (pmc.Achievements != null)
+        {
+            foreach (KeyValuePair<MongoId, long> achievement in pmc.Achievements)
+            {
+                if (achievement.Value < CharacterOf(pmc))
+                {
+                    older[achievement.Key] = achievement.Value;
+                }
+            }
+        }
+
+        return earnings.Earned(pmc with { Achievements = older });
+    }
+
     public void Warn(MongoId sessionId, Exception error)
     {
-        logger.Warning("[ExpansionStore] couldn't check the stash lines and gift codes of " + PlayerName.Of(sessionId) + ": " + error);
+        logger.Warning(
+            "[ExpansionStore] couldn't check the TarCoins, stash lines and gift codes of "
+                + PlayerName.Of(sessionId)
+                + " for a new character: "
+                + error
+        );
     }
 
     private static int CountLines(PmcData pmc)
@@ -152,6 +239,28 @@ public class NewCharacterPatch : AbstractPatch
         try
         {
             NewCharacter.Instance?.Check(__0);
+        }
+        catch (Exception error)
+        {
+            NewCharacter.Instance?.Warn(__0, error);
+        }
+    }
+}
+
+[IgnoreAutoPatch]
+public class CharacterReplacedPatch : AbstractPatch
+{
+    protected override MethodBase? GetTargetMethod()
+    {
+        return typeof(CreateProfileService).GetMethod("CreateProfile", BindingFlags.Public | BindingFlags.Instance);
+    }
+
+    [PatchPrefix]
+    public static void Prefix(MongoId __0)
+    {
+        try
+        {
+            NewCharacter.Instance?.RememberCharacter(__0);
         }
         catch (Exception error)
         {
