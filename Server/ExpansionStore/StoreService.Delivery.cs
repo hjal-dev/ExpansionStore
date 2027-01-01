@@ -12,14 +12,7 @@ namespace ExpansionStore.Server;
 
 public partial class StoreService
 {
-    private string? DeliverCustomRewards(
-        MongoId sessionId,
-        SptProfile profile,
-        string offerId,
-        string requestId,
-        OfferGrant grant,
-        LedgerData data
-    )
+    private string? CheckCustomRewards(MongoId sessionId, SptProfile profile, string offerId, OfferGrant grant)
     {
         foreach (CustomKindUse use in grant.Custom)
         {
@@ -49,6 +42,18 @@ public partial class StoreService
             }
         }
 
+        return null;
+    }
+
+    private string? DeliverCustomRewards(
+        MongoId sessionId,
+        SptProfile profile,
+        string offerId,
+        string requestId,
+        OfferGrant grant,
+        LedgerData data
+    )
+    {
         int delivered = 0;
         foreach (CustomKindUse use in grant.Custom)
         {

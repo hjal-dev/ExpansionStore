@@ -273,35 +273,37 @@ public partial class StoreService(
             }
             mailItems.AddRange(kitItems);
 
+            string? customProblem = CheckCustomRewards(sessionId, profile, offerId, grant);
+            if (customProblem != null)
+            {
+                return Refuse("delivery_failed", grant.Name + ": " + customProblem);
+            }
+
+            if (grant.StashRows > 0 && pmc.Bonuses == null)
+            {
+                return Refuse("delivery_failed", "This profile has no bonus list, so stash rows can't be added");
+            }
+
             if (!free && !rules.TryTakeStock(offerId))
             {
                 return Refuse("requirements_not_met", grant.Name + ": Sold out");
             }
 
-            string? customProblem = DeliverCustomRewards(sessionId, profile, offerId, requestId, grant, data);
-            if (customProblem != null)
+            string? deliveryProblem = DeliverCustomRewards(sessionId, profile, offerId, requestId, grant, data);
+            if (deliveryProblem != null)
             {
                 if (!free)
                 {
                     rules.ReturnStock(offerId);
                 }
-                return Refuse("delivery_failed", grant.Name + ": " + customProblem);
+                return Refuse("delivery_failed", grant.Name + ": " + deliveryProblem);
             }
 
             PurchaseResponse response = new PurchaseResponse();
 
             if (grant.StashRows > 0)
             {
-                MongoId? bonusId = profileHelper.AddStashRowsBonusToProfile(sessionId, grant.StashRows);
-                if (bonusId == null)
-                {
-                    if (!free)
-                    {
-                        rules.ReturnStock(offerId);
-                    }
-                    return Refuse("delivery_failed", "This profile has no bonus list, so stash rows can't be added");
-                }
-
+                profileHelper.AddStashRowsBonusToProfile(sessionId, grant.StashRows);
                 await SendStashRowsNotification(sessionId, pmc, grant.StashRows);
                 response.DeliveredStashRows = grant.StashRows;
             }
