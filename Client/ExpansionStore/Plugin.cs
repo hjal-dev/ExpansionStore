@@ -164,6 +164,21 @@ namespace ExpansionStore
                 "Moves the EXPANSIONS button up, or down with a negative number. Applies the next time the menu opens."
             );
 
+            ConfigurationManagerAttributes resetDrawer = new ConfigurationManagerAttributes();
+            resetDrawer.CustomDrawer = TarCoinReset.Draw;
+            resetDrawer.HideDefaultButton = true;
+
+            Config.Bind(
+                "1. General",
+                "Reset TarCoins",
+                false,
+                new ConfigDescription(
+                    "Sets your TarCoins to 0, for a fresh start. You keep everything you bought and your tokens. This can't be undone.",
+                    null,
+                    resetDrawer
+                )
+            );
+
             ConfigurationManagerAttributes grantDrawer = DebugAttributes();
             grantDrawer.CustomDrawer = TarCoinGrant.Draw;
             grantDrawer.HideDefaultButton = true;
