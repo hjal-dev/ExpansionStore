@@ -1,0 +1,100 @@
+@using SPTarkov.Common.Models.Logging
+@inject ExchangeService Exchange
+@inject ISptLogger<ExchangePanel> Logger
+
+@{
+    ExchangeCurrency? currency = Selected;
+}
+
+<div class="xs-exchange">
+    @if (_info == null || currency == null)
+    {
+        <div class="xs-exchange__empty">The exchange isn't available right now.</div>
+    }
+    else
+    {
+        int max = MaxTarCoins();
+        <div class="xs-exchange__title">Currency exchange</div>
+        <div class="xs-exchange__row">
+            <div class="xs-exchange__side">
+                <div class="xs-exchange__label">I have</div>
+                <label class="xs-exchange__entry">
+                    <img class="xs-exchange__tc" src="@GoldTarCoin" alt="" draggable="false" />
+                    <input @key="_entryVersion"
+                           class="xs-exchange__entry-input"
+                           type="text"
+                           inputmode="numeric"
+                           autocomplete="off"
+                           value="@_tarCoins"
+                           disabled="@(max <= 0)"
+                           @onchange="OnTyped" />
+                </label>
+                <input class="xs-exchange__slider"
+                       type="range"
+                       min="0"
+                       max="@max"
+                       step="@Step"
+                       value="@_tarCoins"
+                       disabled="@(max <= 0)"
+                       @oninput="OnSlide" />
+            </div>
+            <div class="xs-exchange__rate">
+                <div class="xs-exchange__label">Rate</div>
+                <div class="xs-exchange__ratio">
+                    @Step
+                    <img class="xs-exchange__ratio-tc" src="@GoldTarCoin" alt="TC" draggable="false" />
+                    @($": {Number(currency.AmountPerStep)} {currency.Symbol}")
+                </div>
+                <div class="xs-exchange__arrow"></div>
+            </div>
+            <div class="xs-exchange__side">
+                <div class="xs-exchange__label">I want</div>
+                <div class="xs-exchange__currencies">
+                    @for (int i = 0; i < _info.Currencies.Count; i++)
+                    {
+                        int index = i;
+                        ExchangeCurrency option = _info.Currencies[index];
+                        <button @key="option.Tpl"
+                                class="xs-exchange__currency @(index == _currencyIndex ? "xs-exchange__currency--selected" : "")"
+                                title="@option.Name"
+                                @onclick="() => PickCurrency(index)">
+                            <img src="@option.Image" alt="" draggable="false" />
+                            <span class="xs-exchange__currency-name">@option.Name</span>
+                            <span class="xs-exchange__currency-amount">@AmountText(option)</span>
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="xs-exchange__budget">@BudgetText()</div>
+        <div class="xs-exchange__action">
+            <StoreButton Text="Exchange" Filled="true" Disabled="_busy || _tarCoins <= 0" OnClick="AskToConfirm" />
+        </div>
+    }
+</div>
+@if (_confirming && _tarCoins > 0 && currency != null)
+{
+    <div class="s-dialog">
+        <div class="s-dialog__mask" @onclick="CancelConfirm"></div>
+        <div class="s-dialog__panel xs-confirm">
+            <div class="s-dialog__header">
+                <div class="text-2xl">Confirm exchange</div>
+            </div>
+            <div class="s-dialog__content xs-confirm__trade">
+                <div class="xs-confirm__side">
+                    <img src="@GoldTarCoin" alt="" draggable="false" />
+                    @Number(_tarCoins)
+                </div>
+                <div class="xs-exchange__arrow"></div>
+                <div class="xs-confirm__side">
+                    <img src="@currency.Image" alt="" draggable="false" />
+                    @AmountText(currency)
+                </div>
+            </div>
+            <div class="s-dialog__footer">
+                <StoreButton Text="Exchange" Disabled="_busy" OnClick="DoExchange" />
+                <StoreButton Text="Back" Gold="false" Disabled="_busy" OnClick="CancelConfirm" />
+            </div>
+        </div>
+    </div>
+}
